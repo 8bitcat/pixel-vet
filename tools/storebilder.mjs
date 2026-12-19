@@ -9,7 +9,7 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ?
 const ALLA = ['en', 'sv', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'nb', 'da', 'fi', 'pl', 'tr', 'id', 'cs'];
 const SPRAK = arg('sprak', ALLA.join(',')).split(',');
 const SET = { iphone69: { w: 440, h: 956, dpr: 3 }, iphone65: { w: 414, h: 896, dpr: 3 }, ipad: { w: 1032, h: 1376, dpr: 2 } };
-const BARA = arg('bara', Object.keys(SET).join(',')).split(',');
+const BARA = arg('bara', Object.keys(SET).join(',')).split(',').filter(Boolean);
 const IAP = process.argv.includes('--iap');
 const PORT = +(process.env.PORT || 8995);
 const srv = await startServer(PORT);
@@ -18,7 +18,7 @@ const fel = [];
 const SPAR = { mynt: 186, xp: 40, niva: 5, agt: { badkar: 1, rontgen: 1, matta: 1, soffa: 1 }, botade: 30, tut: 99, settV: Object.fromEntries(['hand', 'lupp', 'klotang', 'pincett', 'salva', 'fastingtang', 'sprit', 'spruta', 'otoskop', 'bomull', 'droppar', 'stetoskop', 'termometer', 'medicin', 'nal', 'forband', 'rontgen', 'gips', 'schampo', 'dusch', 'handduk'].map((v) => [v, 1])), dag: { k: new Date().toISOString().slice(0, 10), n: 3, gava: false }, ko: [{ id: 1, art: 'hund', namn: 'Bella', sjuk: ['benbrott'] }, { id: 2, art: 'katt', namn: 'Sigge', sjuk: ['klor'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['tagg'] }] };
 
 async function sida(lang, s) {
-  const p = await b.newPage({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr });
+  const p = await b.newPage({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr, bypassCSP: true });
   p.on('pageerror', (e) => fel.push(lang + ': ' + e.message));
   await p.addInitScript((sp) => { localStorage.setItem('pixelvet_v1', JSON.stringify(sp)); localStorage.setItem('pixelvet.notis', '{"fragad":true}'); }, SPAR);
   await p.goto(`http://127.0.0.1:${PORT}/index.html?lang=${lang}&testkop=1${s.notch ? '&notch' : ''}`);
@@ -38,7 +38,7 @@ async function serie(lang, namn, s) {
   await bild(4);
   // 1 katt med långa klor + lerig: lupp, känn, klipp (bilden mitt i klippet)
   await p.evaluate(() => window.__pv.startaFall({ id: 902, art: 'katt', namn: 'Sigge', sjuk: ['klor', 'smuts'] }));
-  await p.waitForTimeout(300); let R = await reg();
+  await p.waitForTimeout(900); let R = await reg();
   await p.evaluate(() => window.__pv.valj('lupp')); await hall(R.tass_fram.x, R.tass_fram.y + 24, 700);
   await p.evaluate(() => window.__pv.valj('hand')); await hall(R.rygg.x, R.rygg.y, 600);
   await p.waitForTimeout(2600);
@@ -51,7 +51,7 @@ async function serie(lang, namn, s) {
   await p.mouse.move(...mus(R.kropp.x, R.kropp.y)); await p.mouse.down(); await p.mouse.move(...mus(R.kropp.x + 8, R.kropp.y), { steps: 3 }); await bild(3); await p.mouse.up();
   // 2 röntgen: hund med brutet ben
   await p.evaluate(() => { window.__pv.satModal(null); window.__pv.startaFall({ id: 901, art: 'hund', namn: 'Bella', sjuk: ['benbrott'] }); });
-  await p.waitForTimeout(300); R = await reg();
+  await p.waitForTimeout(900); R = await reg();
   await p.evaluate(() => window.__pv.valj('hand')); await hall(R.framben.x, R.framben.y, 700);
   await p.evaluate(() => window.__pv.valj('rontgen'));
   await p.mouse.move(...mus(R.framben.x, R.framben.y + 35)); await p.mouse.down(); await p.waitForTimeout(900); await bild(2); await p.waitForTimeout(500); await p.mouse.up();
@@ -62,10 +62,10 @@ async function serie(lang, namn, s) {
   await p.waitForTimeout(4500); await bild(5);
   await p.close();
 }
-for (const lang of SPRAK) for (const k of BARA) { await serie(lang, k, SET[k]); console.log('✓', lang, k); }
+for (const lang of SPRAK) for (const k of BARA.filter((x) => SET[x])) { await serie(lang, k, SET[k]); console.log('✓', lang, k); }
 if (IAP) {
   const { p } = await sida('en', { w: 414, h: 736, dpr: 3 });
-  await p.evaluate(() => { window.__pv.L.mynt = 60; window.__pv.satModal({ typ: 'butik' }); }); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__pv.L.mynt = 60; window.__pv.L.agt = { matta: 1 }; window.__pv.satModal({ typ: 'butik' }); }); await p.waitForTimeout(300);
   fs.mkdirSync('app/store/iap', { recursive: true });
   await p.screenshot({ path: 'app/store/iap/granskning.jpg', type: 'jpeg', quality: 92 });
   console.log('✓ app/store/iap/granskning.jpg'); await p.close();

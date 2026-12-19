@@ -10,7 +10,7 @@ const PORT = +(process.env.PORT || 8994);
 const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
-const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, bypassCSP: true });
 p.on('pageerror', (e) => fel.push(e.message));
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fel.push('konsol: ' + m.text()); });
 await p.addInitScript(() => { if (!sessionStorage.getItem('rensad')) { localStorage.clear(); sessionStorage.setItem('rensad', '1'); } });
@@ -26,7 +26,7 @@ const logg = async (n) => console.log(n, JSON.stringify(await lage()));
 await bild('1-vantrum'); await logg('start');
 // ett tryck utanför hålet ska inte göra något
 await p.mouse.click(...mus(V.W / 2, V.H * 0.3)); await p.waitForTimeout(200); await logg('tryck utanför');
-await tryck('ta_emot'); await p.waitForTimeout(300); await bild('2-undersok'); await logg('ta emot');
+await tryck('ta_emot'); await p.waitForTimeout(900); await bild('2-undersok'); await logg('ta emot');
 await tryck('v_lupp'); await bild('3-lupp-vald'); await logg('lupp');
 const reg = () => p.evaluate(() => { const E = window.__pv.E(); const o = {}; for (const [k, d] of Object.entries(E.r.reg)) o[k] = { x: E.ax + d.x, y: E.ay + d.y, r: d.r }; return o; });
 let R = await reg();
@@ -48,7 +48,7 @@ await tryck('m_sprak'); await p.waitForTimeout(200); await bild('14-sprak');
 await p.evaluate(() => window.__pv.satModal({ typ: 'fler' })); await p.waitForTimeout(600); await bild('15-fler');
 // andra patienten: tillbaka-frågan
 await p.evaluate(() => window.__pv.satModal(null));
-await tryck('ta_emot'); await p.waitForTimeout(300); await bild('16-patient2');
+await tryck('ta_emot'); await p.waitForTimeout(900); await bild('16-patient2');
 await tryck('tillbaka'); await p.waitForTimeout(200); await bild('17-lamna'); await logg('lämna?');
 const miss = await p.evaluate(() => [...(window.__i18nMiss || [])]);
 console.log('fel:', fel.length ? fel : 'inga');

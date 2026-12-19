@@ -31,7 +31,7 @@ for (const stil of ['dg']) {
   await p.evaluate(() => { const pv = window.__pv; pv.L.agt.badkar = 1; pv.L.agt.rontgen = 1; pv.L.niva = 2; pv.satModal(null); pv.spara(); });
   // fall 1: hund med brutet ben
   await p.evaluate(() => window.__pv.startaFall({ id: 901, art: 'hund', namn: 'Bella', sjuk: ['benbrott'] }));
-  await p.waitForTimeout(300); await bild('3-undersok');
+  await p.waitForTimeout(900); await bild('3-undersok');
   const reg = async () => p.evaluate(() => { const E = window.__pv.E(); const o = {}; for (const [k, d] of Object.entries(E.r.reg)) o[k] = { x: E.ax + d.x, y: E.ay + d.y, r: d.r }; return o; });
   let R = await reg();
   // känn på benet
@@ -53,7 +53,7 @@ for (const stil of ['dg']) {
   await p.waitForTimeout(1600); await bild('9-resultat');
   // fall 2: katt med långa klor + lerig (två saker)
   await p.evaluate(() => { window.__pv.satModal(null); window.__pv.startaFall({ id: 902, art: 'katt', namn: 'Sigge', sjuk: ['klor', 'smuts'] }); });
-  await p.waitForTimeout(300); await bild('10-katt');
+  await p.waitForTimeout(900); await bild('10-katt');
   R = await reg();
   await p.evaluate(() => window.__pv.valj('lupp'));
   await p.mouse.move(...mus(R.tass_fram.x, R.tass_fram.y + 24)); await p.mouse.down(); await p.waitForTimeout(300); await bild('11-lupp'); await p.waitForTimeout(400); await p.mouse.up();

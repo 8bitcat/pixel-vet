@@ -10,7 +10,7 @@ const PORT = +(process.env.PORT || 8994);
 const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
-const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, bypassCSP: true });
 p.on('pageerror', (e) => fel.push(e.message));
 p.on('console', (m) => { if (m.type() === 'error') fel.push('konsol: ' + m.text()); });
 await p.addInitScript(() => { localStorage.setItem('pixelvet_v1', JSON.stringify({ mynt: 260, xp: 100, niva: 5, agt: { badkar: 1, rontgen: 1, matta: 1 }, botade: 22, tut: 99, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, fastingtang: 1, sprit: 1, spruta: 1, otoskop: 1, bomull: 1, droppar: 1, stetoskop: 1, termometer: 1, medicin: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1 }, dag: { k: '', n: 0 }, ko: [{ id: 1, art: 'katt', namn: 'Doris', sjuk: ['smuts', 'fasting'] }, { id: 2, art: 'rav', namn: 'Rocky', sjuk: ['sar'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['tagg'] }] })); });
@@ -24,7 +24,7 @@ const reg = () => p.evaluate(() => { const E = window.__pv.E(); const o = {}; fo
 const hall = async (x, y, ms) => { await p.mouse.move(...mus(x, y)); await p.mouse.down(); await p.waitForTimeout(ms); await p.mouse.up(); await p.waitForTimeout(150); };
 const gnid = async (x, y, r, varv) => { await p.mouse.move(...mus(x, y)); await p.mouse.down(); for (let i = 0; i < varv * 12; i++) { const a = (i / 12) * Math.PI * 2; await p.mouse.move(...mus(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.6)); await p.waitForTimeout(16); } await p.mouse.up(); await p.waitForTimeout(150); };
 await bild('1-vantrum');
-await tryck('ta_emot'); await p.waitForTimeout(300); await bild('2-undersok');
+await tryck('ta_emot'); await p.waitForTimeout(900); await bild('2-undersok');
 let R = await reg();
 await tryck('v_hand'); await hall(R.rygg.x, R.rygg.y, 700); await p.waitForTimeout(300); await bild('3-ett-hittat');
 await tryck('v_lupp'); await hall(R.nacke.x, R.nacke.y + 24, 800); await p.waitForTimeout(300); await bild('4-diagnos');
