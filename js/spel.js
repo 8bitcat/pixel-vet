@@ -39,9 +39,9 @@ export const NAMN = ['Bella', 'Sigge', 'Molly', 'Lufsen', 'Nala', 'Pricken', 'Do
 export const BUTIK = [
   { id: 'badkar', typ: 'maskin', ikon: 'badkar', pris: 80, niva: 1, rum: 'undersok', text: 'bu_badkar' },
   { id: 'rontgen', typ: 'maskin', ikon: 'rontgen', pris: 200, niva: 2, rum: 'undersok', text: 'bu_rontgen' },
-  { id: 'matta', typ: 'dekor', ikon: 'pensel', pris: 60, niva: 1, rum: 'vantrum', text: 'bu_matta' },
-  { id: 'soffa', typ: 'dekor', ikon: 'pensel', pris: 110, niva: 2, rum: 'vantrum', text: 'bu_soffa' },
-  { id: 'akvarium', typ: 'dekor', ikon: 'pensel', pris: 160, niva: 3, rum: 'vantrum', text: 'bu_akvarium' },
+  { id: 'matta', typ: 'dekor', ikon: 'matta', pris: 60, niva: 1, rum: 'vantrum', text: 'bu_matta' },
+  { id: 'soffa', typ: 'dekor', ikon: 'soffa', pris: 110, niva: 2, rum: 'vantrum', text: 'bu_soffa' },
+  { id: 'akvarium', typ: 'dekor', ikon: 'akvarium', pris: 160, niva: 3, rum: 'vantrum', text: 'bu_akvarium' },
   { id: 'ultraljud', typ: 'maskin', ikon: 'kugge', pris: 400, niva: 5, rum: 'undersok', text: 'bu_ultraljud' },
 ];
 
