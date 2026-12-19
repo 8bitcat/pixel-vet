@@ -389,6 +389,40 @@ async function film() {
   throw new Error('filmen blev inte klar inom tre minuter – kör koll senare');
 }
 
+//   node app/tools/asc-app.mjs forhands <fil.mp4> [--sprak en-US]   App Store-förhandsvisningen (app preview, iPhone 6,7"/6,9",
+//   886×1920, 15–30 s, tools/film.mjs). Språk utan egen film visar huvudspråkets.
+async function forhands() {
+  const fil = args.find((a, i) => i > 0 && a.endsWith('.mp4'));
+  if (!fil || !fs.existsSync(fil)) throw new Error('ange filen: node app/tools/asc-app.mjs forhands <fil.mp4>');
+  const app = await appen(), v = await versionAv(app);
+  const lok = await alla(`/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`);
+  for (const loc of (opt('sprak', '') || 'en-US').split(',')) {
+    const l = lokal(lok, loc); if (!l) { console.log(`✗ ingen lokalisering ${loc}`); continue; }
+    const sets = await alla(`/v1/appStoreVersionLocalizations/${l.id}/appPreviewSets`);
+    let set = sets.find((x) => x.attributes.previewType === 'IPHONE_67');
+    if (!set) set = (await call('POST', '/v1/appPreviewSets', { data: { type: 'appPreviewSets', attributes: { previewType: 'IPHONE_67' }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', l.id) } } })).data;
+    const gamla = await alla(`/v1/appPreviewSets/${set.id}/appPreviews`);
+    const buf = fs.readFileSync(fil), fileName = path.basename(fil);
+    const r = await call('POST', '/v1/appPreviews', { data: { type: 'appPreviews', attributes: { fileName, fileSize: buf.length, mimeType: 'video/mp4', previewFrameTimeCode: '00:00:16:00' }, relationships: { appPreviewSet: rel('appPreviewSets', set.id) } } });
+    for (const op of r.data.attributes.uploadOperations) {
+      const h = {}; for (const x of op.requestHeaders) h[x.name] = x.value;
+      const u = await fetch(op.url, { method: op.method, headers: h, body: buf.subarray(op.offset, op.offset + op.length) });
+      if (!u.ok) throw new Error(`uppladdningen av ${fileName}: ${u.status} ${await u.text()}`);
+    }
+    await call('PATCH', `/v1/appPreviews/${r.data.id}`, { data: { type: 'appPreviews', id: r.data.id, attributes: { uploaded: true, sourceFileChecksum: crypto.createHash('md5').update(buf).digest('hex') } } });
+    let klar = false;
+    for (let i = 0; i < 60 && !klar; i++) {
+      await new Promise((res) => setTimeout(res, 5000));
+      const st = (await call('GET', `/v1/appPreviews/${r.data.id}`)).data.attributes.assetDeliveryState;
+      if (st?.state === 'FAILED') throw new Error(`${loc}: filmen avvisades: ${JSON.stringify(st.errors)}`);
+      if (st?.state === 'COMPLETE' || st?.state === 'UPLOAD_COMPLETE') klar = st.state;
+    }
+    if (!klar) { console.log(`? ${loc}: filmen bearbetas fortfarande – kör koll senare`); continue; }
+    for (const g of gamla) await call('DELETE', `/v1/appPreviews/${g.id}`);
+    console.log(`✓ ${loc}: förhandsvisning ${fileName} (${(buf.length / 1e6).toFixed(1)} MB, ${klar}${gamla.length ? `, ${gamla.length} gammal borttagen` : ''})`);
+  }
+}
+
 // bara läsning: appens inskick till App Review och vad som ligger i dem
 async function inskick() {
   const app = await appen();
@@ -411,6 +445,6 @@ async function asn() {
   console.log(`✓ serveraviseringar: ${a.subscriptionStatusUrl} (${a.subscriptionStatusUrlVersion}), sandlåda ${a.subscriptionStatusUrlForSandbox}`);
 }
 
-const K = { asn, inskick, push, film, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node app/tools/asc-app.mjs skicka'); } };
+const K = { asn, inskick, push, film, forhands, koll, info, version, bilder, granskning, pris, bygge, skicka, slapp, autoslapp, nyversion, bytversion, allt: async () => { await info(); await version(); await bilder(); await granskning(); await pris(); await bygge(); console.log('Klart för inskick (kräver Carls ja): node app/tools/asc-app.mjs skicka'); } };
 if (!K[cmd]) { console.log('okänt kommando', cmd); process.exit(1); }
 await K[cmd]();

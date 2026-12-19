@@ -11,3 +11,5 @@ app/ios/App/App/config.xml
 app/store/skarmbilder/
 shots/lang-*/
 shots/anim/
+app/store/film/bilder-*/
+app/store/film/remsa*.jpg
