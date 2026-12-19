@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "title": "Skötsel efter behandlingen och garderob för veterinären",
-  "zip": "app-paket/pixelvet-1.0.2.zip",
-  "sha256": "0f80045d9b630c58974b2a4ee78dda1731b724ab5df35909095a0e14288b8808"
+  "version": "1.0.3",
+  "title": "Akutfall med ambulans och vilda djur",
+  "zip": "app-paket/pixelvet-1.0.3.zip",
+  "sha256": "b47dbc58b3960fe05487138c7171d6b62d1815e8d030cb1619113e7287ce4c10"
 }
