@@ -53,4 +53,6 @@ export default {
   akut: 'URGENTE', akut_slut: 'O tempo acabou!', akut_raddad: 'Salvo a tempo! Moedas em dobro', akut_sen: 'O tempo acabou, mas o bicho está bem',
   // s9: vilda djur
   a_uggla: 'coruja', vild: 'SELVAGEM', rub_vild: 'Animal selvagem', slapp_rub: '{namn} está curado e quer voltar para a floresta!', slapp_ut: 'Soltar pela janela', vild_tack: 'Animal salvo! +{n} moedas',
+  // p3: djurpaketen
+  k_bondgard: 'Pacote fazenda', k_bondgard_t: 'Porco, cordeiro e potro na hora', k_vilda: 'Animais selvagens', k_vilda_t: 'Raposa, ouriço e coruja na hora',
 };

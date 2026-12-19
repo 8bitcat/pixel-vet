@@ -53,4 +53,6 @@ export default {
   akut: 'AKUTNÍ', akut_slut: 'Čas vypršel!', akut_raddad: 'Zachráněn včas! Dvojité mince', akut_sen: 'Čas vypršel, ale zvířátko je zdravé',
   // s9: vilda djur
   a_uggla: 'sova', vild: 'DIVOKÉ', rub_vild: 'Divoké zvíře', slapp_rub: '{namn} je zdravý a chce zpátky do lesa!', slapp_ut: 'Vypustit oknem', vild_tack: 'Divoké zvíře zachráněno! +{n} mincí',
+  // p3: djurpaketen
+  k_bondgard: 'Balíček statek', k_bondgard_t: 'Prasátko, jehně a hříbě hned', k_vilda: 'Divoká zvířata', k_vilda_t: 'Liška, ježek a sova hned',
 };

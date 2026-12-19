@@ -30,6 +30,7 @@ const SV = {
   bu_badkar: 'Badkar – tvätta leriga djur', bu_rontgen: 'Röntgen – hitta brutna ben', bu_matta: 'Mjuk matta', bu_soffa: 'Soffa för ägarna', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultraljud – se in i magen',
   // arter
   a_hund: 'hund', a_katt: 'katt', a_kanin: 'kanin', a_marsvin: 'marsvin', a_gris: 'minigris', a_lamm: 'lamm', a_rav: 'räv',
+  k_bondgard: 'Bondgårdspaketet', k_bondgard_t: 'Gris, lamm och föl kommer direkt', k_vilda: 'Vilda djur', k_vilda_t: 'Räv, igelkott och uggla kommer direkt',
   a_uggla: 'uggla', vild: 'VILT', rub_vild: 'Vilt djur', slapp_rub: '{namn} är frisk och längtar hem till skogen!', slapp_ut: 'Släpp ut genom fönstret', vild_tack: 'Vilt djur räddat! +{n} mynt',
   akut: 'AKUT', akut_slut: 'Tiden tog slut!', akut_raddad: 'Räddad i tid! Dubbla mynt', akut_sen: 'Tiden gick ut, men djuret är friskt',
   g_titel: 'Garderob', g_body: 'Kropp', g_skin: 'Hud', g_hair: 'Frisyr', g_hcol: 'Hårfärg', g_rock: 'Rock', g_mossa: 'Mössa', g_glas: 'Glasögon', klad_mig: 'Klä mig!', g_mynt_saknas: 'För få mynt',
@@ -81,6 +82,7 @@ const EN = {
   v_forband: 'Bandage', v_gips: 'Cast', v_schampo: 'Shampoo', v_dusch: 'Shower', v_handduk: 'Towel',
   bu_badkar: 'Bathtub – wash muddy pets', bu_rontgen: 'X-ray – find broken bones', bu_matta: 'Soft rug', bu_soffa: 'Sofa for owners', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultrasound – look inside the tummy',
   a_hund: 'dog', a_katt: 'cat', a_kanin: 'bunny', a_marsvin: 'guinea pig', a_gris: 'mini pig', a_lamm: 'lamb', a_rav: 'fox',
+  k_bondgard: 'Farm pack', k_bondgard_t: 'Pig, lamb and foal come right away', k_vilda: 'Wild animals', k_vilda_t: 'Fox, hedgehog and owl come right away',
   a_uggla: 'owl', vild: 'WILD', rub_vild: 'Wild animal', slapp_rub: '{namn} is healthy and wants to go home to the forest!', slapp_ut: 'Release through the window', vild_tack: 'Wild animal saved! +{n} coins',
   akut: 'URGENT', akut_slut: 'Time is up!', akut_raddad: 'Saved in time! Double coins', akut_sen: 'Time ran out, but the pet is well',
   g_titel: 'Wardrobe', g_body: 'Body', g_skin: 'Skin', g_hair: 'Hair', g_hcol: 'Hair colour', g_rock: 'Coat', g_mossa: 'Hat', g_glas: 'Glasses', klad_mig: 'Dress me!', g_mynt_saknas: 'Not enough coins',

@@ -53,4 +53,6 @@ export default {
   akut: 'SPOED', akut_slut: 'De tijd is om!', akut_raddad: 'Op tijd gered! Dubbele munten', akut_sen: 'Te laat, maar het dier is beter',
   // s9: vilda djur
   a_uggla: 'uil', vild: 'WILD', rub_vild: 'Wild dier', slapp_rub: '{namn} is beter en wil terug naar het bos!', slapp_ut: 'Vrijlaten door het raam', vild_tack: 'Wild dier gered! +{n} munten',
+  // p3: djurpaketen
+  k_bondgard: 'Boerderijpakket', k_bondgard_t: 'Varken, lam en veulen meteen', k_vilda: 'Wilde dieren', k_vilda_t: 'Vos, egel en uil meteen',
 };

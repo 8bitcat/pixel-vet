@@ -53,4 +53,6 @@ export default {
   akut: 'ACİL', akut_slut: 'Süre doldu!', akut_raddad: 'Zamanında kurtarıldı! Çift jeton', akut_sen: 'Süre doldu ama hayvan iyileşti',
   // s9: vilda djur
   a_uggla: 'baykuş', vild: 'VAHŞİ', rub_vild: 'Vahşi hayvan', slapp_rub: '{namn} iyileşti ve ormana dönmek istiyor!', slapp_ut: 'Pencereden sal', vild_tack: 'Vahşi hayvan kurtarıldı! +{n} jeton',
+  // p3: djurpaketen
+  k_bondgard: 'Çiftlik paketi', k_bondgard_t: 'Domuz, kuzu ve tay hemen gelir', k_vilda: 'Vahşi hayvanlar', k_vilda_t: 'Tilki, kirpi ve baykuş hemen gelir',
 };

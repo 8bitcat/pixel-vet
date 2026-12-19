@@ -53,4 +53,6 @@ export default {
   akut: 'HÄTÄ', akut_slut: 'Aika loppui!', akut_raddad: 'Pelastettu ajoissa! Tuplakolikot', akut_sen: 'Aika loppui, mutta eläin on terve',
   // s9: vilda djur
   a_uggla: 'pöllö', vild: 'VILLI', rub_vild: 'Villieläin', slapp_rub: '{namn} on terve ja kaipaa kotiin metsään!', slapp_ut: 'Päästä ulos ikkunasta', vild_tack: 'Villieläin pelastettu! +{n} kolikkoa',
+  // p3: djurpaketen
+  k_bondgard: 'Maatilapaketti', k_bondgard_t: 'Possu, karitsa ja varsa heti', k_vilda: 'Villieläimet', k_vilda_t: 'Kettu, siili ja pöllö heti',
 };

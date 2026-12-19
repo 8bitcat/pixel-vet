@@ -53,4 +53,6 @@ export default {
   akut: 'AKUTT', akut_slut: 'Tiden er ute!', akut_raddad: 'Reddet i tide! Doble mynter', akut_sen: 'Tiden gikk ut, men dyret er friskt',
   // s9: vilda djur
   a_uggla: 'ugle', vild: 'VILT', rub_vild: 'Vilt dyr', slapp_rub: '{namn} er frisk og lengter hjem til skogen!', slapp_ut: 'Slipp ut gjennom vinduet', vild_tack: 'Vilt dyr reddet! +{n} mynter',
+  // p3: djurpaketen
+  k_bondgard: 'Gårdspakken', k_bondgard_t: 'Gris, lam og føll kommer med en gang', k_vilda: 'Ville dyr', k_vilda_t: 'Rev, pinnsvin og ugle kommer med en gang',
 };

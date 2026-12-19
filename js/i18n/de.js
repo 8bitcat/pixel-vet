@@ -53,4 +53,6 @@ export default {
   akut: 'NOTFALL', akut_slut: 'Die Zeit ist um!', akut_raddad: 'Rechtzeitig gerettet! Doppelte Münzen', akut_sen: 'Zeit vorbei, aber das Tier ist gesund',
   // s9: vilda djur
   a_uggla: 'Eule', vild: 'WILD', rub_vild: 'Wildtier', slapp_rub: '{namn} ist gesund und will zurück in den Wald!', slapp_ut: 'Durchs Fenster freilassen', vild_tack: 'Wildtier gerettet! +{n} Münzen',
+  // p3: djurpaketen
+  k_bondgard: 'Bauernhof-Paket', k_bondgard_t: 'Schwein, Lamm und Fohlen kommen sofort', k_vilda: 'Wildtiere', k_vilda_t: 'Fuchs, Igel und Eule kommen sofort',
 };

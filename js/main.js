@@ -5,7 +5,7 @@ import { ritaDjur, ritaRontgen, ARTER } from './djur.js';
 import { ritaRum } from './rum.js';
 import './figur.js';   // s7: veterinären (Drömgårdens figur)
 import * as U from './stil.js';
-import { AKUT_TID } from './spel.js';
+import { AKUT_TID, artOppen, PAKET } from './spel.js';
 import { L, ladda, spara, SJUK, VERKTYG, HALL, BUTIK, xpTill, fyllKo, ART_NIVA, verktygOk, UNDERSOK, VERKTYG_NIVA, dagNu, DAG_MAL, DAG_GAVA, guidePatient, nySpelare } from './spel.js';
 import { T, LANGS, LANG, setLang } from './text.js';
 import { ljud, INST, sparaInst, musikStart, musikStopp } from './ljud.js';
@@ -876,7 +876,7 @@ const MOD = {
           // maskinerna säger vilka nya patienter de ger (u7)
           const ger = b.typ === 'maskin' ? Object.entries(SJUK).filter(([, s]) => s.maskin === b.id).map(([k]) => '+ ' + T('dia_' + k)).join(', ') : '';
           text(g, T(b.text).split(' – ')[0], x + 12 + ik.w, ry + 5, { color: K.ink });
-          if (ger) text(g, ger, x + 12 + ik.w, ry + 17, { color: K.gras4 });
+          if (ger) { const maxW = w - 88 - ik.w; let gs = ger; while (gs.length > 4 && textW(gs) > maxW) gs = gs.slice(0, -2).trimEnd() + '…'; text(g, gs, x + 12 + ik.w, ry + 17, { color: K.gras4 }); }
           if (agd) text(g, '✓ ' + T('agd'), x + w - 40, ry + 12, { align: 'c', color: K.gras4 });
           else if (last) text(g, T('last', { n: b.niva }), x + w - 40, ry + 12, { align: 'c', color: K.ink2 });
           else knapp(x + w - 64, ry + 4, 56, rh - 8, String(b.pris), () => { if (L.mynt < b.pris) { ljud.fel(); return; } L.mynt -= b.pris; L.agt[b.id] = 1; spara(); ljud.mynt(); partikel(x + w - 36, ry2 + 10, 'gnista', 8); visaBygge(b.id); }, { farg: L.mynt >= b.pris ? 'gron' : 'gra', ikon: 'mynt', id: 'bu_' + b.id });
@@ -951,7 +951,7 @@ const MOD = {
         U.panel(g, kx, ky, bw, ch, st ? 'pap' : 'mork');
         const r = djurBild(a, { k: 0.16, min: st ? 'glad' : 'normal' });
         g.drawImage(st ? r.c : skugga(r), Math.round(kx + bw / 2 - (r.bbox.x0 + r.bbox.x1) / 2), Math.round(ky + 36 - r.bbox.y1));
-        const namn = st ? T('a_' + a) : (ART_NIVA[a] || 1) > L.niva ? T('niva') + ' ' + ART_NIVA[a] : '?';
+        const namn = st ? T('a_' + a) : !artOppen(a) ? T('niva') + ' ' + ART_NIVA[a] : '?';
         bryt(namn, bw - 4).slice(0, 2).forEach((rr, j, all) => text(g, rr, kx + bw / 2, ky + 38 + j * 8 - (all.length > 1 ? 1 : 0), { align: 'c', color: st ? K.ink : K.pap1 }));
         if (st) for (let j = 0; j < 3; j++) { const sx = Math.round(kx + bw / 2 - 9 + j * 7), sy = ky + ch - 6, c = j < st ? K.gul1 : K.tra2; U.rect(g, sx, sy - 1, 1, 3, c); U.rect(g, sx - 1, sy, 3, 1, c); }
       });
@@ -1004,7 +1004,9 @@ const MOD = {
   tack: {
     rita(dt) {
       const M = modal; M.t = (M.t || 0) + dt; if (!M.k2) { M.k2 = 1; konfetti(50); ljud.niva(); }
-      const p = S.PRODUCTS[M.k], w = Math.min(V.W - 20, 176), h = 92, { x, y } = lamnaRuta(null, T('k_tack'), w, h);
+      const p = S.PRODUCTS[M.k], w = Math.min(V.W - 20, 176), h = p?.paket ? 138 : 92, { x, y } = lamnaRuta(null, T('k_tack'), w, h);
+      // p3: paketets tre djur hoppar fram
+      if (p?.paket) { U.panel(g, x + 5, y + 62, w - 10, 42, 'pap'); PAKET[M.k].forEach((a, i) => { const r = djurBild(a, { k: 0.17, min: 'glad', svans: [-0.18, 0, 0.18, 0][Math.floor(M.t * 8 + i) % 4] }), hopp = Math.round(Math.abs(Math.sin(M.t * 5 + i * 1.3)) * 3); g.drawImage(r.c, Math.round(x + w * (0.2 + i * 0.3) - (r.bbox.x0 + r.bbox.x1) / 2), y + 100 - r.bbox.y1 - hopp); }); }
       U.panel(g, x + 5, y + 18, w - 10, 40, 'pap'); const ik = U.ikon(p?.ikon || 'gava'); g.drawImage(ik.c, x + 10, y + 28);
       text(g, T(p?.namn || ''), x + 16 + ik.w, y + 24, { color: K.ink }); para(T(p?.text || ''), x + 16 + ik.w, y + 35, w - 34 - ik.w);
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => (modal = null), { farg: 'orange' });

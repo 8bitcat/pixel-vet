@@ -53,4 +53,6 @@ export default {
   akut: 'URGENCE', akut_slut: 'Le temps est écoulé !', akut_raddad: 'Sauvé à temps ! Pièces doublées', akut_sen: 'Trop tard, mais la bête va bien',
   // s9: vilda djur
   a_uggla: 'chouette', vild: 'SAUVAGE', rub_vild: 'Animal sauvage', slapp_rub: '{namn} est guéri et veut rentrer dans la forêt !', slapp_ut: 'Libérer par la fenêtre', vild_tack: 'Animal sauvé ! +{n} pièces',
+  // p3: djurpaketen
+  k_bondgard: 'Pack ferme', k_bondgard_t: 'Cochon, agneau et poulain tout de suite', k_vilda: 'Animaux sauvages', k_vilda_t: 'Renard, hérisson et chouette tout de suite',
 };

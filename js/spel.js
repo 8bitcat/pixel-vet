@@ -57,6 +57,11 @@ export const sjukVerktyg = (k) => [...SJUK[k].ledtradar.map((l) => l.v), ...SJUK
 export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0, ultraljud: 1.0 };
 
 export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, hamster: 3, lamm: 4, rav: 5, uggla: 5, igelkott: 6, papegoja: 6, fol: 7, skoldpadda: 7 };
+// p3: djurpaketen öppnar tre arter direkt, oavsett nivå (allt-i-ett öppnar båda). Arterna kommer också med nivåerna.
+export const PAKET = { bondgard: ['gris', 'lamm', 'fol'], vilda: ['rav', 'igelkott', 'uggla'] };
+export const PAKET_OPPEN = new Set();
+export function oppnaPaket(k) { for (const a of k === 'allt' ? Object.values(PAKET).flat() : PAKET[k] || []) PAKET_OPPEN.add(a); }
+export const artOppen = (a) => (ART_NIVA[a] || 1) <= L.niva || PAKET_OPPEN.has(a);
 export const NAMN = ['Bella', 'Sigge', 'Molly', 'Lufsen', 'Nala', 'Pricken', 'Doris', 'Kexet', 'Milo', 'Tussan', 'Bamse', 'Luna', 'Ozzy', 'Fia', 'Morris', 'Elsa', 'Pelle', 'Smulan', 'Rocky', 'Ville', 'Saga', 'Nisse', 'Ronja', 'Bosse', 'Kanel', 'Muffin', 'Toffee', 'Pippi', 'Leo', 'Majken'];
 
 // butiken: maskiner öppnar nya fall, inredning gör väntrummet finare och ger fler stjärnor
@@ -99,7 +104,7 @@ export function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(L));
 const slump = (a) => a[Math.floor(Math.random() * a.length)];
 export function tillgangligaSjuk() { return Object.entries(SJUK).filter(([k, s]) => s.niva <= L.niva && (!s.maskin || L.agt[s.maskin]) && sjukVerktyg(k).every(verktygOk)).map(([k]) => k); }
 export function nyttFall() {
-  const arter = Object.keys(ARTER).filter((a) => (ART_NIVA[a] || 1) <= L.niva);
+  const arter = Object.keys(ARTER).filter(artOppen);
   const art = slump(arter), utan = ARTER[art].utan || [];
   const pool = tillgangligaSjuk().filter((s) => (!SJUK[s].art || SJUK[s].art === art) && (!SJUK[s].arter || SJUK[s].arter.includes(art)) && !utan.includes(s));
   // svårare fall ju högre nivå: fler sjukdomar på samma djur

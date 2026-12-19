@@ -53,4 +53,6 @@ export default {
   akut: 'DARURAT', akut_slut: 'Waktu habis!', akut_raddad: 'Selamat tepat waktu! Koin ganda', akut_sen: 'Waktu habis, tapi hewannya sehat',
   // s9: vilda djur
   a_uggla: 'burung hantu', vild: 'LIAR', rub_vild: 'Hewan liar', slapp_rub: '{namn} sudah sehat dan ingin pulang ke hutan!', slapp_ut: 'Lepaskan lewat jendela', vild_tack: 'Hewan liar selamat! +{n} koin',
+  // p3: djurpaketen
+  k_bondgard: 'Paket peternakan', k_bondgard_t: 'Babi, domba, dan anak kuda langsung datang', k_vilda: 'Hewan liar', k_vilda_t: 'Rubah, landak, dan burung hantu langsung datang',
 };

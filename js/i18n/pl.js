@@ -53,4 +53,6 @@ export default {
   akut: 'PILNE', akut_slut: 'Czas minął!', akut_raddad: 'Uratowany na czas! Podwójne monety', akut_sen: 'Czas minął, ale zwierzak jest zdrowy',
   // s9: vilda djur
   a_uggla: 'sowa', vild: 'DZIKI', rub_vild: 'Dzikie zwierzę', slapp_rub: '{namn} jest zdrowy i tęskni za lasem!', slapp_ut: 'Wypuść przez okno', vild_tack: 'Dzikie zwierzę uratowane! +{n} monet',
+  // p3: djurpaketen
+  k_bondgard: 'Pakiet farma', k_bondgard_t: 'Świnka, owieczka i źrebak od razu', k_vilda: 'Dzikie zwierzęta', k_vilda_t: 'Lis, jeż i sowa od razu',
 };
