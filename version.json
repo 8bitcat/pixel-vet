@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
-  "title": "Akutfall med ambulans och vilda djur",
-  "zip": "app-paket/pixelvet-1.0.3.zip",
-  "sha256": "b47dbc58b3960fe05487138c7171d6b62d1815e8d030cb1619113e7287ce4c10"
+  "version": "1.0.4",
+  "title": "Vårdavdelning, operationssal och djurpaketen",
+  "zip": "app-paket/pixelvet-1.0.4.zip",
+  "sha256": "df26aadd103170bac1bbf0c53fcb4f1dc9fec59ef1112f436096d56296274c3c"
 }
