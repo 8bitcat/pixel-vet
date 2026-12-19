@@ -68,7 +68,11 @@ if (IAP) {
   await p.evaluate(() => { window.__pv.L.mynt = 60; window.__pv.L.agt = { matta: 1 }; window.__pv.satModal({ typ: 'butik' }); }); await p.waitForTimeout(300);
   fs.mkdirSync('app/store/iap', { recursive: true });
   await p.screenshot({ path: 'app/store/iap/granskning.jpg', type: 'jpeg', quality: 92 });
-  console.log('✓ app/store/iap/granskning.jpg'); await p.close();
+  console.log('✓ app/store/iap/granskning.jpg');
+  // p3: djurpaketen längre ned i listan
+  for (let i = 0; i < 20; i++) { const ok = await p.evaluate(() => { const r = window.__pv.RK().kop_vilda; return !!r && r.y + r.h < window.__pv.V.H * 0.55; }); if (ok) break; await p.evaluate(() => { const m = window.__pv.modal(); m.sy = (m.sy || 0) + 24; }); await p.waitForTimeout(80); }
+  await p.waitForTimeout(200); await p.screenshot({ path: 'app/store/iap/granskning-paket.jpg', type: 'jpeg', quality: 92 });
+  console.log('✓ app/store/iap/granskning-paket.jpg'); await p.close();
 }
 console.log('fel:', fel.length ? fel : 'inga');
 await b.close(); srv.close();

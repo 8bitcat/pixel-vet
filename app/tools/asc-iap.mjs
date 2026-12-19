@@ -17,7 +17,7 @@ const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR,
 const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6849600421';   // Pixel Vet
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, 1242×2208 (node tools/tur.mjs --en --size iap --only butik)
-const REVIEW = 'Open the shop with the green Build button in the waiting room (bottom right), or tap the blue Starter Pack button under the result box after a healed patient. Each purchase starts with a grown-up question (a simple addition). Starter Pack (non-consumable) gives the bathtub, the X-ray machine and 300 coins. All-in-one (non-consumable) gives every machine and decoration in the clinic, everything added later and 500 coins. Coin Pouch (consumable) gives 250 coins and Coin Chest (consumable) 8,000 coins; coins build machines and decorations. Non-consumables can be restored in Menu (top right) > Restore purchases. Everything can be built by playing; no ads, no account needed.';
+const REVIEW = 'Open the shop with the green Build button in the waiting room (bottom right), or tap the blue Starter Pack button under the result box after a healed patient. Each purchase starts with a grown-up question (a simple addition). Starter Pack (non-consumable) gives the bathtub, the X-ray machine and 300 coins. All-in-one (non-consumable) gives every machine and decoration in the clinic, everything added later and 500 coins. Farm Pack and Wild Animals (non-consumables, further down in the shop list) each make three animal species visit the clinic right away (pig, lamb and foal / fox, hedgehog and owl); without them these animals arrive at later levels, and All-in-one includes both. Coin Pouch (consumable) gives 250 coins and Coin Chest (consumable) 8,000 coins; coins build machines and decorations. Non-consumables can be restored in Menu (top right) > Restore purchases. Everything can be built by playing; no ads, no account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -49,6 +49,10 @@ const PRODUKTER = [
     it: ['Pacchetto iniziale', 'Vasca, raggi X e 300 monete'], 'pt-BR': ['Pacote inicial', 'Banheira, raio-X e 300 moedas'], 'nl-NL': ['Startpakket', 'Bad, röntgen en 300 munten'],
     no: ['Startpakken', 'Badekar, røntgen og 300 mynter'], da: ['Startpakken', 'Badekar, røntgen og 300 mønter'], fi: ['Aloituspaketti', 'Kylpyamme, röntgen ja 300 kolikkoa'],
     pl: ['Pakiet startowy', 'Wanna, rentgen i 300 monet'], tr: ['Başlangıç paketi', 'Küvet, röntgen ve 300 altın'], id: ['Paket awal', 'Bak mandi, rontgen, dan 300 koin'], cs: ['Startovní balíček', 'Vana, rentgen a 300 mincí'] } },
+  { sku: PFX + 'bondgard', typ: 'NON_CONSUMABLE', usd: 2.99, bild: 'granskning-paket.jpg', loc: {
+    'en-US': ['Farm Pack', 'Pig, lamb and foal right away'], sv: ['Bondgårdspaketet', 'Gris, lamm och föl direkt'], 'de-DE': ['Bauernhof-Paket', 'Schwein, Lamm und Fohlen sofort'], 'fr-FR': ['Pack ferme', 'Cochon, agneau et poulain tout de suite'], 'es-ES': ['Pack granja', 'Cerdo, cordero y potro desde ya'], it: ['Pacchetto fattoria', 'Maiale, agnello e puledro subito'], 'pt-BR': ['Pacote fazenda', 'Porco, cordeiro e potro na hora'], 'nl-NL': ['Boerderijpakket', 'Varken, lam en veulen meteen'], no: ['Gårdspakken', 'Gris, lam og føll med en gang'], da: ['Bondegårdspakken', 'Gris, lam og føl med det samme'], fi: ['Maatilapaketti', 'Possu, karitsa ja varsa heti'], pl: ['Pakiet farma', 'Świnka, owieczka i źrebak od razu'], tr: ['Çiftlik paketi', 'Domuz, kuzu ve tay hemen'], id: ['Paket peternakan', 'Babi, domba, dan anak kuda langsung'], cs: ['Balíček statek', 'Prasátko, jehně a hříbě hned'] } },
+  { sku: PFX + 'vilda', typ: 'NON_CONSUMABLE', usd: 2.99, bild: 'granskning-paket.jpg', loc: {
+    'en-US': ['Wild Animals', 'Fox, hedgehog and owl right away'], sv: ['Vilda djur', 'Räv, igelkott och uggla direkt'], 'de-DE': ['Wildtiere', 'Fuchs, Igel und Eule sofort'], 'fr-FR': ['Animaux sauvages', 'Renard, hérisson et chouette direct'], 'es-ES': ['Animales salvajes', 'Zorro, erizo y búho desde ya'], it: ['Animali selvatici', 'Volpe, riccio e gufo subito'], 'pt-BR': ['Animais selvagens', 'Raposa, ouriço e coruja na hora'], 'nl-NL': ['Wilde dieren', 'Vos, egel en uil meteen'], no: ['Ville dyr', 'Rev, pinnsvin og ugle med en gang'], da: ['Vilde dyr', 'Ræv, pindsvin og ugle med det samme'], fi: ['Villieläimet', 'Kettu, siili ja pöllö heti'], pl: ['Dzikie zwierzęta', 'Lis, jeż i sowa od razu'], tr: ['Vahşi hayvanlar', 'Tilki, kirpi ve baykuş hemen'], id: ['Hewan liar', 'Rubah, landak, dan burung hantu langsung'], cs: ['Divoká zvířata', 'Liška, ježek a sova hned'] } },
   { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 9.99, loc: {
     'en-US': ['All-in-one', 'Every machine and decor, and 500 coins'], sv: ['Allt-i-ett', 'Alla maskiner, all inredning, 500 mynt'],
     'de-DE': ['Alles in einem', 'Alle Geräte und Deko, 500 Münzen'], 'fr-FR': ['Tout en un', 'Machines, déco et 500 pièces'], 'es-ES': ['Todo en uno', 'Máquinas, decoración y 500 monedas'],
@@ -173,9 +177,10 @@ if (cmd === 'allt') {
     const avail = await tyst404(call('GET', `/v2/inAppPurchases/${id}/inAppPurchaseAvailability`));
     if (!avail?.data) { await call('POST', '/v1/inAppPurchaseAvailabilities', { data: { type: 'inAppPurchaseAvailabilities', attributes: { availableInNewTerritories: true }, relationships: { inAppPurchase: { data: { type: 'inAppPurchases', id } }, availableTerritories: { data: terr.map((t) => ({ type: 'territories', id: t.id })) } } } }); console.log(`  + ${terr.length} länder (inte Kina)`); }
     // granskningsbilden, när den finns
-    if (fs.existsSync(BILD)) {
+    const bildFil = P.bild ? path.join(STORE, 'iap', P.bild) : BILD;
+    if (fs.existsSync(bildFil)) {
       const bild = await tyst404(call('GET', `/v2/inAppPurchases/${id}/appStoreReviewScreenshot`));
-      if (!bild?.data) console.log('  + granskningsbild:', await laddaUppBild(id, BILD));
+      if (!bild?.data) console.log('  + granskningsbild:', await laddaUppBild(id, bildFil));
     }
   }
   console.log('--- läget nu:');
