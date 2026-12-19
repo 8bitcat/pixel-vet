@@ -44,6 +44,10 @@ export const ARTER = {
   papegoja: { fur: 0x4cb848, ljus: 0xf6d050, inre: 0xe8a0a0, iris: 0x2a1c1e, nosfarg: 0x3a3a3a,
     huvud: [36, 34], kropp: [32, 44], lar: null, ben: [3, 3], fot: [7, 3.5], hals: 6, tassfarg: 0x9a8a90,
     oron: null, svans: 'fagel', nos: 'nabb', vingar: 0x3a8ad8, topp: 0xe84a4a, bringa: true, utan: ['ora', 'fasting', 'smuts', 'benbrott'] },
+  // s9: ugglan kommer bara som vilt djur och släpps ut genom fönstret när den är frisk
+  uggla: { fur: 0x9a6a44, ljus: 0xf2dcb4, inre: 0xe8a0a0, iris: 0xf6c030, nosfarg: 0x3a3a3a, morkt: 0x5a3a24,
+    huvud: [40, 36], kropp: [34, 42], lar: null, ben: [3, 3], fot: [7, 3.5], hals: 4, tassfarg: 0xd8b060,
+    oron: null, svans: null, nos: 'nabb', vingar: 0x7a5032, orontofsar: true, ugglaAnsikte: true, bringa: true, vild: 1, utan: ['ora', 'fasting', 'smuts', 'benbrott', 'klor'] },
   fol: { fur: 0xa86a3a, ljus: 0xfff0dc, inre: 0xe8a090, iris: 0x3a2218, nosfarg: 0x3a2828, morkt: 0x4a2c24,
     huvud: [38, 44], kropp: [30, 44], lar: [22, 24], ben: [7, 6.5], fot: [8, 5],
     oron: 'spets', svans: 'hast', nos: 'hast', man: true, bles: true, klovar: true, utan: ['klor'] },
@@ -301,6 +305,7 @@ export function ritaDjur(stilNamn, art, o = {}) {
     D.part({ line: false, shadow: false }); D.poly([[hx + s * hrx * 0.5, hy - hry * 0.82], [hx + s * hrx * 0.92, hy - hry * 1.1], [hx + s * hrx * 0.86, hy - hry * 0.58]], inreF, { l: 0.2, bev: 0.15 });
   }
 
+  if (a.orontofsar) for (const s of s2) { D.part(); tofs(hx + s * hrx * 0.6, hy - hry * 0.72, -Math.PI / 2 + s * 0.5, 16, 5.5, a.morkt); }
   if (a.topp) for (const t of [-0.4, 0, 0.4]) { D.part(); tofs(hx + t * hrx * 0.4, hy - hry * 0.82, -Math.PI / 2 + t * 0.9, 17 - Math.abs(t) * 6, 4, a.topp); }
   if (a.taggar) { D.part(); D.ell(hx, hy - hry * 0.3, hrx * 1.08, hry * 0.9, a.taggar, { tex: 0.12, seed: 3 }); for (let i = 0; i <= 12; i++) { const v = -Math.PI + 0.05 + (i / 12) * (Math.PI - 0.1); tofs(hx + Math.cos(v) * hrx * 1.02, hy - hry * 0.3 + Math.sin(v) * hry * 0.86, v + (i % 2 ? 0.12 : -0.12), 12, 4.4, i % 3 ? a.taggar : A.mix(a.taggar, 0xfff0dc, 0.25)); } }
   if (a.man) { D.part(); for (let i = 0; i < 4; i++) tofs(hx - hrx * 0.1 + i * 6, hy - hry * 0.88 + i * 3, -Math.PI / 2 + 0.6, 12, 4, a.morkt); }
@@ -317,6 +322,7 @@ export function ritaDjur(stilNamn, art, o = {}) {
     tofs(hx + s * hrx * 0.82, hy + hry * 0.42, s > 0 ? 0.35 : Math.PI - 0.35, 13, 6, c);
     tofs(hx + s * hrx * 0.72, hy + hry * 0.66, s > 0 ? 0.85 : Math.PI - 0.85, 11, 5, c);
   }
+  if (a.ugglaAnsikte) { D.part({ line: false, shadow: false }); F.clip = pa; for (const s of s2) D.ell(hx + s * hrx * 0.4, hy - hry * 0.02, hrx * 0.44, hry * 0.46, a.ljus, { tex: 0.03 }); F.clip = null; }
   if (a.vitaKinder) { D.part({ line: false, shadow: false }); F.clip = pa; for (const s of s2) D.ell(hx + s * hrx * 0.46, hy + hry * 0.62, hrx * 0.5, hry * 0.42, a.ljus, { tex: 0.04 }); F.clip = null; }
   // bles (vit rand mitt i ansiktet)
   if (a.bles) { D.part({ line: false, shadow: false }); F.clip = pa; D.cap(hx, hy - hry * 1.1, hx, hy + hry * 0.3, hrx * 0.07, hrx * 0.17, a.ljus, { tex: 0.04 }); F.clip = null; }

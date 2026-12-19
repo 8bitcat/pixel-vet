@@ -51,4 +51,6 @@ export default {
   g_titel: 'Armadio', g_body: 'Corpo', g_skin: 'Pelle', g_hair: 'Capelli', g_hcol: 'Colore capelli', g_rock: 'Camice', g_mossa: 'Cappello', g_glas: 'Occhiali', klad_mig: 'Vestimi!', g_mynt_saknas: 'Monete insufficienti',
   // s8: akutfall
   akut: 'URGENTE', akut_slut: 'Tempo scaduto!', akut_raddad: 'Salvato in tempo! Monete doppie', akut_sen: 'Tempo scaduto, ma ora sta bene',
+  // s9: vilda djur
+  a_uggla: 'gufo', vild: 'SELVATICO', rub_vild: 'Animale selvatico', slapp_rub: '{namn} è guarito e vuole tornare nel bosco!', slapp_ut: 'Libera dalla finestra', vild_tack: 'Animale salvato! +{n} monete',
 };

@@ -51,4 +51,6 @@ export default {
   g_titel: 'Šatník', g_body: 'Tělo', g_skin: 'Pleť', g_hair: 'Účes', g_hcol: 'Barva vlasů', g_rock: 'Plášť', g_mossa: 'Čepice', g_glas: 'Brýle', klad_mig: 'Obleč mě!', g_mynt_saknas: 'Málo mincí',
   // s8: akutfall
   akut: 'AKUTNÍ', akut_slut: 'Čas vypršel!', akut_raddad: 'Zachráněn včas! Dvojité mince', akut_sen: 'Čas vypršel, ale zvířátko je zdravé',
+  // s9: vilda djur
+  a_uggla: 'sova', vild: 'DIVOKÉ', rub_vild: 'Divoké zvíře', slapp_rub: '{namn} je zdravý a chce zpátky do lesa!', slapp_ut: 'Vypustit oknem', vild_tack: 'Divoké zvíře zachráněno! +{n} mincí',
 };

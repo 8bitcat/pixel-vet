@@ -51,4 +51,6 @@ export default {
   g_titel: 'Kledingkast', g_body: 'Lichaam', g_skin: 'Huid', g_hair: 'Kapsel', g_hcol: 'Haarkleur', g_rock: 'Jas', g_mossa: 'Muts', g_glas: 'Bril', klad_mig: 'Kleed me aan!', g_mynt_saknas: 'Te weinig munten',
   // s8: akutfall
   akut: 'SPOED', akut_slut: 'De tijd is om!', akut_raddad: 'Op tijd gered! Dubbele munten', akut_sen: 'Te laat, maar het dier is beter',
+  // s9: vilda djur
+  a_uggla: 'uil', vild: 'WILD', rub_vild: 'Wild dier', slapp_rub: '{namn} is beter en wil terug naar het bos!', slapp_ut: 'Vrijlaten door het raam', vild_tack: 'Wild dier gered! +{n} munten',
 };

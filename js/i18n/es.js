@@ -51,4 +51,6 @@ export default {
   g_titel: 'Armario', g_body: 'Cuerpo', g_skin: 'Piel', g_hair: 'Peinado', g_hcol: 'Color de pelo', g_rock: 'Bata', g_mossa: 'Gorro', g_glas: 'Gafas', klad_mig: '¡Vísteme!', g_mynt_saknas: 'Faltan monedas',
   // s8: akutfall
   akut: 'URGENTE', akut_slut: '¡Se acabó el tiempo!', akut_raddad: '¡Salvado a tiempo! Monedas dobles', akut_sen: 'Se acabó el tiempo, pero está sano',
+  // s9: vilda djur
+  a_uggla: 'búho', vild: 'SALVAJE', rub_vild: 'Animal salvaje', slapp_rub: '¡{namn} está sano y quiere volver al bosque!', slapp_ut: 'Soltar por la ventana', vild_tack: '¡Animal salvaje salvado! +{n} monedas',
 };

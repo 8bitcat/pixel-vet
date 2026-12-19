@@ -51,4 +51,6 @@ export default {
   g_titel: 'Lemari', g_body: 'Tubuh', g_skin: 'Kulit', g_hair: 'Rambut', g_hcol: 'Warna rambut', g_rock: 'Jas', g_mossa: 'Topi', g_glas: 'Kacamata', klad_mig: 'Dandani aku!', g_mynt_saknas: 'Koin kurang',
   // s8: akutfall
   akut: 'DARURAT', akut_slut: 'Waktu habis!', akut_raddad: 'Selamat tepat waktu! Koin ganda', akut_sen: 'Waktu habis, tapi hewannya sehat',
+  // s9: vilda djur
+  a_uggla: 'burung hantu', vild: 'LIAR', rub_vild: 'Hewan liar', slapp_rub: '{namn} sudah sehat dan ingin pulang ke hutan!', slapp_ut: 'Lepaskan lewat jendela', vild_tack: 'Hewan liar selamat! +{n} koin',
 };

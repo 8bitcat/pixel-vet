@@ -51,4 +51,6 @@ export default {
   g_titel: 'Gardırop', g_body: 'Vücut', g_skin: 'Ten', g_hair: 'Saç', g_hcol: 'Saç rengi', g_rock: 'Önlük', g_mossa: 'Şapka', g_glas: 'Gözlük', klad_mig: 'Beni giydir!', g_mynt_saknas: 'Yeterli jeton yok',
   // s8: akutfall
   akut: 'ACİL', akut_slut: 'Süre doldu!', akut_raddad: 'Zamanında kurtarıldı! Çift jeton', akut_sen: 'Süre doldu ama hayvan iyileşti',
+  // s9: vilda djur
+  a_uggla: 'baykuş', vild: 'VAHŞİ', rub_vild: 'Vahşi hayvan', slapp_rub: '{namn} iyileşti ve ormana dönmek istiyor!', slapp_ut: 'Pencereden sal', vild_tack: 'Vahşi hayvan kurtarıldı! +{n} jeton',
 };

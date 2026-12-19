@@ -51,4 +51,6 @@ export default {
   g_titel: 'Garde-robe', g_body: 'Corps', g_skin: 'Peau', g_hair: 'Coiffure', g_hcol: 'Cheveux', g_rock: 'Blouse', g_mossa: 'Bonnet', g_glas: 'Lunettes', klad_mig: 'Habille-moi !', g_mynt_saknas: 'Pas assez de pièces',
   // s8: akutfall
   akut: 'URGENCE', akut_slut: 'Le temps est écoulé !', akut_raddad: 'Sauvé à temps ! Pièces doublées', akut_sen: 'Trop tard, mais la bête va bien',
+  // s9: vilda djur
+  a_uggla: 'chouette', vild: 'SAUVAGE', rub_vild: 'Animal sauvage', slapp_rub: '{namn} est guéri et veut rentrer dans la forêt !', slapp_ut: 'Libérer par la fenêtre', vild_tack: 'Animal sauvé ! +{n} pièces',
 };

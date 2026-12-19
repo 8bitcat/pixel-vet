@@ -51,4 +51,6 @@ export default {
   g_titel: 'Guarda-roupa', g_body: 'Corpo', g_skin: 'Pele', g_hair: 'Cabelo', g_hcol: 'Cor do cabelo', g_rock: 'Jaleco', g_mossa: 'Gorro', g_glas: 'Óculos', klad_mig: 'Me vista!', g_mynt_saknas: 'Moedas insuficientes',
   // s8: akutfall
   akut: 'URGENTE', akut_slut: 'O tempo acabou!', akut_raddad: 'Salvo a tempo! Moedas em dobro', akut_sen: 'O tempo acabou, mas o bicho está bem',
+  // s9: vilda djur
+  a_uggla: 'coruja', vild: 'SELVAGEM', rub_vild: 'Animal selvagem', slapp_rub: '{namn} está curado e quer voltar para a floresta!', slapp_ut: 'Soltar pela janela', vild_tack: 'Animal salvo! +{n} moedas',
 };

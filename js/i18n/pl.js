@@ -51,4 +51,6 @@ export default {
   g_titel: 'Szafa', g_body: 'Ciało', g_skin: 'Skóra', g_hair: 'Fryzura', g_hcol: 'Kolor włosów', g_rock: 'Fartuch', g_mossa: 'Czapka', g_glas: 'Okulary', klad_mig: 'Ubierz mnie!', g_mynt_saknas: 'Za mało monet',
   // s8: akutfall
   akut: 'PILNE', akut_slut: 'Czas minął!', akut_raddad: 'Uratowany na czas! Podwójne monety', akut_sen: 'Czas minął, ale zwierzak jest zdrowy',
+  // s9: vilda djur
+  a_uggla: 'sowa', vild: 'DZIKI', rub_vild: 'Dzikie zwierzę', slapp_rub: '{namn} jest zdrowy i tęskni za lasem!', slapp_ut: 'Wypuść przez okno', vild_tack: 'Dzikie zwierzę uratowane! +{n} monet',
 };

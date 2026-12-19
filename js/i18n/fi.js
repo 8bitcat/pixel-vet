@@ -51,4 +51,6 @@ export default {
   g_titel: 'Vaatekaappi', g_body: 'Vartalo', g_skin: 'Iho', g_hair: 'Kampaus', g_hcol: 'Hiusväri', g_rock: 'Takki', g_mossa: 'Pipo', g_glas: 'Lasit', klad_mig: 'Pue minut!', g_mynt_saknas: 'Liian vähän kolikoita',
   // s8: akutfall
   akut: 'HÄTÄ', akut_slut: 'Aika loppui!', akut_raddad: 'Pelastettu ajoissa! Tuplakolikot', akut_sen: 'Aika loppui, mutta eläin on terve',
+  // s9: vilda djur
+  a_uggla: 'pöllö', vild: 'VILLI', rub_vild: 'Villieläin', slapp_rub: '{namn} on terve ja kaipaa kotiin metsään!', slapp_ut: 'Päästä ulos ikkunasta', vild_tack: 'Villieläin pelastettu! +{n} kolikkoa',
 };

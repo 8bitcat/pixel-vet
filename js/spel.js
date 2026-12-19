@@ -56,7 +56,7 @@ export const sjukVerktyg = (k) => [...SJUK[k].ledtradar.map((l) => l.v), ...SJUK
 // hålltid vid undersökning
 export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0, ultraljud: 1.0 };
 
-export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, hamster: 3, lamm: 4, rav: 5, igelkott: 6, papegoja: 6, fol: 7, skoldpadda: 7 };
+export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, hamster: 3, lamm: 4, rav: 5, uggla: 5, igelkott: 6, papegoja: 6, fol: 7, skoldpadda: 7 };
 export const NAMN = ['Bella', 'Sigge', 'Molly', 'Lufsen', 'Nala', 'Pricken', 'Doris', 'Kexet', 'Milo', 'Tussan', 'Bamse', 'Luna', 'Ozzy', 'Fia', 'Morris', 'Elsa', 'Pelle', 'Smulan', 'Rocky', 'Ville', 'Saga', 'Nisse', 'Ronja', 'Bosse', 'Kanel', 'Muffin', 'Toffee', 'Pippi', 'Leo', 'Majken'];
 
 // butiken: maskiner öppnar nya fall, inredning gör väntrummet finare och ger fler stjärnor
@@ -115,7 +115,9 @@ export function nyttFall() {
   if (!sjuk.length) sjuk.push(utan.includes('klor') ? 'tagg' : 'klor');
   L.nr++;
   const upptagna = new Set((L.ko || []).map((f) => f.namn)), lediga = NAMN.filter((n) => !upptagna.has(n));   // aldrig två med samma namn i kön
-  return { id: L.nr, art, namn: slump(lediga.length ? lediga : NAMN), sjuk };
+  // s9: vilda djur (ugglan alltid, igelkotten ibland) släpps ut genom fönstret när de är friska
+  const vild = ARTER[art].vild || (art === 'igelkott' && Math.random() < 0.4) ? 1 : 0;
+  return { id: L.nr, art, namn: slump(lediga.length ? lediga : NAMN), sjuk, ...(vild ? { vild } : {}) };
 }
 // s8: akutfall från nivå 6. Ungefär var femte ny patient kommer med ambulans och går först i kön (den första alltid)
 export const AKUT_NIVA = 6, AKUT_TID = 80;

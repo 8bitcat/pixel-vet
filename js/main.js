@@ -180,7 +180,7 @@ SC.vantrum = {
       const bx = Math.round(cx + bw * 0.2), by = y + r.bbox.y0 - bhb - 4 - (Math.sin(tid * 4 + i) > 0.6 ? 1 : 0);
       U.bubbla(g, bx - (bwb >> 1), by, bwb, bhb, bx - 3, by + bhb + 6);
       g.drawImage(ik.c, bx - (ik.w >> 1), by + Math.round((bhb - ik.h) / 2));
-      if (f.akut) akutLapp(bx - (bwb >> 1) - 2, by + 2, 'r');
+      if (f.akut || f.vild) akutLapp(bx - (bwb >> 1) - 2, by + 2, 'r', !f.akut);
       if (f.sjuk.length > 1) text(g, '+' + (f.sjuk.length - 1), bx + (bwb >> 1) + 1, by - 1, { color: K.vit, outline: K.kontur });
       if (i === 0) { const nw = textW(f.namn) + 10; U.panel(g, cx - nw / 2, fy + 4, nw, 13, 'pap'); text(g, f.namn, cx, fy + 7, { align: 'c', color: K.ink }); }
       else text(g, f.namn, cx, fy + 5, { align: 'c', color: K.vit, outline: K.kontur });
@@ -264,7 +264,7 @@ function djurOpt() {
   const sj = {}; for (const s of E.fall.sjuk) if (!E.ute[s]) sj[s] = 1;
   let min = 'normal';
   if (E.minOver && E.t < E.minTill) min = E.minOver;
-  else if (E.fas === 'klar' || (E.fas === 'skotsel' && E.sk.n)) min = 'glad';
+  else if (E.fas === 'klar' || E.fas === 'slapp' || (E.fas === 'skotsel' && E.sk.n)) min = 'glad';
   else if (E.t % 3.4 < 0.14) min = 'blink';
   const vift = E.fas === 'klar' || (E.fas === 'skotsel' && E.sk.n) || (E.minOver === 'glad' && E.t < E.minTill) ? [-0.18, 0, 0.18, 0][Math.floor(E.t * 10) % 4] : [0, 0.06][Math.floor(E.t * 1.6) % 2];
   return { k: E.k, min, svans: vift, sjuk: sj, klar: { ...E.klar }, klippt: [...E.klippt], stygn: E.stygn, smuts: Math.ceil(E.smuts * 5) / 5, tvattat: E.tvattat };
@@ -376,11 +376,14 @@ SC.undersok = {
       g.drawImage(r.c, Math.round(E.ax + ox), Math.round(E.ay + oy));
     } else {
       if (!E.landat2) { E.landat2 = true; ljud.pop(); partikel(cx - bw * 0.6, lay.bordY - 2, 'damm', 3, { sprid: 30, upp: 12 }); partikel(cx + bw * 0.6, lay.bordY - 2, 'damm', 3, { sprid: 30, upp: 12 }); }
-      g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -2; j <= 1; j++) { const w = Math.round(bw * 0.9 * Math.sqrt(1 - (j * j) / 6)); g.fillRect(Math.round(cx - w), lay.bordY - 2 + j, w * 2, 1); }
-      g.drawImage(r.c, E.ax + skak, E.ay - andas - skotselHopp());
+      if (E.slapp) ritaSlapp(dt, r);
+      else {
+        g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -2; j <= 1; j++) { const w = Math.round(bw * 0.9 * Math.sqrt(1 - (j * j) / 6)); g.fillRect(Math.round(cx - w), lay.bordY - 2 + j, w * 2, 1); }
+        g.drawImage(r.c, E.ax + skak, E.ay - andas - skotselHopp());
+      }
     }
     // skum, gips och salva som ligger på djuret
-    if (ip >= 1) for (const f of E.flack) {
+    if (ip >= 1 && !E.slapp) for (const f of E.flack) {
       const x = E.ax + f.x, y = E.ay + f.y - andas;
       const c = f.typ === 'skum' ? ['#ffffff', '#e0f0ff'] : f.typ === 'gips' ? ['#fbf8f0', '#d8d0c0'] : ['#e8fff0', '#a8e0c0'];
       U.rect(g, x - f.r, y - f.r + 1, f.r * 2 + 1, f.r * 2 - 1, c[0]); U.rect(g, x - f.r + 1, y - f.r, f.r * 2 - 1, f.r * 2 + 1, c[0]); U.rect(g, x - f.r + 1, y + f.r - 1, f.r * 2 - 1, 1, c[1]);
@@ -438,12 +441,12 @@ SC.undersok = {
       rader.forEach((rr, i) => text(g, rr, x + 5, y + 4 + i * 10, { color: b.typ === 'info' ? K.ink2 : K.ink }));
     }
     rubrik(lay);
-    if (E.fas === 'diagnosKlar') diagnosKort(lay, dt); else if (E.fas === 'skotsel') skotselLada(lay); else verktygsla(lay);
+    if (E.fas === 'diagnosKlar') diagnosKort(lay, dt); else if (E.fas === 'skotsel') skotselLada(lay); else if (E.fas === 'slapp') slappLada(lay); else verktygsla(lay);
     // tillbaka: 22 × 22 bildpunkter = 44 × 44 punkter, och en fråga innan patienten lämnas (u5)
     knapp(4, lay.headY + 3, 22, 22, '', () => (modal = { typ: 'lamna' }), { farg: 'pap', id: 'tillbaka' });
     pil(g, 15, lay.headY + 13);
     // s6: efter behandlingen kommer skötseln (inte i guiden, som går rakt till resultatet)
-    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) { if (L.tut >= 99 && !E.sk) borjaSkotsel(); else oppnaResultat(); }
+    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) { if (E.fall.vild && L.tut >= 99) { E.fas = 'slapp'; E.verktyg = null; } else if (L.tut >= 99 && !E.sk) borjaSkotsel(); else oppnaResultat(); }
     if (E.fas === 'skotsel' && E.sk.allaT && E.t - E.sk.allaT > 1.3 && !modal) oppnaResultat();
   },
 };
@@ -467,7 +470,29 @@ function ambBil(x, y, blink) {
   U.rect(g, x + 3, y + 8, 3, 2, K.kontur); U.rect(g, x + 12, y + 8, 3, 2, K.kontur);
 }
 // en röd lapp «AKUT» (h = högerkanten vid x)
-function akutLapp(x, y, h) { const s2 = T('akut'), w = textW(s2) + 5; if (h === 'r') x -= w; const on = Math.floor(tid * 3) % 2; U.rect(g, x, y, w, 10, K.kontur); U.rect(g, x + 1, y + 1, w - 2, 8, on ? '#e8604c' : '#c23e3a'); text(g, s2, x + 3, y + 1, { color: K.vit }); }
+function akutLapp(x, y, h, vild) { const s2 = T(vild ? 'vild' : 'akut'), w = textW(s2) + 5; if (h === 'r') x -= w; const on = vild || Math.floor(tid * 3) % 2; U.rect(g, x, y, w, 10, K.kontur); U.rect(g, x + 1, y + 1, w - 2, 8, vild ? '#4f9a4a' : on ? '#e8604c' : '#c23e3a'); text(g, s2, x + 3, y + 1, { color: K.vit }); }
+// ---------- s9: vilda djur flyger eller springer ut genom fönstret när de är friska ----------
+const VILD_BONUS = 15;
+function slappLada(lay) {
+  const { W } = V, { trayY, trayH } = lay;
+  U.panel(g, 2, trayY, W - 4, trayH + V.bot + 2, 'ram');
+  text(g, T('rub_vild'), 10, trayY + 4, { color: K.vit, shadow: K.tra4 });
+  if (!E.slapp) knapp(10, trayY + 20, W - 20, 30, T('slapp_ut'), () => { E.slapp = { t: 0 }; ljud.pop(); S.handelse('vild_slappt'); }, { farg: 'gron', id: 'slapp', ikon: 'hjarta' });
+}
+function ritaSlapp(dt, r0) {
+  const S2 = E.slapp; S2.t += dt; const t = S2.t, fagel = E.fall.art === 'uggla';
+  const lay = layoutU(), wx = 27, wy = Math.max(Math.round(V.H * 0.2) + 20, lay.headY + lay.headH + 8);
+  const cx0 = E.ax + (r0.bbox.x0 + r0.bbox.x1) / 2, cy0 = E.ay + (r0.bbox.y0 + r0.bbox.y1) / 2;
+  if (t < 1.3) {
+    const q = t / 1.3, e = q * q * (3 - 2 * q), k = Math.max(0.06, Math.round(E.k * (1 - e * 0.86) * 50) / 50);
+    const r = djurBild(E.fall.art, { ...djurOpt(), k, min: 'glad' });
+    const fl = fagel ? Math.round(Math.sin(t * 24) * 3) : -Math.round(Math.abs(Math.sin(t * 14)) * 3);
+    const x = cx0 + (wx - cx0) * e, y = cy0 + (wy - cy0) * e - Math.sin(e * Math.PI) * 10 + fl;
+    g.drawImage(r.c, Math.round(x - (r.bbox.x0 + r.bbox.x1) / 2), Math.round(y - (r.bbox.y0 + r.bbox.y1) / 2));
+    if (fagel && Math.random() < dt * 6) partikel(x, y, 'gnista', 1, { upp: 8 });
+  } else if (!S2.ut) { S2.ut = 1; partikel(wx, wy, 'hjarta', 8, { liv: 1.3, upp: 35, sprid: 50 }); ljud.klar(); }
+  if (t > 2.1 && !modal) oppnaResultat();
+}
 // ---------- s7: veterinären och garderoben. Rock, mössa och glasögon köps med mynt; kropp, hud och hår är gratis ----------
 const ROCKAR = [[0, 0], [4, 60], [2, 60], [7, 60], [5, 80], [9, 80], [10, 200]];   // [färg, pris]
 const MOSSOR = [[3, 0, 0], [5, 0, 40], [9, 4, 50], [18, 7, 60], [19, 3, 60], [10, 1, 90], [25, 8, 80], [11, 2, 250]];   // [hatt, färg, pris]
@@ -637,7 +662,7 @@ function rubrik(lay) {
   const { W } = V, f = E.fall, y = lay.headY;
   U.panel(g, 2, y, W - 4, lay.headH, 'ram');
   text(g, f.namn + ' · ' + T('a_' + f.art), 30, y + 6, { color: K.vit, shadow: K.tra4 });
-  if (E.akut) akutLapp(30 + textW(f.namn + ' · ' + T('a_' + f.art)) + 5, y + 5);
+  if (E.akut || f.vild) akutLapp(30 + textW(f.namn + ' · ' + T('a_' + f.art)) + 5, y + 5, null, !E.akut);
   // en ruta per fynd; tomma rutor väntar på nästa fynd (m3)
   const n = E.clues.length; E.clues.forEach((c, i) => { const x = W - 8 - (n - i) * 10, yy = y + 6; U.rect(g, x, yy, 8, 8, K.kontur); U.rect(g, x + 1, yy + 1, 6, 6, c.hittad ? K.gras1 : K.pap2); if (c.hittad) text(g, '✓', x + 1, yy, { color: K.vit }); });
   const px = 30, pw = W - 34, py = y + 28;
@@ -648,8 +673,8 @@ function rubrik(lay) {
     if (f.sjuk.length > 1) rader.push(T('fel_antal', { n: f.sjuk.length, m: hittade }));
     else if (!E.verktyg) rader.push(...wrapT(T('hitta'), W - 18));
     rader.slice(0, 3).forEach((r, i) => text(g, r, 9, py + 2 + i * 10, { color: i >= rader.length - (f.sjuk.length > 1 ? 1 : 0) && f.sjuk.length > 1 ? K.rod2 : K.ink }));
-  } else if (E.fas === 'skotsel') {
-    para(T('vard_rub', { namn: f.namn }), 9, py + 2, W - 18, { color: K.gras4 });
+  } else if (E.fas === 'skotsel' || E.fas === 'slapp') {
+    para(T(E.fas === 'slapp' ? 'slapp_rub' : 'vard_rub', { namn: f.namn }), 9, py + 2, W - 18, { color: K.gras4 });
   } else if (E.fas === 'diagnosKlar' || E.fas === 'klar') {
     // diagnosen står under rubriken, så att djurets ansikte syns hela tiden (u3); den glider ned från rubriken (a3)
     const glid = E.fas === 'diagnosKlar' ? Math.round(Math.max(0, 1 - E.kortT * 5) * -8) : 0;
@@ -742,7 +767,9 @@ function oppnaResultat() {
   const karlekN = E.sk?.n || 0; if (E.sk) S.handelse('skotsel_' + karlekN);
   // s8: ett akutfall i tid ger dubbla mynt
   const akut = E.akut ? (E.akut.slut ? 2 : 1) : 0; if (akut) S.handelse(akut === 1 ? 'akut_raddad' : 'akut_sen');
-  modal = { typ: 'resultat', t: 0, stj, mynt: mynt * (akut === 1 ? 2 : 1) + karlekN * 3, xp, dagGava, nyttKort, karlek: karlekN, akut, mal: nastaMal() };
+  // s9: ett vilt djur som släppts ut ger 15 mynt extra
+  const vild = E.fall.vild && E.slapp ? 1 : 0;
+  modal = { typ: 'resultat', t: 0, stj, mynt: mynt * (akut === 1 ? 2 : 1) + karlekN * 3 + vild * VILD_BONUS, xp, dagGava, nyttKort, karlek: karlekN, akut, vild, mal: nastaMal() };
 }
 function lamnaRuta(rad, titel, w, h) {
   const { W, H } = V, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
@@ -776,9 +803,9 @@ const MOD = {
       text(g, '+' + M.xp + ' XP', Math.round(W / 2 + 14), y + 32 + ik.h, { color: K.ink2 });
       // varför det blev så många stjärnor (m4, u6)
       stjR.forEach((r, i) => text(g, r, W / 2, y + 46 + ik.h + i * 10, { align: 'c', color: M.stj < 3 ? K.rod2 : K.ink2 }));
-      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : M.nyttKort ? T('album_ny') : M.karlek ? T('vard_tack', { n: M.karlek * 3 }) : M.akut ? '' : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava || M.nyttKort || M.karlek ? K.gras4 : K.ink2 });
+      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : M.nyttKort ? T('album_ny') : M.karlek ? T('vard_tack', { n: M.karlek * 3 }) : M.akut || M.vild ? '' : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava || M.nyttKort || M.karlek ? K.gras4 : K.ink2 });
       // s8: akutfallet på en egen rad (förklarar de dubbla mynten)
-      if (M.akut) text(g, T(M.akut === 1 ? 'akut_raddad' : 'akut_sen'), W / 2, y + 48 + stjR.length * 10 + ik.h + ((M.dagGava || M.nyttKort || M.karlek) ? 11 : 0), { align: 'c', color: M.akut === 1 ? K.rod2 : K.ink2 });
+      if (M.akut || M.vild) text(g, M.akut ? T(M.akut === 1 ? 'akut_raddad' : 'akut_sen') : T('vild_tack', { n: VILD_BONUS }), W / 2, y + 48 + stjR.length * 10 + ik.h + ((M.dagGava || M.nyttKort || M.karlek) ? 11 : 0), { align: 'c', color: M.akut === 1 ? K.rod2 : M.vild && !M.akut ? K.gras4 : K.ink2 });
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => fortsatt(M), { farg: 'orange', id: 'fortsatt' });
       // under rutan: hur nära nästa maskin är (u6)
       if (M.mal) {
@@ -914,7 +941,8 @@ const MOD = {
   album: {
     rita() {
       const { W } = V, arter = Object.keys(ARTER).sort((a, b) => (ART_NIVA[a] || 1) - (ART_NIVA[b] || 1));
-      const kol = 3, w = Math.min(W - 10, 188), cw = Math.floor((w - 10) / kol), ch = 60, rader = Math.ceil(arter.length / kol);
+      // fyra kolumner när tre inte ryms på höjden (iPhone SE med 13 arter)
+      const kol = 68 + Math.ceil(arter.length / 3) * 62 > V.H - V.top - V.bot - 6 ? 4 : 3, w = Math.min(W - 10, 188), cw = Math.floor((w - 10) / kol), ch = 60, rader = Math.ceil(arter.length / kol);
       const h = 34 + rader * (ch + 2) + 34, { x, y } = lamnaRuta(null, T('album'), w, h);
       const har = arter.filter((a) => L.album[a]).length;
       text(g, T('album_antal', { n: har, m: arter.length }), W / 2, y + 19, { align: 'c', color: K.pap1 });

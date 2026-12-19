@@ -51,4 +51,6 @@ export default {
   g_titel: 'Garderobe', g_body: 'Kropp', g_skin: 'Hud', g_hair: 'Frisyre', g_hcol: 'Hårfarge', g_rock: 'Frakk', g_mossa: 'Lue', g_glas: 'Briller', klad_mig: 'Kle på meg!', g_mynt_saknas: 'For få mynter',
   // s8: akutfall
   akut: 'AKUTT', akut_slut: 'Tiden er ute!', akut_raddad: 'Reddet i tide! Doble mynter', akut_sen: 'Tiden gikk ut, men dyret er friskt',
+  // s9: vilda djur
+  a_uggla: 'ugle', vild: 'VILT', rub_vild: 'Vilt dyr', slapp_rub: '{namn} er frisk og lengter hjem til skogen!', slapp_ut: 'Slipp ut gjennom vinduet', vild_tack: 'Vilt dyr reddet! +{n} mynter',
 };
