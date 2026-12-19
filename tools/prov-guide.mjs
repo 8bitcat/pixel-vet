@@ -47,7 +47,7 @@ await tryck('meny'); await p.waitForTimeout(200); await bild('13-meny'); await l
 await tryck('m_sprak'); await p.waitForTimeout(200); await bild('14-sprak');
 await p.evaluate(() => window.__pv.satModal({ typ: 'fler' })); await p.waitForTimeout(600); await bild('15-fler');
 // andra patienten: tillbaka-frågan
-await p.evaluate(() => window.__pv.satModal(null));
+await p.evaluate(() => window.__pv.satModal(null)); await p.waitForTimeout(400);
 await tryck('ta_emot'); await p.waitForTimeout(900); await bild('16-patient2');
 await tryck('tillbaka'); await p.waitForTimeout(200); await bild('17-lamna'); await logg('lämna?');
 const miss = await p.evaluate(() => [...(window.__i18nMiss || [])]);
