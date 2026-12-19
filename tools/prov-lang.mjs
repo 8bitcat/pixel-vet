@@ -39,7 +39,7 @@ await p.evaluate(() => window.__pv.valj('handduk')); await gnid(R.kropp.x, R.kro
 await p.evaluate(() => window.__pv.valj('fastingtang')); R = await reg(); await p.waitForTimeout(400); await bild('9-dra-hand');
 await p.mouse.move(...mus(R.nacke.x, R.nacke.y)); await p.mouse.down(); await p.mouse.move(...mus(R.nacke.x + 12, R.nacke.y - 6), { steps: 4 }); await bild('10-dra'); await p.mouse.move(...mus(R.nacke.x + 30, R.nacke.y - 14), { steps: 4 }); await p.mouse.up();
 await p.evaluate(() => window.__pv.valj('sprit')); await hall(R.nacke.x, R.nacke.y, 1000);
-await p.waitForTimeout(3200); await bild('11-resultat');
+await p.waitForTimeout(3200); await p.evaluate(() => { if (window.__pv.E()?.fas === 'skotsel') window.__pv.satModal({ typ: 'resultat' }); }); await p.waitForTimeout(1600); await bild('11-resultat');
 await tryck('fortsatt'); await p.waitForTimeout(1200); await bild('12-niva');
 await p.evaluate(() => window.__pv.satModal({ typ: 'butik' })); await p.waitForTimeout(300); await bild('13-butik');
 await p.mouse.move(...mus(V.W / 2 - 40, V.H * 0.6)); await p.mouse.down(); await p.mouse.move(...mus(V.W / 2 - 40, V.H * 0.3), { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(200); await bild('14-butik-rullad');

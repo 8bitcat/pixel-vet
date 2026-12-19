@@ -50,7 +50,7 @@ for (const stil of ['dg']) {
   await gnid(R.framben.x, R.framben.y, 6, 2); await bild('7-gips');
   await gnid(R.framben.x, R.framben.y, 6, 6);
   await p.waitForTimeout(400); await bild('8-klar');
-  await p.waitForTimeout(1600); await bild('9-resultat');
+  await p.waitForTimeout(1600); await p.evaluate(() => { if (window.__pv.E()?.fas === 'skotsel') window.__pv.satModal({ typ: 'resultat' }); }); await p.waitForTimeout(1600); await bild('9-resultat');
   // fall 2: katt med långa klor + lerig (två saker)
   await p.evaluate(() => { window.__pv.satModal(null); window.__pv.startaFall({ id: 902, art: 'katt', namn: 'Sigge', sjuk: ['klor', 'smuts'] }); });
   await p.waitForTimeout(900); await bild('10-katt');

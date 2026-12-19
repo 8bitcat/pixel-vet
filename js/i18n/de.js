@@ -45,4 +45,6 @@ export default {
   album: 'Tieralbum', album_ny: 'Neue Karte im Album!', album_antal: '{n} von {m} Tieren',
   // s4: ultraljudet
   v_ultraljud: 'Ultraschall', sym_mage: '{namn} will nicht fressen und der Bauch ist hart.', sym_valpar: '{namn} ist müde und frisst extra viel.', dia_mage: 'Hat eine Socke gefressen', dia_valpar: 'Bekommt Babys', fy_mage1: 'Au! Der Bauch tut weh.', fy_mage2: 'Es hat eine Socke gefressen!', fy_valp1: 'Mehrere kleine Herzen schlagen!', fy_valp2: 'Da sind Babys im Bauch!', st_mage1: 'Gib Medizin, damit die Socke rauskommt', st_mage2: 'Gib Flüssigkeit mit der Spritze', st_valp: 'Gib der Mama Vitamine', sk_mage1: 'Medizin', sk_mage2: 'Flüssig', sk_valp: 'Vitamine',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Bürste', v_godis: 'Leckerli', v_boll: 'Ball', rub_vard: 'Liebe geben', vard_rub: '{namn} ist gesund! Bürsten, Leckerli geben und spielen.', vard_klar: 'Fertig', vard_tack: '+{n} Münzen für die Liebe',
 };

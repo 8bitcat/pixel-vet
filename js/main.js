@@ -257,9 +257,9 @@ function djurOpt() {
   const sj = {}; for (const s of E.fall.sjuk) if (!E.ute[s]) sj[s] = 1;
   let min = 'normal';
   if (E.minOver && E.t < E.minTill) min = E.minOver;
-  else if (E.fas === 'klar') min = 'glad';
+  else if (E.fas === 'klar' || (E.fas === 'skotsel' && E.sk.n)) min = 'glad';
   else if (E.t % 3.4 < 0.14) min = 'blink';
-  const vift = E.fas === 'klar' || (E.minOver === 'glad' && E.t < E.minTill) ? [-0.18, 0, 0.18, 0][Math.floor(E.t * 10) % 4] : [0, 0.06][Math.floor(E.t * 1.6) % 2];
+  const vift = E.fas === 'klar' || (E.fas === 'skotsel' && E.sk.n) || (E.minOver === 'glad' && E.t < E.minTill) ? [-0.18, 0, 0.18, 0][Math.floor(E.t * 10) % 4] : [0, 0.06][Math.floor(E.t * 1.6) % 2];
   return { k: E.k, min, svans: vift, sjuk: sj, klar: { ...E.klar }, klippt: [...E.klippt], stygn: E.stygn, smuts: Math.ceil(E.smuts * 5) / 5, tvattat: E.tvattat };
 }
 const satMin = (m, s) => { E.minOver = m; E.minTill = E.t + s; };
@@ -311,6 +311,7 @@ function stegKlar() {
 SC.undersok = {
   ned() {
     if (!E || !iDjurytan(P.x, P.y) || E.t < IN_T) return;
+    if (E.fas === 'skotsel') { skotselNed(); return; }
     if (!E.verktyg) { E.idle += 2; return; }
     if (E.fas === 'diagnos') { E.hold = { t: 0, del: delVid(P.x, P.y), klar: false }; return; }
     if (E.fas !== 'behandling') return;
@@ -327,6 +328,7 @@ SC.undersok = {
     if (st.typ === 'dra' && naraDel(st.del, P.x, P.y, 1.5)) { E.greppat = { x: P.x, y: P.y }; ljud.pop(); }
   },
   drag() {
+    if (E?.fas === 'skotsel') { skotselDrag(); return; }
     if (!E || E.fas !== 'behandling') return;
     const st = E.steg[E.si]; if (!st || E.verktyg !== st.v) return;
     const d = Math.hypot(P.x - P.px, P.y - P.py);
@@ -367,7 +369,7 @@ SC.undersok = {
     } else {
       if (!E.landat2) { E.landat2 = true; ljud.pop(); partikel(cx - bw * 0.6, lay.bordY - 2, 'damm', 3, { sprid: 30, upp: 12 }); partikel(cx + bw * 0.6, lay.bordY - 2, 'damm', 3, { sprid: 30, upp: 12 }); }
       g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -2; j <= 1; j++) { const w = Math.round(bw * 0.9 * Math.sqrt(1 - (j * j) / 6)); g.fillRect(Math.round(cx - w), lay.bordY - 2 + j, w * 2, 1); }
-      g.drawImage(r.c, E.ax + skak, E.ay - andas);
+      g.drawImage(r.c, E.ax + skak, E.ay - andas - skotselHopp());
     }
     // skum, gips och salva som ligger på djuret
     if (ip >= 1) for (const f of E.flack) {
@@ -414,6 +416,7 @@ SC.undersok = {
     // hjälp: peka på rätt kroppsdel när verktyget är valt
     else if (E.fas === 'behandling' && st && E.verktyg === st.v && !P.ned && E.idle > 1.5 && L.tut >= 99) { const d = st.mal === 'klor' ? E.r.reg.tass_fram : st.mal === 'stygn' ? E.r.reg.sar : E.r.reg[st.del]; if (d) pekare(E.ax + d.x, E.ay + d.y); }
     if (E.fas === 'diagnos' && E.verktyg && !P.ned && E.idle > 7 && L.tut >= 99) { const c = E.clues.find((c) => !c.hittad); if (c && c.l.v === E.verktyg) { const d = E.r.reg[c.l.del[0]]; if (d) pekare(E.ax + d.x, E.ay + d.y); } }
+    if (E.fas === 'skotsel') ritaSkotsel(dt, r);
     ritaPartiklar(dt);
     // bubblor
     E.bubblor = E.bubblor.filter((b) => (b.t += dt) < b.liv);
@@ -427,13 +430,76 @@ SC.undersok = {
       rader.forEach((rr, i) => text(g, rr, x + 5, y + 4 + i * 10, { color: b.typ === 'info' ? K.ink2 : K.ink }));
     }
     rubrik(lay);
-    if (E.fas === 'diagnosKlar') diagnosKort(lay, dt); else verktygsla(lay);
+    if (E.fas === 'diagnosKlar') diagnosKort(lay, dt); else if (E.fas === 'skotsel') skotselLada(lay); else verktygsla(lay);
     // tillbaka: 22 × 22 bildpunkter = 44 × 44 punkter, och en fråga innan patienten lämnas (u5)
     knapp(4, lay.headY + 3, 22, 22, '', () => (modal = { typ: 'lamna' }), { farg: 'pap', id: 'tillbaka' });
     pil(g, 15, lay.headY + 13);
-    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) oppnaResultat();
+    // s6: efter behandlingen kommer skötseln (inte i guiden, som går rakt till resultatet)
+    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) { if (L.tut >= 99 && !E.sk) borjaSkotsel(); else oppnaResultat(); }
+    if (E.fas === 'skotsel' && E.sk.allaT && E.t - E.sk.allaT > 1.3 && !modal) oppnaResultat();
   },
 };
+// ---------- s6: skötsel efter behandlingen: borsta, ge godis och kasta bollen. Varje sak ger ett hjärta och 3 mynt ----------
+const SKOTSEL = ['borste', 'godis', 'boll'];
+function borjaSkotsel() { E.fas = 'skotsel'; E.verktyg = null; E.sk = { n: 0, bp: 0 }; E.idle = 0; S.handelse('skotsel_start'); }
+function karlek(k) {
+  if (E.sk[k]) return; E.sk[k] = 1; E.sk.n++; E.verktyg = null; E.idle = 0;
+  const h = E.r.huvud; partikel(E.ax + h.x, E.ay + h.y - h.r, 'hjarta', 8, { liv: 1.4, upp: 45, sprid: 70 }); satMin('glad', 1.5); ljud.fynd();
+  if (E.sk.n >= SKOTSEL.length) { E.sk.allaT = E.t; ljud.klar(); }
+}
+function skotselNed() {
+  const v = E.verktyg; if (!v || E.sk[v]) return;
+  if (v === 'godis' && (naraDel('mun', P.x, P.y, 2.4) || naraDel('huvud', P.x, P.y, 1.1))) { E.sk.tugga = E.t; ljud.pop(); const m = E.r.reg.mun || E.r.huvud; partikel(E.ax + m.x, E.ay + m.y, 'gnista', 4, { sprid: 30, upp: 15 }); karlek('godis'); }
+  else if (v === 'boll' && !E.sk.kast) { E.sk.kast = { x: P.x, y: P.y, t: 0 }; ljud.pop(); }
+}
+function skotselDrag() {
+  if (E.verktyg !== 'borste' || E.sk.borste || !naraDel('kropp', P.x, P.y, 1.9)) return;
+  E.sk.bp += Math.hypot(P.x - P.px, P.y - P.py) / (V.W * 0.9); E.idle = 0;
+  if (Math.random() < 0.3) partikel(P.x, P.y, 'gnista', 1, { upp: 15 });
+  if (Math.random() < 0.06) partikel(P.x, P.y - 8, 'hjarta', 1, { liv: 0.8, upp: 25 });
+  if (E.sk.bp >= 1) karlek('borste');
+}
+// djurets hopp när det tar bollen (0 när inget händer)
+function skotselHopp() { const b = E.sk?.kast; if (!b) return 0; const q = Math.max(0, Math.min(1, (b.t - 0.35) / 0.45)); return Math.round(Math.sin(q * Math.PI) * 12); }
+function ritaSkotsel(dt, r) {
+  const b = E.sk.kast, h = E.r.huvud;
+  if (b) {
+    b.t += dt;
+    // bollen flyger upp över djuret och djuret hoppar och fångar den i munnen
+    const tx = E.ax + h.x, ty = E.ay + (r.bbox.y0) - 28, mx = E.ax + (E.r.reg.mun || h).x, my = E.ay + (E.r.reg.mun || h).y - skotselHopp();
+    let x, y;
+    if (b.t < 0.45) { const q = b.t / 0.45; x = b.x + (tx - b.x) * q; y = b.y + (ty - b.y) * q - Math.sin(q * Math.PI) * 30; }
+    else { const q = Math.min(1, (b.t - 0.45) / 0.35); x = tx + (mx - tx) * q; y = ty + (my - ty) * q * q; }
+    const ik = U.ikon('boll'); g.drawImage(ik.c, Math.round(x - ik.w / 2), Math.round(y - ik.h / 2));
+    if (b.t >= 0.8) { E.sk.kast = null; partikel(mx, my, 'damm', 3, { sprid: 20, upp: 10 }); karlek('boll'); }
+  }
+  // godiset försvinner i munnen
+  if (E.sk.tugga && E.t - E.sk.tugga < 0.5) { const m = E.r.reg.mun || h, ik = U.ikon('godis'), s = 1 - (E.t - E.sk.tugga) / 0.5; g.save(); g.beginPath(); g.rect(E.ax + m.x - 8, E.ay + m.y - 4, 16, Math.max(1, Math.round(8 * s))); g.clip(); g.drawImage(ik.c, Math.round(E.ax + m.x - ik.w / 2), Math.round(E.ay + m.y - 4)); g.restore(); }
+  // borsten: mätare vid fingret
+  if (P.ned && !nedTraff && E.verktyg === 'borste' && !E.sk.borste && iDjurytan(P.x, P.y)) U.matare(g, Math.round(P.x) - 13, Math.round(P.y) - 34, 26, 5, E.sk.bp, 'gron');
+  // hjälp: peka på var saken ska användas
+  if (E.verktyg && !P.ned && !E.sk.kast && E.idle > 1.2) { const d = E.verktyg === 'godis' ? E.r.reg.mun || h : E.verktyg === 'borste' ? E.r.reg.kropp || h : h; pekare(E.ax + d.x, E.ay + d.y); }
+}
+function skotselLada(lay) {
+  const { W } = V, { trayY, trayH } = lay, { cs, namnW } = cellMatt();
+  U.panel(g, 2, trayY, W - 4, trayH + V.bot + 2, 'ram');
+  text(g, T('rub_vard'), 10, trayY + 4, { color: K.vit, shadow: K.tra4 });
+  const ch = radHojder(SKOTSEL)[0], x0 = Math.round((W - SKOTSEL.length * cs) / 2), y = trayY + 15;
+  const nasta = !E.verktyg ? SKOTSEL.find((k) => !E.sk[k]) : null;
+  SKOTSEL.forEach((k, i) => {
+    const x = x0 + i * cs, vald = E.verktyg === k, klar = E.sk[k];
+    RK['v_' + k] = { x, y, w: cs, h: ch };
+    U.panel(g, x + 1, y + 1, cs - 2, ch - 2, 'pap');
+    if (!vald) { g.fillStyle = klar ? 'rgba(90,184,120,0.25)' : 'rgba(124,74,42,0.14)'; g.fillRect(x + 2, y + 2, cs - 4, ch - 4); }
+    if (vald) { U.rect(g, x, y, cs, 1, K.gul1); U.rect(g, x, y + ch - 1, cs, 1, K.gul1); U.rect(g, x, y, 1, ch, K.gul1); U.rect(g, x + cs - 1, y, 1, ch, K.gul1); }
+    const ik = U.ikon(klar ? 'hjarta' : k); g.drawImage(ik.c, x + Math.round((cs - ik.w) / 2), y + 3 + (vald ? -1 : 0));
+    bryt(T('v_' + k), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 22 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
+    if (nasta === k && Math.sin(tid * 7) > -0.2) { U.rect(g, x - 1, y - 1, cs + 2, 1, K.gul0); U.rect(g, x - 1, y + ch, cs + 2, 1, K.gul0); U.rect(g, x - 1, y, 1, ch, K.gul0); U.rect(g, x + cs, y, 1, ch, K.gul0); }
+    if (!klar) hit(x, y, cs, ch, () => { E.verktyg = vald ? null : k; E.idle = 0; });
+  });
+  const alla = E.sk.n >= SKOTSEL.length;
+  knapp(10, y + ch + 8, W - 20, 26, T(alla ? 'fortsatt' : 'vard_klar'), () => { if (!modal) oppnaResultat(); }, { farg: alla ? 'orange' : 'pap', id: 'vard_klar' });
+}
 // en pil åt vänster
 function pil(g2, x, y) { for (let i = 0; i < 4; i++) U.rect(g2, x - 3 + i, y - i, 1, i * 2 + 1, K.ink); U.rect(g2, x + 1, y - 1, 5, 3, K.ink); }
 function ring(x, y, f) {
@@ -509,6 +575,8 @@ function rubrik(lay) {
     if (f.sjuk.length > 1) rader.push(T('fel_antal', { n: f.sjuk.length, m: hittade }));
     else if (!E.verktyg) rader.push(...wrapT(T('hitta'), W - 18));
     rader.slice(0, 3).forEach((r, i) => text(g, r, 9, py + 2 + i * 10, { color: i >= rader.length - (f.sjuk.length > 1 ? 1 : 0) && f.sjuk.length > 1 ? K.rod2 : K.ink }));
+  } else if (E.fas === 'skotsel') {
+    para(T('vard_rub', { namn: f.namn }), 9, py + 2, W - 18, { color: K.gras4 });
   } else if (E.fas === 'diagnosKlar' || E.fas === 'klar') {
     // diagnosen står under rubriken, så att djurets ansikte syns hela tiden (u3); den glider ned från rubriken (a3)
     const glid = E.fas === 'diagnosKlar' ? Math.round(Math.max(0, 1 - E.kortT * 5) * -8) : 0;
@@ -596,7 +664,9 @@ function oppnaResultat() {
   const d = dagNu(), dagGava = !d.gava && d.n + 1 >= DAG_MAL;
   // s2: djuralbumet får ett kort per art, med de bästa stjärnorna
   const nyttKort = !L.album[f.art]; L.album[f.art] = Math.max(L.album[f.art] || 0, stj);
-  modal = { typ: 'resultat', t: 0, stj, mynt, xp, dagGava, nyttKort, mal: nastaMal() };
+  // s6: 3 mynt per hjärta från skötseln
+  const karlekN = E.sk?.n || 0; if (E.sk) S.handelse('skotsel_' + karlekN);
+  modal = { typ: 'resultat', t: 0, stj, mynt: mynt + karlekN * 3, xp, dagGava, nyttKort, karlek: karlekN, mal: nastaMal() };
 }
 function lamnaRuta(rad, titel, w, h) {
   const { W, H } = V, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
@@ -630,7 +700,7 @@ const MOD = {
       text(g, '+' + M.xp + ' XP', Math.round(W / 2 + 14), y + 32 + ik.h, { color: K.ink2 });
       // varför det blev så många stjärnor (m4, u6)
       stjR.forEach((r, i) => text(g, r, W / 2, y + 46 + ik.h + i * 10, { align: 'c', color: M.stj < 3 ? K.rod2 : K.ink2 }));
-      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : M.nyttKort ? T('album_ny') : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava || M.nyttKort ? K.gras4 : K.ink2 });
+      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : M.nyttKort ? T('album_ny') : M.karlek ? T('vard_tack', { n: M.karlek * 3 }) : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava || M.nyttKort || M.karlek ? K.gras4 : K.ink2 });
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => fortsatt(M), { farg: 'orange', id: 'fortsatt' });
       // under rutan: hur nära nästa maskin är (u6)
       if (M.mal) {

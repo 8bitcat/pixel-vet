@@ -45,4 +45,6 @@ export default {
   album: 'Hayvan albümü', album_ny: 'Albümde yeni kart!', album_antal: '{n}/{m} hayvan',
   // s4: ultraljudet
   v_ultraljud: 'Ultrason', sym_mage: '{namn} yemek yemiyor ve karnı sert.', sym_valpar: '{namn} yorgun ve çok yiyor.', dia_mage: 'Çorap yutmuş', dia_valpar: 'Yavru bekliyor', fy_mage1: 'Ay! Karnı ağrıyor.', fy_mage2: 'Bir çorap yutmuş!', fy_valp1: 'Birkaç minik kalp atıyor!', fy_valp2: 'Karnında yavrular var!', st_mage1: 'Çorap çıksın diye ilaç ver', st_mage2: 'Şırıngayla sıvı ver', st_valp: 'Anneye vitamin ver', sk_mage1: 'İlaç', sk_mage2: 'Sıvı', sk_valp: 'Vitamin',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Fırça', v_godis: 'Ödül', v_boll: 'Top', rub_vard: 'Sevgi ver', vard_rub: '{namn} iyileşti! Tara, ödül ver ve oyna.', vard_klar: 'Bitti', vard_tack: 'Sevgi için +{n} jeton',
 };

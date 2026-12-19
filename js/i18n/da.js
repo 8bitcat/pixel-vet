@@ -45,4 +45,6 @@ export default {
   album: 'Dyrealbum', album_ny: 'Nyt kort i albummet!', album_antal: '{n} af {m} dyr',
   // s4: ultraljudet
   v_ultraljud: 'Ultralyd', sym_mage: '{namn} vil ikke spise og maven er hård.', sym_valpar: '{namn} er træt og spiser ekstra meget.', dia_mage: 'Har spist en sok', dia_valpar: 'Venter unger', fy_mage1: 'Av! Det gør ondt i maven.', fy_mage2: 'Den har spist en sok!', fy_valp1: 'Flere små hjerter slår!', fy_valp2: 'Der er unger i maven!', st_mage1: 'Giv medicin så sokken kommer ud', st_mage2: 'Giv væske med sprøjten', st_valp: 'Giv vitaminer til moren', sk_mage1: 'Medicin', sk_mage2: 'Væske', sk_valp: 'Vitamin',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Børste', v_godis: 'Godbid', v_boll: 'Bold', rub_vard: 'Giv kærlighed', vard_rub: '{namn} er rask! Børst, giv en godbid og leg.', vard_klar: 'Færdig', vard_tack: '+{n} mønter for kærligheden',
 };

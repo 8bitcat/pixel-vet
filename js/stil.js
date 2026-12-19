@@ -114,6 +114,10 @@ const IKONER = {
   hjarta(D) { D.part(); D.ell(5.5, 6.5, 3.6, 3.4, 0xe85060); D.ell(10.5, 6.5, 3.6, 3.4, 0xe85060); D.poly([[2.2, 7.5], [13.8, 7.5], [8, 14.5]], 0xe85060, { l: 0.2, bev: 0 }); },
   bygg(D) { D.part(); D.cap(3, 13.5, 10, 6.5, 1.4, 1.4, 0x8a5a34); D.part(); D.poly([[8, 2.5], [14, 4.5], [12.5, 9.5], [7, 7.5]], 0xb0b4c4, { l: 0.4 }); },
   bok(D) { D.part(); D.poly([[2, 3], [14, 3], [14, 14], [2, 14]], 0x3d8a6a, { l: 0.3 }); D.part({ line: false }); D.poly([[4, 5], [12, 5], [12, 12], [4, 12]], 0xfff4dc, { l: 0.5, bev: 0.1 }); D.px(7, 8, 0xe85060); D.px(9, 8, 0xe85060); D.px(8, 9, 0xe85060); },
+  // s6: skötseln efter behandlingen
+  borste(D) { D.part(); D.cap(2, 13.5, 7, 9, 1.5, 1.3, 0xc98e52); D.part(); D.poly([[6, 4], [14, 4], [14, 9], [6, 9]], 0x5a90dc, { l: 0.4 }); D.part({ line: false }); for (let i = 0; i < 4; i++) D.cap(7 + i * 2, 9, 7 + i * 2, 11.5, 0.5, 0.5, 0xfff8ec); },
+  godis(D) { D.part(); D.cap(4.5, 8, 11.5, 8, 1.6, 1.6, 0xe8c890); for (const [x, y] of [[3.6, 6.3], [3.6, 9.7], [12.4, 6.3], [12.4, 9.7]]) D.ell(x, y, 1.9, 1.9, 0xe8c890); },
+  boll(D) { D.part(); D.ell(8, 8.5, 5.6, 5.6, 0xe85060); D.part({ line: false }); D.cap(3.2, 8.5, 12.8, 8.5, 0.9, 0.9, 0xfff8ec); D.px(5.5, 5.5, 0xffd0d8); D.px(6, 5, 0xffd0d8); },
   pensel(D) { D.part(); D.cap(3, 13, 9, 7, 1.4, 1.2, 0xc98e52); D.part(); D.cap(9, 7, 13, 3, 2, 1.4, 0xa874d0); },
   // Butikens inredning: samma färger som i väntrummet (rum.js).
   matta(D) { D.part(); D.poly([[1.5, 6], [14.5, 6], [14.5, 12.5], [1.5, 12.5]], 0xf2a06c, { l: 0.4, bev: 0.15 }); D.part({ line: false }); for (const x of [3.5, 7.5, 11.5]) D.poly([[x, 7.5], [x + 2, 7.5], [x + 2, 9.5], [x, 9.5]], 0xe8604c, { l: 0.5, bev: 0 }); for (const x of [5.5, 9.5]) D.poly([[x, 9.5], [x + 2, 9.5], [x + 2, 11.5], [x, 11.5]], 0xe8604c, { l: 0.5, bev: 0 }); },

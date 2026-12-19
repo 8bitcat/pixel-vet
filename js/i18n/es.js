@@ -45,4 +45,6 @@ export default {
   album: 'Álbum de animales', album_ny: '¡Nueva carta en tu álbum!', album_antal: '{n} de {m} animales',
   // s4: ultraljudet
   v_ultraljud: 'Ecógrafo', sym_mage: '{namn} no quiere comer y tiene la barriga dura.', sym_valpar: '{namn} está cansado y come muchísimo.', dia_mage: 'Se tragó un calcetín', dia_valpar: 'Espera bebés', fy_mage1: '¡Ay! Le duele la barriga.', fy_mage2: '¡Se tragó un calcetín!', fy_valp1: '¡Laten varios corazoncitos!', fy_valp2: '¡Hay bebés en la barriga!', st_mage1: 'Da medicina para que salga el calcetín', st_mage2: 'Da líquido con la jeringa', st_valp: 'Da vitaminas a la mamá', sk_mage1: 'Medicina', sk_mage2: 'Líquido', sk_valp: 'Vitaminas',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Cepillo', v_godis: 'Premio', v_boll: 'Pelota', rub_vard: 'Dar cariño', vard_rub: '¡{namn} está sano! Cepilla, da un premio y juega.', vard_klar: 'Listo', vard_tack: '+{n} monedas por el cariño',
 };

@@ -45,4 +45,6 @@ export default {
   album: 'Album degli animali', album_ny: 'Nuova carta nel tuo album!', album_antal: '{n} di {m} animali',
   // s4: ultraljudet
   v_ultraljud: 'Ecografo', sym_mage: '{namn} non vuole mangiare e ha la pancia dura.', sym_valpar: '{namn} è stanco e mangia tantissimo.', dia_mage: 'Ha mangiato un calzino', dia_valpar: 'Aspetta cuccioli', fy_mage1: 'Ahi! La pancia fa male.', fy_mage2: 'Ha mangiato un calzino!', fy_valp1: 'Battono tanti piccoli cuori!', fy_valp2: 'Ci sono cuccioli nella pancia!', st_mage1: 'Dai la medicina per far uscire il calzino', st_mage2: 'Dai liquidi con la siringa', st_valp: 'Dai vitamine alla mamma', sk_mage1: 'Medicina', sk_mage2: 'Liquidi', sk_valp: 'Vitamine',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Spazzola', v_godis: 'Biscotto', v_boll: 'Palla', rub_vard: 'Coccole', vard_rub: '{namn} è guarito! Spazzola, dai un biscotto e gioca.', vard_klar: 'Fatto', vard_tack: '+{n} monete per le coccole',
 };

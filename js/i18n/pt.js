@@ -45,4 +45,6 @@ export default {
   album: 'Álbum de animais', album_ny: 'Nova carta no seu álbum!', album_antal: '{n} de {m} animais',
   // s4: ultraljudet
   v_ultraljud: 'Ultrassom', sym_mage: '{namn} não quer comer e a barriga está dura.', sym_valpar: '{namn} está cansado e come muito.', dia_mage: 'Engoliu uma meia', dia_valpar: 'Espera filhotes', fy_mage1: 'Ai! A barriga dói.', fy_mage2: 'Engoliu uma meia!', fy_valp1: 'Vários coraçõezinhos batendo!', fy_valp2: 'Tem filhotes na barriga!', st_mage1: 'Dê remédio para a meia sair', st_mage2: 'Dê líquido com a seringa', st_valp: 'Dê vitaminas para a mamãe', sk_mage1: 'Remédio', sk_mage2: 'Líquido', sk_valp: 'Vitamina',
+  // s6: skötsel efter behandlingen
+  v_borste: 'Escova', v_godis: 'Petisco', v_boll: 'Bola', rub_vard: 'Dar carinho', vard_rub: '{namn} está curado! Escove, dê um petisco e brinque.', vard_klar: 'Pronto', vard_tack: '+{n} moedas pelo carinho',
 };
