@@ -28,6 +28,38 @@
   - Pixel Heroes ger mer detalj i pälsen men blir grynigare och mörkare i menyerna.
 - **Väntar på Carls stilval.** Därefter ritas allt i en stil, och skalet från Pixel Zoo kopieras in: guide, 15 språk, köp, notiser, statistik, Fler spel och betyg.
 
+## 2026-12-19 Djuren omritade efter förlagor på nätet
+Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
+- **Vad jag studerade (bara som förlagor, inget kopierat):**
+  - söta husdjurspaket på itch.io: sittande hundar, chibi-katter, rävar i 3/4-vy, Pixel Paws och Kasayas djur
+  - Slynyrds pixelblogg om bondgårdsdjur
+  - veterinärspelet Dogtor Office
+- **Vad som skilde mina djur från förlagorna:**
+  - Mina djur stod i profil, med rörben och kroppar som ballonger. De såg ut som släta vinylleksaker.
+  - Förlagorna sitter vända mot spelaren, har stort huvud, tassar med tår, pälstofsar, bringa, teckningar och halsband.
+- **Vad jag ändrade:**
+  - Alla 7 djur sitter nu vända mot spelaren och har stort huvud.
+  - Bröstet ligger över frambenen, låren syns på sidorna och svansen går ut åt sidan.
+  - Tassarna har tår och grisen och lammet har klövar.
+  - Hund, katt och lamm har halsband med bricka eller bjällra.
+  - Varje art har egna teckningar:
+    - hunden har bles
+    - katten har tigerränder och ett M i pannan
+    - räven har vita kinder, svarta strumpor och vit svanstipp
+    - kaninen har holländsk teckning och ett öra som hänger
+    - marsvinet har en virvel
+  - Drömgårdens skugga ligger nu bara i kanten (`dl` 0.2), så att ansiktet inte delas på mitten.
+- **Spelet:**
+  - En hund med brutet ben håller upp tassen.
+  - Klorna sitter på framtassarna, och en tagg sitter i baktassen.
+  - Fästingen sitter ovanför ögat och såret på låret.
+  - Leran är platta stänk som rinner.
+- **Röntgen** har en skalle med ögonhålor, ben med leder, ryggkotor och en röd ring kring brottet.
+- **Ytan:** ett sittande djur fyller den stående skärmen bättre än ett djur i profil.
+- **Bilder:** före och efter finns i `shots/fore-efter-djur.png`, och skärmarna i `shots/spel-nya-djur.png`.
+  - `node tools/prov.mjs` spelar båda fallen i båda stilarna utan fel.
+- **Testverktygen** använder nu port 8994 (`PORT` går att ändra). 8993 var upptagen av en annan sessions process.
+
 ## Kvar till 1.0
 - Guiden: 3–6 steg där spelaren trycker på riktiga knappar.
 - 15 språk och AI-ljud.

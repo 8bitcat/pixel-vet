@@ -4,7 +4,8 @@ import { startServer } from './serve.mjs';
 import fs from 'node:fs';
 const UT = process.argv[2] || 'shots/prov';
 fs.mkdirSync(UT, { recursive: true });
-const srv = await startServer(8993);
+const PORT = +(process.env.PORT || 8994);
+const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
 for (const stil of ['dg', 'ph']) {
@@ -12,7 +13,7 @@ for (const stil of ['dg', 'ph']) {
   p.on('pageerror', (e) => fel.push(stil + ': ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') fel.push(stil + ' konsol: ' + m.text()); });
   await p.addInitScript(() => localStorage.clear());
-  await p.goto(`http://127.0.0.1:8993/index.html?stil=${stil}&lang=sv&notch`);
+  await p.goto(`http://127.0.0.1:${PORT}/index.html?stil=${stil}&lang=sv&notch`);
   await p.waitForFunction('window.KLAR');
   await p.waitForTimeout(400);
   const bild = async (n) => { await p.screenshot({ path: `${UT}/${stil}-${n}.png` }); };

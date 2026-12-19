@@ -9,11 +9,12 @@ const q = new URLSearchParams(location.search), Z = +(q.get('z') || 3);
 const c = document.getElementById('c'), g = c.getContext('2d');
 const rader = [];
 for (const stil of ['dg', 'ph']) {
-  const k = stil === 'dg' ? 0.62 : 0.74;
-  rader.push(ARTNAMN.map((a) => ritaDjur(stil, a, { k, min: q.get('min') || 'normal', sjuk: q.get('sjuk') ? Object.fromEntries(q.get('sjuk').split(',').map((s) => [s, 1])) : {} })));
+  const k = +(q.get('k') || (stil === 'dg' ? 0.62 : 0.74));
+  const arter = q.get('art') ? q.get('art').split(',') : ARTNAMN;
+  rader.push(arter.map((a) => ritaDjur(stil, a, { k, min: q.get('min') || 'normal', sjuk: q.get('sjuk') ? Object.fromEntries(q.get('sjuk').split(',').map((s) => [s, 1])) : {} })));
 }
 const bw = Math.max(...rader.flat().map((r) => r.w)), bh = Math.max(...rader.flat().map((r) => r.h));
-c.width = bw * ARTNAMN.length; c.height = bh * 2;
+c.width = bw * rader[0].length; c.height = bh * 2;
 c.style.width = c.width * Z / 2 + 'px';
 g.fillStyle = '#e8dcc0'; g.fillRect(0, 0, c.width, bh); g.fillStyle = '#c8d4dc'; g.fillRect(0, bh, c.width, bh);
 rader.forEach((rad, j) => rad.forEach((r, i) => g.drawImage(q.has('xray') ? ritaRontgen(r, true) : r.c, i * bw, j * bh + bh - r.h)));
