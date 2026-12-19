@@ -432,7 +432,7 @@ const MOD = {
       U.panel(g, x, y, w, h, 'ram'); text(g, T('ny_niva') + ' ' + L.niva, W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
       U.panel(g, x + 5, y + 18, w - 10, h - 50, 'pap');
       const nya = [...Object.keys(ARTER).filter((a) => ART_NIVA[a] === L.niva).map((a) => T('a_' + a)), ...Object.entries(SJUK).filter(([, s]) => s.niva === L.niva && (!s.maskin || L.agt[s.maskin])).map(([k]) => T('dia_' + k))];
-      para(T('oppnat') + '\n' + (nya.join(', ') || '–'), x + 9, y + 23, w - 18);
+      para(T('oppnat') + '\n' + (nya.map((n) => n.charAt(0).toUpperCase() + n.slice(1)).join(', ') || '–'), x + 9, y + 23, w - 18);
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => (modal = null), { farg: 'orange' });
     },
   },
