@@ -1,6 +1,6 @@
-// Pixel Zoo köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
+// Pixel Vet köp i App Store Connect via App Store Connect API (nyckeln "Codemagic", App Manager) – kopierad från
 // santa-surfer/app/tools/asc-iap.mjs. Priser i USD med USA som basland (Apple räknar om övriga länder), priserna
-// ur betalplanen i KONCEPT.md. Alla länder utom Kina. Spelets sida: js/kop.js (PRODUCTS) + js/menus.js (butiken).
+// ur apprapporten (p2, p5) och grundregel G3. Alla länder utom Kina. Spelets sida: js/kop.js (PRODUCTS) + js/main.js (butiken).
 // Nyckelfilen läses bara här för att signera anropen – den skrivs aldrig ut. Verktyget skickar aldrig in något
 // (köpen följer med 1.0 i samma reviewSubmission: node app/tools/asc-app.mjs skicka).
 //   node app/tools/asc-iap.mjs lista            vad som finns: produkter, språk, pris, länder, bild
@@ -14,10 +14,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const HAR = path.dirname(fileURLToPath(import.meta.url)), STORE = path.join(HAR, '..', 'store');
-const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6847596953';   // Pixel Zoo
+const ISS = '08e19ca3-bbeb-4a09-8096-06f1e3eb6e4b', KID = '94H7H2CY53', APP = '6849600421';   // Pixel Vet
 const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const BILD = path.join(STORE, 'iap', 'granskning.jpg');   // butiken i spelet, 1242×2208 (node tools/tur.mjs --en --size iap --only butik)
-const REVIEW = 'Open the shop with the Shop button (the last round button in the right-hand column of the park screen). All in One (non-consumable) gives the Starter Pack and the Golden Ticket, plus Sound Tower 2: six stored calls instead of three, recharging twice as fast, one extra hatchery slot and eggs that hatch twice as fast. Starter Pack (non-consumable) gives 8,000 coins, 3 call cards and one gold card (at least Rare); from the third session it is also offered once for 72 hours. Golden Ticket (non-consumable) doubles the entrance fee from every visitor. Call Pack (consumable) gives 10 call cards and one gold card (at least Rare). A call card lets the player send one extra call from the Sound Tower. The odds for every rarity are shown in the Sound Tower before sending, and the shop card points there. Coin Purse (consumable) gives 3,000 coins, Coin Vault (consumable) gives 90,000 coins. Non-consumables can be restored with Restore purchases at the bottom of the shop. Every animal, building and level can be reached without buying anything; calls recharge by themselves over time. No ads, no account needed.';
+const REVIEW = 'Open the shop with the green Build button in the waiting room (bottom right), or tap the blue Starter Pack button under the result box after a healed patient. Each purchase starts with a grown-up question (a simple addition). Starter Pack (non-consumable) gives the bathtub, the X-ray machine and 300 coins. All-in-one (non-consumable) gives every machine and decoration in the clinic, everything added later and 500 coins. Coin Pouch (consumable) gives 250 coins and Coin Chest (consumable) 8,000 coins; coins build machines and decorations. Non-consumables can be restored in Menu (top right) > Restore purchases. Everything can be built by playing; no ads, no account needed.';
 const key = fs.readFileSync(KEYFILE, 'utf8');
 const b64 = (o) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
 function jwt() {
@@ -41,30 +41,32 @@ async function alla(p) { const out = []; let next = p; while (next) { const j = 
 const tyst404 = (pr) => pr.catch((e) => { if (e.status === 404) return null; throw e; });
 
 // ---------- köpen (1.0, betalplanen i KONCEPT.md; innehållet som i js/kop.js PRODUCTS). Namn ≤ 30, beskrivning ≤ 45 tecken. ----------
-const PFX = 'io.eightbitcat.pixelzoo.';
+const PFX = 'io.eightbitcat.pixelvet.';
 const PRODUKTER = [
-  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 9.99, loc: {
-    'en-US': ['All in One', 'Starter Pack, Golden Ticket and Sound Tower 2'], sv: ['Allt', 'Startpaket, Guldbiljett och Ljudtorn 2'],
-    'de-DE': ['Alles in einem', 'Starterpaket, Goldticket und Klangturm 2'], 'fr-FR': ['Tout en un', 'Pack de départ, Ticket doré, Tour 2'], 'es-ES': ['Todo en uno', 'Pack inicial, Billete dorado y Torre 2'] } },
   { sku: PFX + 'starter', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Starter Pack', '8,000 coins, 3 call cards and a gold card'], sv: ['Startpaketet', '8 000 mynt, 3 lockropskort och ett guldkort'],
-    'de-DE': ['Starterpaket', '8.000 Münzen, 3 Rufkarten und eine Goldkarte'], 'fr-FR': ['Pack de départ', '8 000 pièces, 3 cartes d’appel, 1 carte or'], 'es-ES': ['Pack inicial', '8.000 monedas, 3 cartas y una carta dorada'] } },
-  { sku: PFX + 'guldbiljett', typ: 'NON_CONSUMABLE', usd: 3.99, loc: {
-    'en-US': ['Golden Ticket', 'Double entrance fee from every visitor'], sv: ['Guldbiljetten', 'Dubbelt inträde från varje besökare'],
-    'de-DE': ['Goldticket', 'Doppelter Eintritt von jedem Besucher'], 'fr-FR': ['Ticket doré', 'Entrée doublée pour chaque visiteur'], 'es-ES': ['Billete dorado', 'Entrada doble de cada visitante'] } },
-  { sku: PFX + 'ropspaket', typ: 'CONSUMABLE', usd: 4.99, loc: {
-    'en-US': ['Call Pack', '10 call cards and a gold card'], sv: ['Lockropspaketet', '10 lockropskort och ett guldkort'],
-    'de-DE': ['Rufpaket', '10 Rufkarten und eine Goldkarte'], 'fr-FR': ['Pack d’appels', '10 cartes d’appel et une carte or'], 'es-ES': ['Pack de reclamos', '10 cartas de reclamo y una dorada'] } },
-  // Dekorpaketet (rapportens p8, 17 dec): sex dekorer som bara finns här
-  { sku: PFX + 'dekorpaket', typ: 'NON_CONSUMABLE', usd: 1.99, loc: {
-    'en-US': ['Decor Pack', 'Six unique decorations for your park'], sv: ['Dekorpaketet', 'Sex unika dekorer till parken'],
-    'de-DE': ['Dekopaket', 'Sechs einzigartige Dekos für deinen Park'], 'fr-FR': ['Pack déco', 'Six décos uniques pour ton parc'], 'es-ES': ['Pack de decoración', 'Seis decoraciones únicas para tu parque'] } },
+    'en-US': ['Starter Pack', 'Bathtub, X-ray and 300 coins'], sv: ['Startpaketet', 'Badkar, röntgen och 300 mynt'],
+    'de-DE': ['Starterpaket', 'Badewanne, Röntgen und 300 Münzen'], 'fr-FR': ['Pack de départ', 'Baignoire, radio et 300 pièces'], 'es-ES': ['Pack inicial', 'Bañera, rayos X y 300 monedas'],
+    it: ['Pacchetto iniziale', 'Vasca, raggi X e 300 monete'], 'pt-BR': ['Pacote inicial', 'Banheira, raio-X e 300 moedas'], 'nl-NL': ['Startpakket', 'Bad, röntgen en 300 munten'],
+    no: ['Startpakken', 'Badekar, røntgen og 300 mynter'], da: ['Startpakken', 'Badekar, røntgen og 300 mønter'], fi: ['Aloituspaketti', 'Kylpyamme, röntgen ja 300 kolikkoa'],
+    pl: ['Pakiet startowy', 'Wanna, rentgen i 300 monet'], tr: ['Başlangıç paketi', 'Küvet, röntgen ve 300 altın'], id: ['Paket awal', 'Bak mandi, rontgen, dan 300 koin'], cs: ['Startovní balíček', 'Vana, rentgen a 300 mincí'] } },
+  { sku: PFX + 'allt', typ: 'NON_CONSUMABLE', usd: 9.99, loc: {
+    'en-US': ['All-in-one', 'Every machine and decor, and 500 coins'], sv: ['Allt-i-ett', 'Alla maskiner, all inredning, 500 mynt'],
+    'de-DE': ['Alles in einem', 'Alle Geräte und Deko, 500 Münzen'], 'fr-FR': ['Tout en un', 'Machines, déco et 500 pièces'], 'es-ES': ['Todo en uno', 'Máquinas, decoración y 500 monedas'],
+    it: ['Tutto in uno', 'Macchine, arredi e 500 monete'], 'pt-BR': ['Tudo em um', 'Máquinas, decoração e 500 moedas'], 'nl-NL': ['Alles-in-één', 'Alle machines, decor en 500 munten'],
+    no: ['Alt-i-ett', 'Alle maskiner, interiør og 500 mynter'], da: ['Alt-i-én', 'Alle maskiner, indretning, 500 mønter'], fi: ['Kaikki yhdessä', 'Kaikki laitteet, sisustus, 500 kolikkoa'],
+    pl: ['Wszystko w jednym', 'Maszyny, wystrój i 500 monet'], tr: ['Hepsi bir arada', 'Tüm makineler, dekor ve 500 altın'], id: ['Semua dalam satu', 'Semua mesin, dekorasi, dan 500 koin'], cs: ['Vše v jednom', 'Přístroje, vybavení a 500 mincí'] } },
   { sku: PFX + 'mynt1', typ: 'CONSUMABLE', usd: 0.99, loc: {
-    'en-US': ['Coin Purse', '3,000 coins for your park'], sv: ['Myntpung', '3 000 mynt till parken'],
-    'de-DE': ['Münzbeutel', '3.000 Münzen für deinen Park'], 'fr-FR': ['Bourse', '3 000 pièces pour ton parc'], 'es-ES': ['Monedero', '3.000 monedas para tu parque'] } },
+    'en-US': ['Coin Pouch', '250 coins for your clinic'], sv: ['Myntpung', '250 mynt till mottagningen'],
+    'de-DE': ['Münzbeutel', '250 Münzen für deine Praxis'], 'fr-FR': ['Bourse', '250 pièces pour ta clinique'], 'es-ES': ['Monedero', '250 monedas para tu clínica'],
+    it: ['Borsellino', '250 monete per la tua clinica'], 'pt-BR': ['Bolsinha de moedas', '250 moedas para sua clínica'], 'nl-NL': ['Muntbuidel', '250 munten voor je kliniek'],
+    no: ['Myntpung', '250 mynter til klinikken'], da: ['Møntpung', '250 mønter til klinikken'], fi: ['Kolikkopussi', '250 kolikkoa klinikallesi'],
+    pl: ['Sakiewka', '250 monet na twoją klinikę'], tr: ['Altın kesesi', 'Kliniğin için 250 altın'], id: ['Kantong koin', '250 koin untuk klinikmu'], cs: ['Měšec mincí', '250 mincí pro tvou kliniku'] } },
   { sku: PFX + 'mynt3', typ: 'CONSUMABLE', usd: 19.99, loc: {
-    'en-US': ['Coin Vault', '90,000 coins for your park'], sv: ['Myntvalvet', '90 000 mynt till parken'],
-    'de-DE': ['Münztresor', '90.000 Münzen für deinen Park'], 'fr-FR': ['Coffre à pièces', '90 000 pièces pour ton parc'], 'es-ES': ['Cámara de monedas', '90.000 monedas para tu parque'] } },
+    'en-US': ['Coin Chest', '8,000 coins for your clinic'], sv: ['Myntkista', '8 000 mynt till mottagningen'],
+    'de-DE': ['Münztruhe', '8.000 Münzen für deine Praxis'], 'fr-FR': ['Coffre de pièces', '8 000 pièces pour ta clinique'], 'es-ES': ['Cofre de monedas', '8.000 monedas para tu clínica'],
+    it: ['Forziere di monete', '8.000 monete per la tua clinica'], 'pt-BR': ['Baú de moedas', '8.000 moedas para sua clínica'], 'nl-NL': ['Muntkist', '8.000 munten voor je kliniek'],
+    no: ['Myntkiste', '8 000 mynter til klinikken'], da: ['Møntkiste', '8.000 mønter til klinikken'], fi: ['Kolikkoarkku', '8 000 kolikkoa klinikallesi'],
+    pl: ['Skrzynia monet', '8000 monet na twoją klinikę'], tr: ['Altın sandığı', 'Kliniğin için 8.000 altın'], id: ['Peti koin', '8.000 koin untuk klinikmu'], cs: ['Truhla mincí', '8 000 mincí pro tvou kliniku'] } },
 ];
 for (const P of PRODUKTER) {
   P.namn = P.loc['en-US'][0];   // referensnamnet i App Store Connect

@@ -1,6 +1,6 @@
-// Pixel Zoo (Pixel Zoo: Wild Park) i App Store Connect via App Store Connect API – kopierad från
+// Pixel Vet (Pixel Vet: Animal Doctor Game) i App Store Connect via App Store Connect API – kopierad från
 // mobilfabriken/app/tools/asc-app.mjs 2026-12-13 och anpassad: en app, stående skärmbilder iPhone 6,9" + 6,5" + iPad 13",
-// kategori Games → Casual, Simulation. Texterna läses ur app/appstore-en.md (en-US, huvudspråk) och app/appstore.md (sv).
+// kategori Games → Casual, Family. Texterna läses ur app/appstore-en.md (en-US, huvudspråk) och app/appstore.md (sv).
 //   node app/tools/asc-app.mjs koll        finns appen? versioner, språk, bygge, pris, granskning, åldersgräns
 //   node app/tools/asc-app.mjs info        kategorier, innehållsrättigheter, åldersgräns 4+, namn/undertitel/integritets-URL
 //   node app/tools/asc-app.mjs version     copyright, släpps efter godkännande, beskrivning, nyckelord, promo, support-URL
@@ -12,7 +12,7 @@
 //   node app/tools/asc-app.mjs asn         App Store Server Notifications V2 → pixelzoo.8bitcat.io/asn (G6)
 //   node app/tools/asc-app.mjs skicka      Add for Review – körs BARA när Carl sagt till
 //   --bundle <id>   annan app – bara för koll
-// App Privacy är redan satt (stats-server/tools/privacy-statistik.rb io.eightbitcat.pixelzoo lagg-till).
+// App Privacy är redan satt (stats-server/tools/privacy-statistik.rb io.eightbitcat.pixelvet lagg-till).
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -24,7 +24,7 @@ const KEYFILE = 'C:/Users/palss/Downloads/AuthKey_94H7H2CY53.p8';
 const PIXELCITY = '6818844405';
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
-const BUNDLE = opt('bundle', 'io.eightbitcat.pixelzoo');
+const BUNDLE = opt('bundle', 'io.eightbitcat.pixelvet');
 const cmd = args.find((a) => !a.startsWith('--') && a !== opt('bundle', '') && a !== opt('sprak', '') && a !== opt('version', '')) || 'koll';
 
 const key = fs.readFileSync(KEYFILE, 'utf8');
@@ -67,7 +67,7 @@ for (const [id, loc] of Object.entries(BUTIK)) if (fs.existsSync(path.join(APP, 
 for (const T of Object.values(SPRAK)) { T.support ||= SPRAK['en-US'].support; T.marknad ||= SPRAK['en-US'].marknad; }
 // spelets språk per App Store-språk: skärmbilderna i app/store/skarmbilder/<en|sv>/
 const SPELSPRAK = { sv: 'sv', 'en-US': 'en', ...Object.fromEntries(Object.entries(BUTIK).map(([id, loc]) => [loc, id])) };
-const TEXT = { integritet: 'https://8bitcat.github.io/pixel-zoo/privacy.html', copyright: SPRAK['en-US'].copyright || '2026 8bitcat', noter: SPRAK['en-US'].noter };
+const TEXT = { integritet: 'https://8bitcat.github.io/pixel-vet/privacy.html', copyright: SPRAK['en-US'].copyright || '2026 8bitcat', noter: SPRAK['en-US'].noter };
 const granser = [['namn', 30], ['undertitel', 30], ['promo', 170], ['beskrivning', 4000], ['nyckelord', 100], ['noter', 4000], ['nytt', 4000]];
 for (const [loc, T] of Object.entries(SPRAK)) for (const [k, max] of granser) if (T[k] && T[k].length > max) throw new Error(`${loc} ${k} är ${T[k].length} tecken (högst ${max})`);
 // exakt språk – pt-BR och pt-PT är olika lokaliseringar (förr matchades på språket före bindestrecket)
@@ -131,8 +131,8 @@ async function info() {
   const app = await appen(), i = await infoAv(app);
   await call('PATCH', `/v1/apps/${app.id}`, { data: { type: 'apps', id: app.id, attributes: { contentRightsDeclaration: 'DOES_NOT_USE_THIRD_PARTY_CONTENT' } } });
   console.log('✓ innehållsrättigheter: inget tredjepartsinnehåll');
-  await call('PATCH', `/v1/appInfos/${i.id}`, { data: { type: 'appInfos', id: i.id, relationships: { primaryCategory: rel('appCategories', 'GAMES'), primarySubcategoryOne: rel('appCategories', 'GAMES_CASUAL'), primarySubcategoryTwo: rel('appCategories', 'GAMES_SIMULATION') } } });
-  console.log('✓ kategori: Games → Casual, Simulation');
+  await call('PATCH', `/v1/appInfos/${i.id}`, { data: { type: 'appInfos', id: i.id, relationships: { primaryCategory: rel('appCategories', 'GAMES'), primarySubcategoryOne: rel('appCategories', 'GAMES_CASUAL'), primarySubcategoryTwo: rel('appCategories', 'GAMES_FAMILY') } } });
+  console.log('✓ kategori: Games → Casual, Family');
   const lok = await alla(`/v1/appInfos/${i.id}/appInfoLocalizations`);
   for (const [loc, T] of Object.entries(SPRAK)) {
     const finns = lokal(lok, loc);
@@ -147,12 +147,11 @@ async function info() {
   // En ny app har null i alla fält, så typen avgörs av listorna (samma svar som Pixelcity har, 2026-11-25).
   // Ja/nej-frågorna → false, gradfrågorna → NONE. Okända fält med värde följer typen på värdet.
   const JANEJ = ['messagingAndChat', 'gambling', 'parentalControls', 'advertising', 'healthOrWellnessTopics', 'unrestrictedWebAccess', 'lootBox', 'socialMedia', 'ageAssurance', 'userGeneratedContent', 'socialMediaAgeRestricted', 'sharedLocation', 'datingAndRelationships'];
-  // Pixel Zoo: djurpark utan våld, alkohol, chatt eller konto (köp i appen anges separat) → 4+.
+  // Pixel Vet: lekfull djurvård utan blod, våld, chatt eller konto (köp i appen anges separat) → 4+.
   const GRAD = ['sexualContentGraphicAndNudity', 'horrorOrFearThemes', 'violenceRealisticProlongedGraphicOrSadistic', 'matureOrSuggestiveThemes', 'violenceCartoonOrFantasy', 'medicalOrTreatmentInformation', 'alcoholTobaccoOrDrugUseOrReferences', 'gamblingSimulated', 'violenceRealistic', 'profanityOrCrudeHumor', 'contests', 'gunsOrOtherWeapons', 'sexualContentOrNudity'];
   for (const k of JANEJ) ny[k] = false;
   for (const k of GRAD) ny[k] = 'NONE';
-  // Lockropspaketet (köp) ger lockropskort och ett guldkort som blir ett slumpat djur → betalda slumpföremål. Oddsen visas.
-  ny.lootBox = true;
+  // Pixel Vet har inga slumpbelöningar (lootBox false).
   for (const [k, v] of Object.entries(a)) {
     if (k in ny || ['kidsAgeBand', 'ageRatingOverride', 'ageRatingOverrideV2', 'koreaAgeRatingOverride'].includes(k)) continue;
     if (typeof v === 'boolean') ny[k] = false; else if (typeof v === 'string' && /^(NONE|INFREQUENT_OR_MILD|FREQUENT_OR_INTENSE|INFREQUENT_MILD|FREQUENT_INTENSE)$/.test(v)) ny[k] = 'NONE';
@@ -406,7 +405,7 @@ async function inskick() {
 
 // App Store Server Notifications V2 → vår server (G6, köp och återbetalningar loggas i server/src/index.js /asn)
 async function asn() {
-  const app = await appen(), u = 'https://pixelzoo.8bitcat.io/asn';
+  const app = await appen(), u = 'https://pixelvet.8bitcat.io/asn';
   const p = await call('PATCH', `/v1/apps/${app.id}`, { data: { type: 'apps', id: app.id, attributes: { subscriptionStatusUrl: u, subscriptionStatusUrlVersion: 'V2', subscriptionStatusUrlForSandbox: u, subscriptionStatusUrlVersionForSandbox: 'V2' } } });
   const a = p?.data?.attributes || {}; if (!a.subscriptionStatusUrl) console.log(JSON.stringify(p).slice(0, 600));
   console.log(`✓ serveraviseringar: ${a.subscriptionStatusUrl} (${a.subscriptionStatusUrlVersion}), sandlåda ${a.subscriptionStatusUrlForSandbox}`);
