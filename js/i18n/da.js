@@ -49,4 +49,6 @@ export default {
   v_borste: 'Børste', v_godis: 'Godbid', v_boll: 'Bold', rub_vard: 'Giv kærlighed', vard_rub: '{namn} er rask! Børst, giv en godbid og leg.', vard_klar: 'Færdig', vard_tack: '+{n} mønter for kærligheden',
   // s7: garderoben
   g_titel: 'Garderobe', g_body: 'Krop', g_skin: 'Hud', g_hair: 'Frisure', g_hcol: 'Hårfarve', g_rock: 'Kittel', g_mossa: 'Hue', g_glas: 'Briller', klad_mig: 'Klæd mig på!', g_mynt_saknas: 'For få mønter',
+  // s8: akutfall
+  akut: 'AKUT', akut_slut: 'Tiden er gået!', akut_raddad: 'Reddet i tide! Dobbelte mønter', akut_sen: 'Tiden løb ud, men dyret er rask',
 };

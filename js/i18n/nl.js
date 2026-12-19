@@ -49,4 +49,6 @@ export default {
   v_borste: 'Borstel', v_godis: 'Snoepje', v_boll: 'Bal', rub_vard: 'Knuffelen', vard_rub: '{namn} is beter! Borstel, geef een snoepje en speel.', vard_klar: 'Klaar', vard_tack: '+{n} munten voor de liefde',
   // s7: garderoben
   g_titel: 'Kledingkast', g_body: 'Lichaam', g_skin: 'Huid', g_hair: 'Kapsel', g_hcol: 'Haarkleur', g_rock: 'Jas', g_mossa: 'Muts', g_glas: 'Bril', klad_mig: 'Kleed me aan!', g_mynt_saknas: 'Te weinig munten',
+  // s8: akutfall
+  akut: 'SPOED', akut_slut: 'De tijd is om!', akut_raddad: 'Op tijd gered! Dubbele munten', akut_sen: 'Te laat, maar het dier is beter',
 };

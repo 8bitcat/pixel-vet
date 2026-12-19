@@ -49,4 +49,6 @@ export default {
   v_borste: 'Escova', v_godis: 'Petisco', v_boll: 'Bola', rub_vard: 'Dar carinho', vard_rub: '{namn} está curado! Escove, dê um petisco e brinque.', vard_klar: 'Pronto', vard_tack: '+{n} moedas pelo carinho',
   // s7: garderoben
   g_titel: 'Guarda-roupa', g_body: 'Corpo', g_skin: 'Pele', g_hair: 'Cabelo', g_hcol: 'Cor do cabelo', g_rock: 'Jaleco', g_mossa: 'Gorro', g_glas: 'Óculos', klad_mig: 'Me vista!', g_mynt_saknas: 'Moedas insuficientes',
+  // s8: akutfall
+  akut: 'URGENTE', akut_slut: 'O tempo acabou!', akut_raddad: 'Salvo a tempo! Moedas em dobro', akut_sen: 'O tempo acabou, mas o bicho está bem',
 };

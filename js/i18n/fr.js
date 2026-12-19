@@ -49,4 +49,6 @@ export default {
   v_borste: 'Brosse', v_godis: 'Friandise', v_boll: 'Balle', rub_vard: 'Câlins', vard_rub: '{namn} est guéri ! Brosse, donne une friandise et joue.', vard_klar: 'Fini', vard_tack: '+{n} pièces pour les câlins',
   // s7: garderoben
   g_titel: 'Garde-robe', g_body: 'Corps', g_skin: 'Peau', g_hair: 'Coiffure', g_hcol: 'Cheveux', g_rock: 'Blouse', g_mossa: 'Bonnet', g_glas: 'Lunettes', klad_mig: 'Habille-moi !', g_mynt_saknas: 'Pas assez de pièces',
+  // s8: akutfall
+  akut: 'URGENCE', akut_slut: 'Le temps est écoulé !', akut_raddad: 'Sauvé à temps ! Pièces doublées', akut_sen: 'Trop tard, mais la bête va bien',
 };

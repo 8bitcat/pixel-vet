@@ -49,4 +49,6 @@ export default {
   v_borste: 'Børste', v_godis: 'Godbit', v_boll: 'Ball', rub_vard: 'Gi kos', vard_rub: '{namn} er frisk! Børst, gi en godbit og lek.', vard_klar: 'Ferdig', vard_tack: '+{n} mynter for kosen',
   // s7: garderoben
   g_titel: 'Garderobe', g_body: 'Kropp', g_skin: 'Hud', g_hair: 'Frisyre', g_hcol: 'Hårfarge', g_rock: 'Frakk', g_mossa: 'Lue', g_glas: 'Briller', klad_mig: 'Kle på meg!', g_mynt_saknas: 'For få mynter',
+  // s8: akutfall
+  akut: 'AKUTT', akut_slut: 'Tiden er ute!', akut_raddad: 'Reddet i tide! Doble mynter', akut_sen: 'Tiden gikk ut, men dyret er friskt',
 };

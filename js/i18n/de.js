@@ -49,4 +49,6 @@ export default {
   v_borste: 'Bürste', v_godis: 'Leckerli', v_boll: 'Ball', rub_vard: 'Liebe geben', vard_rub: '{namn} ist gesund! Bürsten, Leckerli geben und spielen.', vard_klar: 'Fertig', vard_tack: '+{n} Münzen für die Liebe',
   // s7: garderoben
   g_titel: 'Kleiderschrank', g_body: 'Körper', g_skin: 'Haut', g_hair: 'Frisur', g_hcol: 'Haarfarbe', g_rock: 'Kittel', g_mossa: 'Mütze', g_glas: 'Brille', klad_mig: 'Zieh mich an!', g_mynt_saknas: 'Zu wenig Münzen',
+  // s8: akutfall
+  akut: 'NOTFALL', akut_slut: 'Die Zeit ist um!', akut_raddad: 'Rechtzeitig gerettet! Doppelte Münzen', akut_sen: 'Zeit vorbei, aber das Tier ist gesund',
 };

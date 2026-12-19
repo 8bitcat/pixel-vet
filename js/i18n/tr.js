@@ -49,4 +49,6 @@ export default {
   v_borste: 'Fırça', v_godis: 'Ödül', v_boll: 'Top', rub_vard: 'Sevgi ver', vard_rub: '{namn} iyileşti! Tara, ödül ver ve oyna.', vard_klar: 'Bitti', vard_tack: 'Sevgi için +{n} jeton',
   // s7: garderoben
   g_titel: 'Gardırop', g_body: 'Vücut', g_skin: 'Ten', g_hair: 'Saç', g_hcol: 'Saç rengi', g_rock: 'Önlük', g_mossa: 'Şapka', g_glas: 'Gözlük', klad_mig: 'Beni giydir!', g_mynt_saknas: 'Yeterli jeton yok',
+  // s8: akutfall
+  akut: 'ACİL', akut_slut: 'Süre doldu!', akut_raddad: 'Zamanında kurtarıldı! Çift jeton', akut_sen: 'Süre doldu ama hayvan iyileşti',
 };

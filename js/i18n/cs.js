@@ -49,4 +49,6 @@ export default {
   v_borste: 'Kartáč', v_godis: 'Pamlsek', v_boll: 'Míček', rub_vard: 'Pomazli', vard_rub: '{namn} je zdravý! Učeš, dej pamlsek a hraj si.', vard_klar: 'Hotovo', vard_tack: '+{n} mincí za lásku',
   // s7: garderoben
   g_titel: 'Šatník', g_body: 'Tělo', g_skin: 'Pleť', g_hair: 'Účes', g_hcol: 'Barva vlasů', g_rock: 'Plášť', g_mossa: 'Čepice', g_glas: 'Brýle', klad_mig: 'Obleč mě!', g_mynt_saknas: 'Málo mincí',
+  // s8: akutfall
+  akut: 'AKUTNÍ', akut_slut: 'Čas vypršel!', akut_raddad: 'Zachráněn včas! Dvojité mince', akut_sen: 'Čas vypršel, ale zvířátko je zdravé',
 };

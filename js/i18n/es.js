@@ -49,4 +49,6 @@ export default {
   v_borste: 'Cepillo', v_godis: 'Premio', v_boll: 'Pelota', rub_vard: 'Dar cariño', vard_rub: '¡{namn} está sano! Cepilla, da un premio y juega.', vard_klar: 'Listo', vard_tack: '+{n} monedas por el cariño',
   // s7: garderoben
   g_titel: 'Armario', g_body: 'Cuerpo', g_skin: 'Piel', g_hair: 'Peinado', g_hcol: 'Color de pelo', g_rock: 'Bata', g_mossa: 'Gorro', g_glas: 'Gafas', klad_mig: '¡Vísteme!', g_mynt_saknas: 'Faltan monedas',
+  // s8: akutfall
+  akut: 'URGENTE', akut_slut: '¡Se acabó el tiempo!', akut_raddad: '¡Salvado a tiempo! Monedas dobles', akut_sen: 'Se acabó el tiempo, pero está sano',
 };

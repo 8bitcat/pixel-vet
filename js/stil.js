@@ -21,7 +21,7 @@ export const K = {
 };
 // knappfärger: [ljus, bas, skugga, läpp/mörk]
 const KNAPP = {
-  dg: { gron: ['#a8d65a', '#86c04a', '#67a63e', '#386c2e'], orange: ['#ffc070', '#f0943c', '#d9662b', '#9a4020'], bla: ['#b8d8ff', '#5a90dc', '#3d6cb8', '#284a88'], gra: ['#d8d0c0', '#b0a898', '#8a8278', '#645e58'], pap: ['#fff8ec', '#f2e0b8', '#e0c890', '#9c7a48'] },
+  dg: { gron: ['#a8d65a', '#86c04a', '#67a63e', '#386c2e'], orange: ['#ffc070', '#f0943c', '#d9662b', '#9a4020'], bla: ['#b8d8ff', '#5a90dc', '#3d6cb8', '#284a88'], gra: ['#d8d0c0', '#b0a898', '#8a8278', '#645e58'], pap: ['#fff8ec', '#f2e0b8', '#e0c890', '#9c7a48'], rod: ['#ff9c84', '#e8604c', '#c23e3a', '#8c2636'] },
 };
 
 // ---------- små ritverktyg ----------

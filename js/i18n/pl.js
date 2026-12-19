@@ -49,4 +49,6 @@ export default {
   v_borste: 'Szczotka', v_godis: 'Smakołyk', v_boll: 'Piłka', rub_vard: 'Daj miłość', vard_rub: '{namn} jest zdrowy! Wyczesz, daj smakołyk i pobaw się.', vard_klar: 'Gotowe', vard_tack: '+{n} monet za miłość',
   // s7: garderoben
   g_titel: 'Szafa', g_body: 'Ciało', g_skin: 'Skóra', g_hair: 'Fryzura', g_hcol: 'Kolor włosów', g_rock: 'Fartuch', g_mossa: 'Czapka', g_glas: 'Okulary', klad_mig: 'Ubierz mnie!', g_mynt_saknas: 'Za mało monet',
+  // s8: akutfall
+  akut: 'PILNE', akut_slut: 'Czas minął!', akut_raddad: 'Uratowany na czas! Podwójne monety', akut_sen: 'Czas minął, ale zwierzak jest zdrowy',
 };

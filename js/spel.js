@@ -75,7 +75,7 @@ export const xpTill = (n) => 30 + (n - 1) * 25;
 const NYCKEL = 'pixelvet_v1';
 // tut = guidens steg (0 = början, 99 = klar), settV = verktyg spelaren har sett (annars «Nytt!»),
 // dag = dagens patienter { k: datum, n: botade i dag, gava: gåvan tagen }, sessions/days/firstAt för betyg och statistik
-export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {}, tut: 0, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1 }, dag: { k: '', n: 0, gava: false }, sessions: 0, days: [], firstAt: 0, dra: 0, nyttT: 0, album: {}, vet: null, vetAgt: {}, vetSett: 0 };
+export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {}, tut: 0, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1 }, dag: { k: '', n: 0, gava: false }, sessions: 0, days: [], firstAt: 0, dra: 0, nyttT: 0, album: {}, vet: null, vetAgt: {}, vetSett: 0, akutSett: 0 };
 export let nySpelare = false;
 export function ladda() {
   let rad = null, o = {}; try { rad = localStorage.getItem(NYCKEL); o = JSON.parse(rad || '{}') || {}; } catch {}
@@ -117,4 +117,17 @@ export function nyttFall() {
   const upptagna = new Set((L.ko || []).map((f) => f.namn)), lediga = NAMN.filter((n) => !upptagna.has(n));   // aldrig två med samma namn i kön
   return { id: L.nr, art, namn: slump(lediga.length ? lediga : NAMN), sjuk };
 }
-export function fyllKo() { L.ko ||= []; while (L.ko.length < 3) L.ko.push(nyttFall()); }
+// s8: akutfall från nivå 6. Ungefär var femte ny patient kommer med ambulans och går först i kön (den första alltid)
+export const AKUT_NIVA = 6, AKUT_TID = 80;
+const AKUT_SJUK = ['benbrott', 'sar', 'mage', 'feber'];
+export function fyllKo() {
+  L.ko ||= [];
+  while (L.ko.length < 3) {
+    const f = nyttFall();
+    if (L.niva >= AKUT_NIVA && L.tut >= 99 && !L.ko.some((x) => x.akut || x.guide) && (!L.akutSett || Math.random() < 0.2)) {
+      const utan = ARTER[f.art].utan || [], pool = tillgangligaSjuk().filter((s) => AKUT_SJUK.includes(s) && !SJUK[s].art && (!SJUK[s].arter || SJUK[s].arter.includes(f.art)) && !utan.includes(s));
+      if (pool.length) { f.sjuk = [slump(pool)]; f.akut = 1; L.ko.unshift(f); continue; }
+    }
+    L.ko.push(f);
+  }
+}

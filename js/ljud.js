@@ -23,6 +23,7 @@ export const ljud = {
   stjarna: (i = 0) => { pip(784 + i * 200, 0.07, 'square', 0.05); efter(70, () => pip(1175 + i * 200, 0.12, 'triangle', 0.05)); },
   tick: () => pip(1600, 0.02, 'square', 0.025),
   pop: () => pip(440, 0.05, 'triangle', 0.06),
+  siren: () => [0, 1, 2, 3, 4, 5].forEach((i) => efter(i * 280, () => pip(i % 2 ? 660 : 880, 0.26, 'triangle', 0.045))),
   niva: () => [523, 659, 784, 1046, 1318].forEach((f, i) => efter(i * 110, () => pip(f, 0.16, 'square', 0.05))),
 };
 

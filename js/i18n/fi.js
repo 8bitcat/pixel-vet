@@ -49,4 +49,6 @@ export default {
   v_borste: 'Harja', v_godis: 'Herkku', v_boll: 'Pallo', rub_vard: 'Hellittele', vard_rub: '{namn} on terve! Harjaa, anna herkku ja leiki.', vard_klar: 'Valmis', vard_tack: '+{n} kolikkoa hellyydestä',
   // s7: garderoben
   g_titel: 'Vaatekaappi', g_body: 'Vartalo', g_skin: 'Iho', g_hair: 'Kampaus', g_hcol: 'Hiusväri', g_rock: 'Takki', g_mossa: 'Pipo', g_glas: 'Lasit', klad_mig: 'Pue minut!', g_mynt_saknas: 'Liian vähän kolikoita',
+  // s8: akutfall
+  akut: 'HÄTÄ', akut_slut: 'Aika loppui!', akut_raddad: 'Pelastettu ajoissa! Tuplakolikot', akut_sen: 'Aika loppui, mutta eläin on terve',
 };

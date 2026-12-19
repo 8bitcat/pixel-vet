@@ -49,4 +49,6 @@ export default {
   v_borste: 'Sikat', v_godis: 'Camilan', v_boll: 'Bola', rub_vard: 'Beri kasih', vard_rub: '{namn} sudah sehat! Sikat, beri camilan, lalu main.', vard_klar: 'Selesai', vard_tack: '+{n} koin untuk kasih sayang',
   // s7: garderoben
   g_titel: 'Lemari', g_body: 'Tubuh', g_skin: 'Kulit', g_hair: 'Rambut', g_hcol: 'Warna rambut', g_rock: 'Jas', g_mossa: 'Topi', g_glas: 'Kacamata', klad_mig: 'Dandani aku!', g_mynt_saknas: 'Koin kurang',
+  // s8: akutfall
+  akut: 'DARURAT', akut_slut: 'Waktu habis!', akut_raddad: 'Selamat tepat waktu! Koin ganda', akut_sen: 'Waktu habis, tapi hewannya sehat',
 };
