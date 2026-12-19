@@ -1,0 +1,25 @@
+// Släpp en ny spelversion till webben OCH till iPhone-appen (självuppdatering, inget nytt App Store-bygge):
+//   node tools/slapp.mjs 0.2.1 "Vad som är nytt"
+// 1. VERSION i js/config.js.
+// 2. app/paket.mjs: spelpaketet app-paket/pixelvet-<version>.zip (det som ligger i appen).
+// 3. version.json: {version, title, zip, sha256} – appen (js/appupdate.js) hämtar paketet och byter vid nästa start.
+// 4. commit, tagg v<version>, push → GitHub Pages publicerar spelet och paketet (~1 min).
+// Ett nytt App Store-bygge (hemma, ios-linux/bygg.sh) behövs bara när något i app/ (Capacitor, tillägg, Info.plist) ändrats.
+// Provkör först: node tools/prov-guide.mjs och tools/prov-lang.mjs.
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const [V, title = ''] = process.argv.slice(2);
+if (!/^\d+\.\d+\.\d+$/.test(V || '')) { console.log('använd: node tools/slapp.mjs 0.2.1 "Vad som är nytt"'); process.exit(1); }
+const cfgF = path.join(ROOT, 'js', 'config.js');
+fs.writeFileSync(cfgF, fs.readFileSync(cfgF, 'utf8').replace(/export const VERSION = '[^']*';/, `export const VERSION = '${V}';`));
+const ut = execFileSync(process.execPath, [path.join(ROOT, 'app', 'paket.mjs')], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+process.stdout.write(ut);
+const { zip, sha256 } = JSON.parse(ut.trim().split('\n').pop());
+fs.writeFileSync(path.join(ROOT, 'version.json'), JSON.stringify({ version: V, title, zip, sha256 }, null, 2) + '\n');
+const git = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'inherit' });
+git('add', '-A');
+git('commit', '-q', '-m', `chore(release): ${V}${title ? ' – ' + title : ''}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`);
+git('tag', `v${V}`);
+const push = (...a) => execFileSync('git', ['-c', 'credential.helper=', '-c', 'credential.helper=!f(){ echo username=8bitcat; echo password=$(gh auth token --user 8bitcat); }; f', 'push', '-q', ...a], { cwd: ROOT, stdio: 'inherit' });
+push(); push('origin', `v${V}`);
+console.log(`✓ ${V} släppt: webben om ~1 min, appen vid nästa start (+ en omstart)`);

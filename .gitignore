@@ -5,3 +5,6 @@ shots/tmp/
 app/node_modules/
 app/www/
 app/ios/App/build/
+app/ios/App/App/public/
+app/ios/App/App/capacitor.config.json
+app/ios/App/App/config.xml
