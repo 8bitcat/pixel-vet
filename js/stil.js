@@ -117,8 +117,29 @@ const IKONER = {
   badkar(D) { D.part(); D.poly([[1.5, 7], [14.5, 7], [13, 14], [3, 14]], 0xf4f4ec, { l: 0.4 }); D.part({ line: false }); D.poly([[2.5, 7], [13.5, 7], [13.5, 8.5], [2.5, 8.5]], 0x6cc4e4, { l: 0.4, bev: 0 }); D.part(); D.cap(3, 7, 3, 3, 0.8, 0.8, 0xc8ccd8); D.part(); D.ell(6, 5, 1.6, 1.6, 0xfff8ec); D.ell(10, 4, 2, 2, 0xfff8ec); },
 };
 export const IKONNAMN = Object.keys(IKONER);
+// Hjärtat ritas punkt för punkt: med Form blev det fasetterat och såg ut som en rubin (apprapporten 19 dec).
+// 1 = ljus, 2 = bas, 3 = skugga; sel-out runt om.
+const HJARTA = [
+  '.222...222.',
+  '21122.22223',
+  '21222222223',
+  '22222222223',
+  '22222222233',
+  '.222222233.',
+  '..2222233..',
+  '...22233...',
+  '....223....',
+  '.....3.....',
+];
+function hjarta() {
+  const w = 13, h = 12, P = A.Pix(w, h), C = { 1: 0xffb0b8, 2: 0xe85060, 3: 0xb83048 };
+  HJARTA.forEach((rad, y) => [...rad].forEach((t, x) => { if (C[t]) P.px(x + 1, y + 1, C[t]); }));
+  P.kontur();
+  return { c: P.canvas(), w, h };
+}
 export function ikon(namn, stor = 1) {
   const key = S + namn + stor; let r = IK.get(key); if (r) return r;
+  if (namn === 'hjarta' && stor === 1) { r = hjarta(); IK.set(key, r); return r; }
   const k = stor, w = Math.ceil(16 * k) + 2, h = w;
   const F = Form(w, h), st = STIL[S];
   const D = {
