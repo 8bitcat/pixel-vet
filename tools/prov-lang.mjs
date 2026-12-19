@@ -1,0 +1,48 @@
+// Spelare som kommit en bit: nivå 5, alla maskiner, två fel på samma djur, behandling, ny nivå och butiken.
+//   node tools/prov-lang.mjs [ut-mapp] [--lang sv]
+import { chromium } from 'file:///D:/GamesProjects/pixel-heroes/node_modules/playwright/index.mjs';
+import { startServer } from './serve.mjs';
+import fs from 'node:fs';
+const UT = process.argv[2] && !process.argv[2].startsWith('--') ? process.argv[2] : 'shots/lang';
+const li = process.argv.indexOf('--lang'), LANG = li > 0 ? process.argv[li + 1] : 'sv';
+fs.mkdirSync(UT, { recursive: true });
+const PORT = +(process.env.PORT || 8994);
+const srv = await startServer(PORT);
+const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
+const fel = [];
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+p.on('pageerror', (e) => fel.push(e.message));
+p.on('console', (m) => { if (m.type() === 'error') fel.push('konsol: ' + m.text()); });
+await p.addInitScript(() => { localStorage.setItem('pixelvet_v1', JSON.stringify({ mynt: 260, xp: 100, niva: 5, agt: { badkar: 1, rontgen: 1, matta: 1 }, botade: 22, tut: 99, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, fastingtang: 1, sprit: 1, spruta: 1, otoskop: 1, bomull: 1, droppar: 1, stetoskop: 1, termometer: 1, medicin: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1 }, dag: { k: '', n: 0 }, ko: [{ id: 1, art: 'katt', namn: 'Doris', sjuk: ['smuts', 'fasting'] }, { id: 2, art: 'rav', namn: 'Rocky', sjuk: ['sar'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['tagg'] }] })); });
+await p.goto(`http://127.0.0.1:${PORT}/index.html?lang=${LANG}&notch`);
+await p.waitForFunction('window.KLAR'); await p.waitForTimeout(500);
+const V = await p.evaluate(() => ({ ...window.__pv.V })), f = 390 / V.W, mus = (x, y) => [x * f, y * f];
+const bild = (n) => p.screenshot({ path: `${UT}/${n}.png` });
+const rk = (id) => p.evaluate((id) => window.__pv.RK()[id], id);
+const tryck = async (id) => { const r = await rk(id); if (!r) throw new Error('ingen ruta ' + id); await p.mouse.click(...mus(r.x + r.w / 2, r.y + r.h / 2)); await p.waitForTimeout(250); };
+const reg = () => p.evaluate(() => { const E = window.__pv.E(); const o = {}; for (const [k, d] of Object.entries(E.r.reg)) o[k] = { x: E.ax + d.x, y: E.ay + d.y, r: d.r }; return o; });
+const hall = async (x, y, ms) => { await p.mouse.move(...mus(x, y)); await p.mouse.down(); await p.waitForTimeout(ms); await p.mouse.up(); await p.waitForTimeout(150); };
+const gnid = async (x, y, r, varv) => { await p.mouse.move(...mus(x, y)); await p.mouse.down(); for (let i = 0; i < varv * 12; i++) { const a = (i / 12) * Math.PI * 2; await p.mouse.move(...mus(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.6)); await p.waitForTimeout(16); } await p.mouse.up(); await p.waitForTimeout(150); };
+await bild('1-vantrum');
+await tryck('ta_emot'); await p.waitForTimeout(300); await bild('2-undersok');
+let R = await reg();
+await tryck('v_hand'); await hall(R.rygg.x, R.rygg.y, 700); await p.waitForTimeout(300); await bild('3-ett-hittat');
+await tryck('v_lupp'); await hall(R.nacke.x, R.nacke.y + 24, 800); await p.waitForTimeout(300); await bild('4-diagnos');
+await p.waitForTimeout(2500); await bild('5-behandling');
+// fel verktyg först
+await tryck('v_gips'); await hall(R.kropp.x, R.kropp.y, 100); await p.waitForTimeout(100); await bild('6-fel-verktyg');
+await tryck('v_schampo'); R = await reg(); await gnid(R.kropp.x, R.kropp.y, 14, 3); await p.mouse.move(...mus(R.kropp.x, R.kropp.y)); await p.mouse.down(); await p.mouse.move(...mus(R.kropp.x + 8, R.kropp.y)); await bild('7-gnid-matare'); await p.mouse.up();
+await gnid(R.kropp.x, R.kropp.y, 14, 10);
+await bild('8-efter-schampo');
+await p.evaluate(() => window.__pv.valj('dusch')); await gnid(R.kropp.x, R.kropp.y, 14, 10);
+await p.evaluate(() => window.__pv.valj('handduk')); await gnid(R.kropp.x, R.kropp.y, 14, 10);
+await p.evaluate(() => window.__pv.valj('fastingtang')); R = await reg(); await p.waitForTimeout(400); await bild('9-dra-hand');
+await p.mouse.move(...mus(R.nacke.x, R.nacke.y)); await p.mouse.down(); await p.mouse.move(...mus(R.nacke.x + 12, R.nacke.y - 6), { steps: 4 }); await bild('10-dra'); await p.mouse.move(...mus(R.nacke.x + 30, R.nacke.y - 14), { steps: 4 }); await p.mouse.up();
+await p.evaluate(() => window.__pv.valj('sprit')); await hall(R.nacke.x, R.nacke.y, 1000);
+await p.waitForTimeout(3200); await bild('11-resultat');
+await tryck('fortsatt'); await p.waitForTimeout(1200); await bild('12-niva');
+await p.evaluate(() => window.__pv.satModal({ typ: 'butik' })); await p.waitForTimeout(300); await bild('13-butik');
+await p.mouse.move(...mus(V.W / 2 - 40, V.H * 0.6)); await p.mouse.down(); await p.mouse.move(...mus(V.W / 2 - 40, V.H * 0.3), { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(200); await bild('14-butik-rullad');
+console.log('läge', JSON.stringify(await p.evaluate(() => ({ niva: window.__pv.L.niva, modal: window.__pv.modal()?.typ, mynt: window.__pv.L.mynt }))));
+console.log('fel:', fel.length ? fel : 'inga');
+await b.close(); srv.close();

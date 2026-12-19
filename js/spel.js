@@ -9,13 +9,13 @@ export const SJUK = {
     steg: [{ v: 'klotang', typ: 'tryck', mal: 'klor', text: 'st_klor' }] },
   tagg: { niva: 1, pris: 26, ledtradar: [{ v: 'hand', del: ['tass_bak', 'bakben'], fynd: 'fy_tagg1', ont: 1 }, { v: 'lupp', del: ['tass_bak', 'tagg'], fynd: 'fy_tagg2' }],
     steg: [{ v: 'pincett', typ: 'dra', del: 'tagg', text: 'st_tagg' }, { v: 'salva', typ: 'gnid', del: 'tass_bak', mangd: 0.6, text: 'st_salva' }] },
-  fasting: { niva: 1, pris: 24, ledtradar: [{ v: 'lupp', del: ['nacke', 'huvud'], fynd: 'fy_fasting' }],
+  fasting: { niva: 2, pris: 24, ledtradar: [{ v: 'lupp', del: ['nacke', 'huvud'], fynd: 'fy_fasting' }],
     steg: [{ v: 'fastingtang', typ: 'dra', del: 'nacke', text: 'st_fasting' }, { v: 'sprit', typ: 'hall', del: 'nacke', tid: 0.8, text: 'st_sprit' }] },
-  ora: { niva: 2, pris: 30, ledtradar: [{ v: 'otoskop', del: ['ora'], fynd: 'fy_ora', hall: 0.8 }],
+  ora: { niva: 3, pris: 30, ledtradar: [{ v: 'otoskop', del: ['ora'], fynd: 'fy_ora', hall: 0.8 }],
     steg: [{ v: 'bomull', typ: 'gnid', del: 'ora', mangd: 0.6, text: 'st_ora1' }, { v: 'droppar', typ: 'hall', del: 'ora', tid: 1, text: 'st_ora2' }] },
-  feber: { niva: 3, pris: 34, ledtradar: [{ v: 'termometer', del: ['ora', 'mun'], fynd: 'fy_feber', hall: 1.2 }, { v: 'stetoskop', del: ['brost', 'kropp', 'sida', 'mage'], fynd: 'fy_rossel', hall: 1 }],
+  feber: { niva: 4, pris: 34, ledtradar: [{ v: 'termometer', del: ['ora', 'mun'], fynd: 'fy_feber', hall: 1.2 }, { v: 'stetoskop', del: ['brost', 'kropp', 'sida', 'mage'], fynd: 'fy_rossel', hall: 1 }],
     steg: [{ v: 'medicin', typ: 'hall', del: 'mun', tid: 0.7, text: 'st_medicin' }, { v: 'spruta', typ: 'hall', del: 'nacke', tid: 1, text: 'st_vaccin' }] },
-  sar: { niva: 4, pris: 40, ledtradar: [{ v: 'lupp', del: ['sar', 'sida', 'kropp'], fynd: 'fy_sar' }],
+  sar: { niva: 5, pris: 40, ledtradar: [{ v: 'lupp', del: ['sar', 'sida', 'kropp'], fynd: 'fy_sar' }],
     steg: [{ v: 'sprit', typ: 'gnid', del: 'sar', mangd: 0.5, text: 'st_sar1' }, { v: 'spruta', typ: 'hall', del: 'sar', tid: 0.8, text: 'st_bedov' }, { v: 'nal', typ: 'tryck', mal: 'stygn', text: 'st_sy' }, { v: 'forband', typ: 'hall', del: 'sar', tid: 0.6, text: 'st_forband' }] },
   oga: { niva: 5, pris: 36, ledtradar: [{ v: 'lupp', del: ['oga', 'huvud'], fynd: 'fy_oga' }],
     steg: [{ v: 'bomull', typ: 'gnid', del: 'oga', mangd: 0.4, text: 'st_oga1' }, { v: 'droppar', typ: 'hall', del: 'oga', tid: 0.8, text: 'st_oga2' }] },
@@ -29,6 +29,18 @@ export const SJUK = {
 export const VERKTYG = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'klotang', 'pincett', 'fastingtang', 'salva', 'sprit', 'bomull', 'droppar', 'medicin', 'spruta', 'nal', 'forband', 'gips', 'schampo', 'dusch', 'handduk'];
 // verktyg som kräver en maskin
 export const VERKTYG_KRAV = { rontgen: 'rontgen', gips: 'rontgen', schampo: 'badkar', dusch: 'badkar', handduk: 'badkar' };
+// verktygen öppnas per nivå (apprapporten u2: första patienten har fyra verktyg, sedan kommer ett nytt i taget).
+// Salvan kommer efter första botade patienten, så att «Nytt!» syns redan andra gången.
+export const VERKTYG_NIVA = { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1, fastingtang: 2, sprit: 2, spruta: 2, otoskop: 3, bomull: 3, droppar: 3, stetoskop: 4, termometer: 4, medicin: 4, nal: 5, forband: 5 };
+// verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
+export const UNDERSOK = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen'];
+export function verktygOk(v) {
+  if (VERKTYG_KRAV[v] && !L.agt[VERKTYG_KRAV[v]]) return false;
+  if (v === 'salva' && L.botade < 1 && L.niva < 2) return false;
+  return (VERKTYG_NIVA[v] || 1) <= L.niva;
+}
+// alla verktyg ett fall behöver
+export const sjukVerktyg = (k) => [...SJUK[k].ledtradar.map((l) => l.v), ...SJUK[k].steg.map((s) => s.v)];
 // hålltid vid undersökning
 export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0 };
 
@@ -42,19 +54,37 @@ export const BUTIK = [
   { id: 'matta', typ: 'dekor', ikon: 'matta', pris: 60, niva: 1, rum: 'vantrum', text: 'bu_matta' },
   { id: 'soffa', typ: 'dekor', ikon: 'soffa', pris: 110, niva: 2, rum: 'vantrum', text: 'bu_soffa' },
   { id: 'akvarium', typ: 'dekor', ikon: 'akvarium', pris: 160, niva: 3, rum: 'vantrum', text: 'bu_akvarium' },
-  { id: 'ultraljud', typ: 'maskin', ikon: 'kugge', pris: 400, niva: 5, rum: 'undersok', text: 'bu_ultraljud' },
+  // Ultraljudet visas inte förrän maskinen finns i spelet (apprapporten u7)
 ];
 
 export const xpTill = (n) => 30 + (n - 1) * 25;
 
 // ---------- läget ----------
 const NYCKEL = 'pixelvet_v1';
-export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {} };
-export function ladda() { try { Object.assign(L, JSON.parse(localStorage.getItem(NYCKEL) || '{}')); } catch {} if (!L.ko?.length) fyllKo(); }
+// tut = guidens steg (0 = början, 99 = klar), settV = verktyg spelaren har sett (annars «Nytt!»),
+// dag = dagens patienter { k: datum, n: botade i dag, gava: gåvan tagen }, sessions/days/firstAt för betyg och statistik
+export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {}, tut: 0, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1 }, dag: { k: '', n: 0, gava: false }, sessions: 0, days: [], firstAt: 0, dra: 0, nyttT: 0 };
+export let nySpelare = false;
+export function ladda() {
+  let rad = null, o = {}; try { rad = localStorage.getItem(NYCKEL); o = JSON.parse(rad || '{}') || {}; } catch {}
+  nySpelare = !rad;
+  Object.assign(L, o);
+  // spelare från före guiden (sparning utan tut) har redan spelat: ingen guide, och verktygen de har räknas som sedda
+  if (rad && o.tut === undefined) L.tut = 99;
+  if (rad && !o.settV) { L.settV = {}; for (const v of VERKTYG) if (verktygOk(v)) L.settV[v] = 1; }
+  if (nySpelare) L.ko = [guidePatient()];
+  fyllKo();
+}
+// guidens patient: en hund med långa klor (luppen hittar, klotången klipper)
+export const guidePatient = () => ({ id: 'g' + Date.now(), art: 'hund', namn: 'Saga', sjuk: ['klor'], guide: 1 });
+// dagens patienter: fem botade om dagen ger en gåva
+export const DAG_MAL = 5, DAG_GAVA = 50;
+export const dagKey = (ms = Date.now()) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+export function dagNu() { const k = dagKey(); if (L.dag?.k !== k) L.dag = { k, n: 0, gava: false }; return L.dag; }
 export function spara() { try { localStorage.setItem(NYCKEL, JSON.stringify(L)); } catch {} }
 
 const slump = (a) => a[Math.floor(Math.random() * a.length)];
-export function tillgangligaSjuk() { return Object.entries(SJUK).filter(([, s]) => s.niva <= L.niva && (!s.maskin || L.agt[s.maskin])).map(([k]) => k); }
+export function tillgangligaSjuk() { return Object.entries(SJUK).filter(([k, s]) => s.niva <= L.niva && (!s.maskin || L.agt[s.maskin]) && sjukVerktyg(k).every(verktygOk)).map(([k]) => k); }
 export function nyttFall() {
   const arter = Object.keys(ARTER).filter((a) => (ART_NIVA[a] || 1) <= L.niva);
   const art = slump(arter), pool = tillgangligaSjuk();

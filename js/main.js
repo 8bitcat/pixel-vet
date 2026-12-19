@@ -4,9 +4,10 @@ import './kit.js';
 import { ritaDjur, ritaRontgen, ARTER } from './djur.js';
 import { ritaRum } from './rum.js';
 import * as U from './stil.js';
-import { L, ladda, spara, SJUK, VERKTYG, VERKTYG_KRAV, HALL, BUTIK, xpTill, fyllKo, ART_NIVA, tillgangligaSjuk } from './spel.js';
-import { T } from './text.js';
-const A = window.ARK;
+import { L, ladda, spara, SJUK, VERKTYG, HALL, BUTIK, xpTill, fyllKo, ART_NIVA, verktygOk, UNDERSOK, VERKTYG_NIVA, dagNu, DAG_MAL, DAG_GAVA, guidePatient, nySpelare } from './spel.js';
+import { T, LANGS, LANG, setLang } from './text.js';
+import { ljud, INST, sparaInst, musikStart, musikStopp } from './ljud.js';
+import * as S from './skal.js';
 const { text, textW, K } = U;
 
 const cv = document.getElementById('game'), g = cv.getContext('2d');
@@ -14,6 +15,10 @@ const V = { W: 195, H: 420, S: 2, top: 0, bot: 0 };
 const Q = new URLSearchParams(location.search);
 ladda();
 const stil = 'dg';
+L.sessions = (L.sessions | 0) + 1; if (!L.firstAt) L.firstAt = Date.now();
+{ const d = new Date().toISOString().slice(0, 10); L.days ||= []; if (!L.days.includes(d)) { L.days.push(d); if (L.days.length > 60) L.days.shift(); } }
+spara();
+S.starta({ ny: nySpelare, satModal: (m) => { if (!modal) modal = m; }, kopt: (k) => { modal = { typ: 'tack', k }; } });
 
 // ---------- skärmen ----------
 let probe = null;
@@ -24,55 +29,74 @@ function insets() {
 function resize() {
   const dpr = window.devicePixelRatio || 1, iw = window.innerWidth, ih = window.innerHeight, dw = Math.round(iw * dpr), dh = Math.round(ih * dpr);
   // 1 bildpunkt = 2×2 punkter
-  let S = Math.max(1, Math.round(2 * dpr));
-  while (dw / S > 300 && dh / S > 560) S++;   // iPad och dator: större heltalsskala, samma över hela skärmen
-  V.S = S; V.W = Math.ceil(dw / S); V.H = Math.ceil(dh / S);
-  cv.width = V.W; cv.height = V.H; cv.style.width = (V.W * S) / dpr + 'px'; cv.style.height = (V.H * S) / dpr + 'px';
+  let S2 = Math.max(1, Math.round(2 * dpr));
+  while (dw / S2 > 300 && dh / S2 > 560) S2++;   // iPad och dator: större heltalsskala, samma över hela skärmen
+  V.S = S2; V.W = Math.ceil(dw / S2); V.H = Math.ceil(dh / S2);
+  cv.width = V.W; cv.height = V.H; cv.style.width = (V.W * S2) / dpr + 'px'; cv.style.height = (V.H * S2) / dpr + 'px';
   g.imageSmoothingEnabled = false;
   let { top, bot } = insets();
   if (Q.has('notch')) { top = 59; bot = 34; }
-  V.top = Math.ceil((top * dpr) / S); V.bot = Math.ceil((bot * dpr) / S);
+  V.top = Math.ceil((top * dpr) / S2); V.bot = Math.ceil((bot * dpr) / S2);
   if (E) E.k = 0;   // räkna om djurets storlek
 }
 window.addEventListener('resize', resize);
 
-// ---------- ljud (tillfälliga pip; AI-ljuden görs i ljudkön före 1.0) ----------
-let AC = null;
-function pip(f = 660, d = 0.06, typ = 'square', vol = 0.05) {
-  try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), v = AC.createGain(); o.type = typ; o.frequency.value = f; v.gain.value = vol; v.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + d); o.connect(v); v.connect(AC.destination); o.start(); o.stop(AC.currentTime + d); } catch {}
-}
-const ljud = { klick: () => pip(520, 0.05), fynd: () => { pip(660, 0.08); setTimeout(() => pip(880, 0.1), 80); }, fel: () => pip(180, 0.12, 'triangle', 0.06), klipp: () => pip(1400, 0.03, 'square', 0.04), klar: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => pip(f, 0.12, 'square', 0.05), i * 90)), mynt: () => { pip(988, 0.06); setTimeout(() => pip(1318, 0.12), 60); } };
-
 // ---------- inmatning ----------
+// Guiden (grundregel 1c) tonar ned allt utom det spelaren ska trycka på: G.hal är hålet, G.skip knappen Hoppa över.
 const P = { x: 0, y: 0, ned: false, sx: 0, sy: 0, px: 0, py: 0 };
-let traffar = [], nedTraff = null;
+let traffar = [], nedTraff = null, blockerad = false;
+const G = { hal: null, skip: null };
 function hit(x, y, w, h, fn, id) { traffar.push({ x, y, w, h, fn, id }); }
-const inne = (t, x, y) => x >= t.x && y >= t.y && x < t.x + t.w && y < t.y + t.h;
+const inne = (t, x, y) => t && x >= t.x && y >= t.y && x < t.x + t.w && y < t.y + t.h;
 const hitAt = (x, y) => { for (let i = traffar.length - 1; i >= 0; i--) if (inne(traffar[i], x, y)) return traffar[i]; return null; };
 function pos(e) { const r = cv.getBoundingClientRect(); P.px = P.x; P.py = P.y; P.x = ((e.clientX - r.left) / r.width) * V.W; P.y = ((e.clientY - r.top) / r.height) * V.H; }
-cv.addEventListener('pointerdown', (e) => { pos(e); P.px = P.x; P.py = P.y; P.ned = true; P.sx = P.x; P.sy = P.y; nedTraff = hitAt(P.x, P.y); if (!nedTraff || nedTraff.block) { nedTraff = nedTraff?.block ? nedTraff : null; if (!nedTraff) scen().ned?.(); } });
-cv.addEventListener('pointermove', (e) => { pos(e); if (P.ned && !nedTraff) scen().drag?.(); });
-const slapp = (e) => { if (e) pos(e); if (nedTraff && !nedTraff.block && inne(nedTraff, P.x, P.y)) { ljud.klick(); nedTraff.fn(); } else if (!nedTraff) scen().upp?.(); P.ned = false; nedTraff = null; };
-cv.addEventListener('pointerup', slapp); cv.addEventListener('pointercancel', () => { P.ned = false; nedTraff = null; scen().upp?.(); });
+cv.addEventListener('pointerdown', (e) => {
+  pos(e); P.px = P.x; P.py = P.y; musikStart();
+  blockerad = !!G.hal && !inne(G.hal, P.x, P.y) && !inne(G.skip, P.x, P.y);
+  if (blockerad) return;
+  P.ned = true; P.sx = P.x; P.sy = P.y; nedTraff = hitAt(P.x, P.y);
+  if (!nedTraff) scen().ned?.();
+});
+cv.addEventListener('pointermove', (e) => { pos(e); if (P.ned && nedTraff && modal?.typ === 'butik' && Math.abs(P.y - P.sy) > 6) nedTraff = null; if (P.ned && !nedTraff && !blockerad) scen().drag?.(); });
+const slapp = (e) => { if (e) pos(e); if (blockerad) { blockerad = false; return; } if (nedTraff && !nedTraff.block && inne(nedTraff, P.x, P.y)) { ljud.klick(); nedTraff.fn(); } else if (!nedTraff) scen().upp?.(); P.ned = false; nedTraff = null; };
+cv.addEventListener('pointerup', slapp); cv.addEventListener('pointercancel', () => { P.ned = false; nedTraff = null; blockerad = false; scen().upp?.(); });
 
+// knappar registreras med id så att guiden kan peka på dem (RK)
+let RK = {};
 function knapp(x, y, w, h, label, fn, o = {}) {
   const tryckt = P.ned && nedTraff && nedTraff.x === x && nedTraff.y === y && inne(nedTraff, P.x, P.y);
   U.knapp(g, x, y, w, h, label, { ...o, tryckt });
+  if (o.id) RK[o.id] = { x, y, w, h };
   if (!o.av) hit(x, y, w, h, fn); else hit(x, y, w, h, () => {});
 }
-function para(s, x, y, maxW, o = {}) { const rader = wrapT(s, maxW); rader.forEach((r, i) => text(g, r, o.c ? x + maxW / 2 : x, y + i * 10, { color: o.color || K.ink, align: o.c ? 'c' : undefined, shadow: o.shadow })); return rader.length; }
+function para(s, x, y, maxW, o = {}) { const rader = wrapT(s, maxW); rader.forEach((r, i) => text(g, r, o.c ? x + maxW / 2 : x, y + i * (o.lh || 10), { color: o.color || K.ink, align: o.c ? 'c' : undefined, shadow: o.shadow })); return rader.length; }
 function wrapT(s, maxW) { const ut = []; for (const st of String(s).split('\n')) { let rad = ''; for (const w of st.split(' ')) { const t = rad ? rad + ' ' + w : w; if (textW(t) <= maxW || !rad) rad = t; else { ut.push(rad); rad = w; } } ut.push(rad); } return ut; }
+// ett ord som inte ryms bryts med bindestreck (verktygsnamnen under rutorna)
+function bryt(s, maxW) {
+  const ut = [];
+  for (const ord of wrapT(s, maxW)) {
+    if (textW(ord) <= maxW) { ut.push(ord); continue; }
+    // helst före en stavelse (konsonant + vokal): Öron-lampa, Termo-meter, Fästing-tång
+    const VOK = /[aeiouyåäöéèêáàíóúüıæøœ]/i;
+    let i = ord.length - 1; while (i > 2 && textW(ord.slice(0, i) + '-') > maxW) i--;
+    let j = i; while (j > 2 && !(!VOK.test(ord[j]) && VOK.test(ord[j + 1] || '') && VOK.test(ord.slice(0, j)))) j--;
+    if (j > 2) i = j;
+    ut.push(ord.slice(0, i) + '-', ord.slice(i));
+  }
+  return ut;
+}
 
 // ---------- partiklar ----------
 let PT = [];
 function partikel(x, y, typ, n = 1, o = {}) {
-  for (let i = 0; i < n; i++) PT.push({ x, y, vx: (Math.random() - 0.5) * (o.sprid ?? 60), vy: -Math.random() * (o.upp ?? 60) - 10, liv: o.liv ?? 0.8, max: o.liv ?? 0.8, typ, text: o.text });
+  for (let i = 0; i < n; i++) PT.push({ x, y, vx: (Math.random() - 0.5) * (o.sprid ?? 60), vy: -Math.random() * (o.upp ?? 60) - 10, liv: o.liv ?? 0.8, max: o.liv ?? 0.8, typ, text: o.text, f: o.f });
 }
+const KONFETTI = [K.rod1, K.gul1, K.gras1, K.vat1, '#a874d0', K.tra0];
 function ritaPartiklar(dt) {
   PT = PT.filter((p) => (p.liv -= dt) > 0);
   for (const p of PT) {
     p.x += p.vx * dt; p.y += p.vy * dt;
-    if (p.typ !== 'hjarta' && p.typ !== 'text') p.vy += 160 * dt; else p.vy *= 0.96;
+    if (p.typ === 'konfetti') { p.vy += 40 * dt; p.vx *= 0.99; } else if (p.typ !== 'hjarta' && p.typ !== 'text') p.vy += 160 * dt; else p.vy *= 0.96;
     const x = Math.round(p.x), y = Math.round(p.y);
     if (p.typ === 'hjarta') { const ik = U.ikon('hjarta'); g.globalAlpha = Math.min(1, p.liv * 2); g.drawImage(ik.c, x - (ik.w >> 1), y - (ik.h >> 1)); g.globalAlpha = 1; }
     else if (p.typ === 'gnista') { U.rect(g, x, y - 1, 1, 3, K.gul0); U.rect(g, x - 1, y, 3, 1, K.gul0); U.rect(g, x, y, 1, 1, K.vit); }
@@ -80,10 +104,13 @@ function ritaPartiklar(dt) {
     else if (p.typ === 'bubbla') { U.rect(g, x - 1, y - 1, 3, 3, '#e8f8ff'); U.rect(g, x - 1, y - 1, 1, 1, '#ffffff'); }
     else if (p.typ === 'klipp') { U.rect(g, x, y, 2, 1, '#ece0c8'); }
     else if (p.typ === 'smuts') { U.rect(g, x, y, 2, 2, '#8a6038'); }
+    else if (p.typ === 'damm') { const r = p.liv > p.max * 0.5 ? 2 : 1; U.rect(g, x - r, y - r, r * 2 + 1, r * 2 + 1, '#e8dcc4'); }
+    else if (p.typ === 'konfetti') { const c = p.f || KONFETTI[(Math.abs(Math.round(p.vx * 7)) % KONFETTI.length)]; U.rect(g, x, y, (Math.floor(p.liv * 8) % 2) ? 2 : 1, 2, c); }
     else if (p.typ === 'mynt') { const ik = U.ikon('mynt'); g.drawImage(ik.c, x - (ik.w >> 1), y - (ik.h >> 1)); }
     else if (p.typ === 'text') { g.globalAlpha = Math.min(1, p.liv * 2); text(g, p.text, x, y, { align: 'c', color: K.vit, outline: K.kontur }); g.globalAlpha = 1; }
   }
 }
+function konfetti(n = 60) { for (let i = 0; i < n; i++) PT.push({ x: Math.random() * V.W, y: V.top - Math.random() * 40, vx: (Math.random() - 0.5) * 30, vy: 20 + Math.random() * 40, liv: 2.5 + Math.random(), max: 3, typ: 'konfetti', f: KONFETTI[i % KONFETTI.length] }); }
 
 // ---------- djurbilder (cachade) ----------
 const DC = new Map();
@@ -105,12 +132,16 @@ const scen = () => (modal ? MOD[modal.typ] : SC[scenNamn]) || {};
 SC.vantrum = {
   rita(dt) {
     const { W, H } = V, golvY = Math.round(H * 0.5);
+    // guiden börjar om i väntrummet om appen stängdes mitt i guidens patient
+    if (L.tut >= 1 && L.tut <= 3) L.tut = 0;
+    if (L.tut < 4 && !L.ko[0]?.guide) { L.ko.unshift(guidePatient()); L.ko = L.ko.slice(0, 3); }
     const rum = ritaRum(stil, 'vantrum', W, H, { agt: L.agt, golvY });
     g.drawImage(rum.c, 0, 0);
-    // skylten
+    hud();
+    // skylten och dagens patienter
     const sw = Math.min(W - 70, 120), sx = Math.round((W - sw) / 2), sy = V.top + 26;
     U.panel(g, sx, sy, sw, 20, 'ram'); text(g, 'PIXEL VET', W / 2, sy + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
-    hud();
+    dagensRad(sy + 24);
     // patienterna: den första står stor framme, de andra väntar längre bak
     const btnY = H - V.bot - 34;
     const plats = [{ cx: W / 2, fy: btnY - 24, k: 0.5 }, { cx: W * 0.2, fy: golvY + 26, k: 0.28 }, { cx: W * 0.8, fy: golvY + 26, k: 0.28 }];
@@ -123,29 +154,47 @@ SC.vantrum = {
       const x = Math.round(cx - (r.bbox.x0 + r.bbox.x1) / 2), y = Math.round(fy - r.bbox.y1 - (i === 0 && Math.sin(tid * 2.4) > 0.55 ? 1 : 0));
       g.fillStyle = 'rgba(30,26,20,0.26)'; for (let j = -2; j <= 2; j++) { const w = Math.round((bw / 2) * Math.sqrt(1 - (j * j) / 9)); g.fillRect(cx - w, fy + j, w * 2, 1); }
       g.drawImage(r.c, x, y);
-      const bx = Math.round(cx + bw * 0.2), by = y + r.bbox.y0 - 15 - (Math.sin(tid * 4 + i) > 0.6 ? 1 : 0);
-      U.bubbla(g, bx - 6, by, 13, 12, bx - 4, by + 18);
-      text(g, '!', bx, by + 3, { align: 'c', color: K.rod2 });
+      // pratbubblan visar besvärets bild (klo, tagg, fästing …) i stället för ett utropstecken (u1)
+      const ik = U.sjukIkon(f.sjuk[0]), bwb = Math.max(15, ik.w + 6), bhb = Math.max(14, ik.h + 5);
+      const bx = Math.round(cx + bw * 0.2), by = y + r.bbox.y0 - bhb - 4 - (Math.sin(tid * 4 + i) > 0.6 ? 1 : 0);
+      U.bubbla(g, bx - (bwb >> 1), by, bwb, bhb, bx - 3, by + bhb + 6);
+      g.drawImage(ik.c, bx - (ik.w >> 1), by + Math.round((bhb - ik.h) / 2));
+      if (f.sjuk.length > 1) text(g, '+' + (f.sjuk.length - 1), bx + (bwb >> 1) + 1, by - 1, { color: K.vit, outline: K.kontur });
       if (i === 0) { const nw = textW(f.namn) + 10; U.panel(g, cx - nw / 2, fy + 4, nw, 13, 'pap'); text(g, f.namn, cx, fy + 7, { align: 'c', color: K.ink }); }
       else text(g, f.namn, cx, fy + 5, { align: 'c', color: K.vit, outline: K.kontur });
-      hit(cx - bw / 2 - 4, y + r.bbox.y0 - 16, bw + 8, r.bbox.y1 - r.bbox.y0 + 30, () => startaFall(f));
+      hit(cx - bw / 2 - 4, by, bw + 8, fy - by + 16, () => startaFall(f));
     });
     // knappraden nere
     const by = btnY;
     U.panel(g, 2, by - 4, W - 4, 36 + V.bot, 'ram');
-    knapp(6, by, W - 12 - 74, 26, T('ta_emot'), () => startaFall(L.ko[0]), { farg: 'orange', ikon: 'stetoskop' });
-    knapp(W - 6 - 70, by, 70, 26, T('bygg'), () => (modal = { typ: 'butik' }), { farg: 'gron', ikon: 'bygg', prick: BUTIK.some((b) => !L.agt[b.id] && b.niva <= L.niva && b.pris <= L.mynt) });
+    knapp(6, by, W - 12 - 74, 26, T('ta_emot'), () => startaFall(L.ko[0]), { farg: 'orange', ikon: 'stetoskop', id: 'ta_emot' });
+    knapp(W - 6 - 70, by, 70, 26, T('bygg'), oppnaButik, { farg: 'gron', ikon: 'bygg', id: 'bygg', prick: BUTIK.some((b) => !L.agt[b.id] && b.niva <= L.niva && b.pris <= L.mynt) });
   },
 };
+function oppnaButik() { modal = { typ: 'butik' }; if (L.tut === 4) { L.tut = 99; spara(); S.handelse('intro_klar'); } S.handelse('butik_oppnad'); }
 
 function hud() {
   const { W } = V, y = V.top + 4;
   U.panel(g, 3, y, 62, 18, 'pap');
   const m = U.ikon('mynt'); g.drawImage(m.c, 5, y + Math.round((18 - m.h) / 2)); text(g, String(L.mynt), 7 + m.w, y + 6, { color: K.ink });
-  const nw = Math.min(110, W - 72); U.panel(g, W - nw - 3, y, nw, 18, 'pap');
-  const s = U.ikon('stjarna'); g.drawImage(s.c, W - nw - 1, y + Math.round((18 - s.h) / 2));
-  text(g, T('niva') + ' ' + L.niva, W - nw + s.w + 1, y + 3, { color: K.ink });
-  U.matare(g, W - nw + s.w + 1, y + 11, nw - s.w - 8, 4, L.xp / xpTill(L.niva), 'gul');
+  // menyknappen uppe till höger (u8): 24 × 22 bildpunkter = 48 × 44 punkter
+  knapp(W - 27, y - 2, 24, 22, '', () => (modal = { typ: 'meny' }), { farg: 'pap', id: 'meny' });
+  U.menyIkon(g, W - 20, y + 4);
+  const nw = Math.min(96, W - 102); U.panel(g, W - 30 - nw, y, nw, 18, 'pap');
+  const s = U.ikon('stjarna'), nx = W - 30 - nw; g.drawImage(s.c, nx + 2, y + Math.round((18 - s.h) / 2));
+  text(g, T('niva') + ' ' + L.niva, nx + s.w + 4, y + 3, { color: K.ink });
+  U.matare(g, nx + s.w + 4, y + 11, nw - s.w - 9, 4, L.xp / xpTill(L.niva), 'gul');
+}
+// «Dagens patienter 2/5» med gåvan (u1)
+function dagensRad(y) {
+  const { W } = V, d = dagNu(), gv = U.ikon('gava'), mt = U.ikon('mynt');
+  const s = T('dagens', { n: Math.min(d.n, DAG_MAL), m: DAG_MAL }), slut = d.gava ? '✓' : '+' + DAG_GAVA;
+  const w = gv.w + 4 + textW(s) + 6 + (d.gava ? 8 : mt.w + textW(slut)) + 8, x = Math.round((W - w) / 2);
+  U.panel(g, x, y, w, 18, 'pap');
+  g.drawImage(gv.c, x + 3, y + 1); text(g, s, x + gv.w + 6, y + 6, { color: K.ink });
+  const ex = x + gv.w + 6 + textW(s) + 5;
+  if (d.gava) text(g, '✓', ex, y + 6, { color: K.gras4 }); else { g.drawImage(mt.c, ex - 2, y + 1); text(g, slut, ex + mt.w - 2, y + 6, { color: K.ink2 }); }
+  U.matare(g, x + gv.w + 6, y + 14, textW(s), 3, Math.min(1, d.n / DAG_MAL), 'gron');
 }
 
 // ===== undersökningen =====
@@ -153,20 +202,34 @@ function startaFall(f) {
   if (!f) return;
   const steg = []; for (const s of f.sjuk) for (const st of SJUK[s].steg) steg.push({ ...st, sjuk: s });
   const clues = []; for (const s of f.sjuk) for (const l of SJUK[s].ledtradar) clues.push({ s, l, hittad: false });
-  E = { fall: f, k: 0, fas: 'diagnos', clues, steg, si: 0, verktyg: null, miss: 0, prog: 0, hold: null, klar: {}, ute: {}, klippt: [], stygn: 0, smuts: 1, flack: [], greppat: null, minOver: null, minTill: 0, bubblor: [], banner: null, t: 0, idle: 0, tvattat: false };
+  E = { fall: f, k: 0, fas: 'diagnos', clues, steg, si: 0, verktyg: null, miss: 0, prog: 0, hold: null, klar: {}, ute: {}, klippt: [], stygn: 0, smuts: 1, flack: [], greppat: null, minOver: null, minTill: 0, bubblor: [], t: 0, idle: 0, tvattat: false, skak: 0, kortT: 0 };
+  E.trayH = lagaHojd();
   scenNamn = 'undersok'; ljud.klick();
+  if (L.tut === 0) L.tut = 1;
 }
-const verktygen = () => VERKTYG.filter((v) => !VERKTYG_KRAV[v] || L.agt[VERKTYG_KRAV[v]]);
+// verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
+const lada = (fas) => VERKTYG.filter((v) => verktygOk(v) && (fas === 'diagnos' ? UNDERSOK.includes(v) : !UNDERSOK.includes(v)));
+const PER = 5;
+function cellMatt() { const cs = Math.floor((V.W - 8) / PER); return { cs, namnW: cs - 5 }; }
+function radHojder(lista) {
+  const { cs, namnW } = cellMatt(), h = [];
+  for (let i = 0; i < lista.length; i += PER) { const n = Math.max(1, ...lista.slice(i, i + PER).map((v) => bryt(T('v_' + v), namnW).length)); h.push(22 + n * 8 + 2); }
+  return h.length ? h : [32];
+  void cs;
+}
+// lådans höjd räknas en gång per patient (största av undersökning, diagnoskort och behandling), så att djuret står still
+function lagaHojd() {
+  const d = radHojder(lada('diagnos')).reduce((a, b) => a + b, 0), b = radHojder(lada('behandling')).reduce((a, b) => a + b, 0);
+  return 14 + Math.max(d, b, 52) + 2;
+}
 function layoutU() {
-  const { W, H } = V, n = verktygen().length, per = 7, cs = Math.floor((W - 8) / per), rader = Math.ceil(n / per);
-  const trayH = rader * cs + 18, trayY = H - V.bot - trayH - 2;
-  const textRader = E ? Math.max(2, wrapT(rubrikText().s, W - 18).length) : 2;
-  const headY = V.top + 2, headH = 30 + textRader * 10, bordY = trayY - 26;
-  return { cs, per, rader, trayY, trayH, headY, headH, bordY };
+  const { W, H } = V, trayH = E?.trayH || 60, trayY = H - V.bot - trayH - 2;
+  const headY = V.top + 2, headH = 66, bordY = trayY - 22;
+  return { trayY, trayH, headY, headH, bordY, W };
 }
 function placeraDjur(lay) {
   const a = E.fall.art, r0 = djurBild(a, { k: 1 }), bwU = r0.bbox.x1 - r0.bbox.x0 + 1, bhU = r0.bbox.y1 - r0.bbox.y0 + 1;
-  const tillgW = V.W * 0.92, tillgH = lay.bordY - (lay.headY + lay.headH + 10);
+  const tillgW = V.W * 0.92, tillgH = lay.bordY - (lay.headY + lay.headH + 22);
   E.k = Math.max(0.4, Math.min(1.5, Math.floor(Math.min(tillgW / bwU, tillgH / bhU) * 100) / 100));
 }
 function djurOpt() {
@@ -179,7 +242,7 @@ function djurOpt() {
   return { k: E.k, min, svans: vift, sjuk: sj, klar: { ...E.klar }, klippt: [...E.klippt], stygn: E.stygn, smuts: Math.ceil(E.smuts * 5) / 5, tvattat: E.tvattat };
 }
 const satMin = (m, s) => { E.minOver = m; E.minTill = E.t + s; };
-function bubbla(text, x, y, typ = 'fynd') { E.bubblor = E.bubblor.filter((b) => b.typ !== typ || typ !== 'info'); E.bubblor.push({ text, x, y, t: 0, liv: typ === 'fynd' ? 2.6 : 1.4, typ }); }
+function bubbla(text2, x, y, typ = 'fynd') { E.bubblor = E.bubblor.filter((b) => b.typ !== typ || typ !== 'info'); E.bubblor.push({ text: text2, x, y, t: 0, liv: typ === 'fynd' ? 2.6 : 1.4, typ }); }
 // kroppsdelen under fingret
 function delVid(x, y, bara) {
   const r = E.r; if (!r) return null; let bast = null, bd = 1e9;
@@ -192,19 +255,20 @@ function delVid(x, y, bara) {
 }
 const naraDel = (namn, x, y, f = 1.3) => { const d = E.r?.reg[namn]; if (!d) return false; return Math.hypot(x - (E.ax + d.x), y - (E.ay + d.y)) < Math.max(11, d.r * f); };
 const iDjurytan = (x, y) => { const l = layoutU(); return y > l.headY + l.headH && y < l.trayY; };
+// vid fel verktyg skakar djuret på huvudet och ser undrande ut (animationen a4)
+function felGrepp(x, y) { bubbla(T('fel_verktyg'), x, y - 16, 'info'); E.miss += 0.5; ljud.fel(); E.skak = 0.5; satMin('ont', 0.5); }
 
+const sjukHittad = (s) => E.clues.filter((c) => c.s === s).every((c) => c.hittad);
 function hittaLedtrad(v, del) {
   const c = E.clues.find((c) => !c.hittad && c.l.v === v && c.l.del.includes(del));
   const dp = E.r.reg[del], bx = E.ax + dp.x, by = E.ay + dp.y - dp.r;
   if (c) {
     c.hittad = true; ljud.fynd(); bubbla(T(c.l.fynd), bx, by); partikel(bx, by, 'gnista', 6);
     if (c.l.ont) satMin('ont', 1.1); E.idle = 0;
-    if (E.clues.every((c) => c.hittad)) {
-      const namn = [...new Set(E.clues.map((c) => c.s))].map((s) => T('dia_' + s)).join(' + ');
-      E.banner = { text: T('diagnos') + ': ' + namn, t: 0, liv: 2.2 }; E.fas = 'diagnosKlar'; E.verktyg = null; ljud.klar();
-    }
+    if (E.clues.every((c) => c.hittad)) { E.fas = 'diagnosKlar'; E.verktyg = null; E.kortT = 0; ljud.klar(); if (L.tut === 1) L.tut = 2; }
   } else if (!E.clues.some((c) => c.l.v === v && c.l.del.includes(del))) { E.miss += 0.5; bubbla(T('inget'), bx, by, 'info'); }
 }
+function borjaBehandla() { if (E?.fas !== 'diagnosKlar') return; E.fas = 'behandling'; E.idle = 0; if (L.tut === 2) L.tut = 3; }
 
 function stegKlar() {
   const st = E.steg[E.si];
@@ -212,13 +276,15 @@ function stegKlar() {
   if (st.v === 'handduk') E.flack = E.flack.filter((f) => f.typ !== 'skum');
   if (st.v === 'gips') E.flack = E.flack.filter((f) => f.typ !== 'gips');
   if (st.v === 'sprit' && st.sjuk === 'sar') E.tvattat = true;
-  if (st.typ === 'dra') E.ute[st.sjuk] = 1;
+  if (st.typ === 'dra') { E.ute[st.sjuk] = 1; L.dra = (L.dra | 0) + 1; }
   const sista = !E.steg.slice(E.si + 1).some((s) => s.sjuk === st.sjuk);
   if (sista) { E.klar[st.sjuk] = 1; E.flack = E.flack.filter((f) => f.sjuk !== st.sjuk); }
-  E.si++; E.prog = 0; E.verktyg = null; E.greppat = null; E.idle = 0;
+  E.si++; E.prog = 0; E.greppat = null; E.idle = 0;
+  // verktyget ligger kvar i handen om nästa steg använder samma (u4)
+  const nasta = E.steg[E.si]; if (!nasta || nasta.v !== E.verktyg) E.verktyg = null;
   const h = E.r.huvud; partikel(E.ax + h.x, E.ay + h.y - h.r, 'hjarta', 3, { liv: 1.1, upp: 30 });
   satMin('glad', 0.9); ljud.fynd();
-  if (E.si >= E.steg.length) { E.fas = 'klar'; E.klarT = E.t; ljud.klar(); partikel(E.ax + h.x, E.ay + h.y - h.r, 'hjarta', 10, { liv: 1.6, upp: 50, sprid: 90 }); }
+  if (E.si >= E.steg.length) { E.fas = 'klar'; E.klarT = E.t; ljud.klar(); partikel(E.ax + h.x, E.ay + h.y - h.r, 'hjarta', 10, { liv: 1.6, upp: 50, sprid: 90 }); if (L.tut === 3) L.tut = 4; }
 }
 
 SC.undersok = {
@@ -228,7 +294,7 @@ SC.undersok = {
     if (E.fas === 'diagnos') { E.hold = { t: 0, del: delVid(P.x, P.y), klar: false }; return; }
     if (E.fas !== 'behandling') return;
     const st = E.steg[E.si]; if (!st) return;
-    if (E.verktyg !== st.v) { if (delVid(P.x, P.y)) { bubbla(T('fel_verktyg'), P.x, P.y - 16, 'info'); E.miss += 0.5; ljud.fel(); } return; }
+    if (E.verktyg !== st.v) { if (delVid(P.x, P.y)) felGrepp(P.x, P.y); return; }
     if (st.typ === 'tryck') {
       if (st.mal === 'klor') {
         let bi = -1, bd = 9; E.r.klor.forEach((c, i) => { if (E.klippt.includes(i)) return; const d = Math.hypot(P.x - (E.ax + c.x), P.y - (E.ay + c.y)); if (d < bd) { bd = d; bi = i; } });
@@ -237,7 +303,7 @@ SC.undersok = {
         const s = E.r.stygn[E.stygn]; if (s && Math.hypot(P.x - (E.ax + s.x), P.y - (E.ay + s.y)) < 10) { E.stygn++; ljud.klipp(); partikel(E.ax + s.x, E.ay + s.y, 'gnista', 2); if (E.stygn >= 4) stegKlar(); }
       }
     }
-    if (st.typ === 'dra' && naraDel(st.del, P.x, P.y, 1.5)) E.greppat = { x: P.x, y: P.y };
+    if (st.typ === 'dra' && naraDel(st.del, P.x, P.y, 1.5)) { E.greppat = { x: P.x, y: P.y }; ljud.pop(); }
   },
   drag() {
     if (!E || E.fas !== 'behandling') return;
@@ -258,25 +324,26 @@ SC.undersok = {
   upp() { if (E) { E.hold = null; E.greppat = null; } },
   rita(dt) {
     const { W, H } = V, lay = layoutU();
-    E.t += dt; E.idle += dt;
+    E.t += dt; E.idle += dt; E.skak = Math.max(0, E.skak - dt);
     if (!E.k) placeraDjur(lay);
     const rum = ritaRum(stil, 'undersok', W, H, { agt: L.agt, bordY: lay.bordY, golvY: lay.bordY + 22 });
     g.drawImage(rum.c, 0, 0);
-    // djuret på bordet
+    RK.djur = { x: 0, y: lay.headY + lay.headH, w: W, h: lay.trayY - lay.headY - lay.headH };
+    // djuret på bordet (skakar på huvudet vid fel verktyg)
     const r = (E.r = djurBild(E.fall.art, djurOpt()));
-    const andas = Math.sin(E.t * 2.4) > 0.55 ? 1 : 0;
+    const andas = Math.sin(E.t * 2.4) > 0.55 ? 1 : 0, skak = E.skak > 0 ? [1, 0, -1, 0][Math.floor(E.skak * 16) % 4] : 0;
     E.ax = Math.round(W / 2 - (r.bbox.x0 + r.bbox.x1) / 2); E.ay = lay.bordY - 2 - r.bbox.y1;
     const cx = E.ax + (r.bbox.x0 + r.bbox.x1) / 2, bw = (r.bbox.x1 - r.bbox.x0) / 2;
     g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -2; j <= 1; j++) { const w = Math.round(bw * 0.9 * Math.sqrt(1 - (j * j) / 6)); g.fillRect(Math.round(cx - w), lay.bordY - 2 + j, w * 2, 1); }
-    g.drawImage(r.c, E.ax, E.ay - andas);
+    g.drawImage(r.c, E.ax + skak, E.ay - andas);
     // skum, gips och salva som ligger på djuret
     for (const f of E.flack) {
       const x = E.ax + f.x, y = E.ay + f.y - andas;
       const c = f.typ === 'skum' ? ['#ffffff', '#e0f0ff'] : f.typ === 'gips' ? ['#fbf8f0', '#d8d0c0'] : ['#e8fff0', '#a8e0c0'];
       U.rect(g, x - f.r, y - f.r + 1, f.r * 2 + 1, f.r * 2 - 1, c[0]); U.rect(g, x - f.r + 1, y - f.r, f.r * 2 - 1, f.r * 2 + 1, c[0]); U.rect(g, x - f.r + 1, y + f.r - 1, f.r * 2 - 1, 1, c[1]);
     }
-    // stygnens prickar
     const st = E.steg[E.si];
+    // stygnens prickar
     if (E.fas === 'behandling' && st?.mal === 'stygn') E.r.stygn.forEach((s, i) => { if (i < E.stygn) return; const x = E.ax + s.x, y = E.ay + s.y - andas, p = i === E.stygn && Math.sin(E.t * 8) > 0; U.rect(g, x - 2, y - 2, 5, 5, K.kontur); U.rect(g, x - 1, y - 1, 3, 3, p ? K.gul0 : K.vit); });
     // klor som ska klippas lyser
     if (E.fas === 'behandling' && st?.mal === 'klor' && E.verktyg === 'klotang' && Math.sin(E.t * 6) > 0) E.r.klor.forEach((c, i) => { if (!E.klippt.includes(i)) U.rect(g, E.ax + c.x - 1, E.ay + c.y + 2, 3, 1, K.gul0); });
@@ -286,22 +353,33 @@ SC.undersok = {
       if (del !== E.hold.del) { E.hold.del = del; E.hold.t = 0; }
       if (del) { E.hold.t += dt; const need = HALL[E.verktyg] || 0.5; ring(P.x, P.y - 26, E.hold.t / need); if (E.hold.t >= need) { E.hold.klar = true; hittaLedtrad(E.verktyg, del); } if (E.verktyg === 'stetoskop' && Math.random() < dt * 3) partikel(P.x, P.y - 10, 'text', 1, { text: '♥', liv: 0.6, upp: 20 }); }
     }
-    // behandling: håll still
+    // behandling: håll still (ringen vid fingret visar hur länge)
     if (E.fas === 'behandling' && P.ned && !nedTraff && st && st.typ === 'hall' && E.verktyg === st.v && naraDel(st.del, P.x, P.y, 1.5)) {
       E.prog += dt / st.tid; ring(P.x, P.y - 26, E.prog);
       if ((st.v === 'droppar' || st.v === 'sprit') && Math.random() < dt * 8) partikel(P.x, P.y - 8, 'droppe', 1, { upp: 5, sprid: 10 });
       if (E.prog >= 1) stegKlar();
     }
+    // gnida: en liten mätare vid fingret (m2)
+    if (E.fas === 'behandling' && P.ned && !nedTraff && st && st.typ === 'gnid' && E.verktyg === st.v && iDjurytan(P.x, P.y)) U.matare(g, Math.round(P.x) - 13, Math.round(P.y) - 34, 26, 5, E.prog, 'gron');
     // lupp och röntgen visar vad som finns under fingret
     if (P.ned && !nedTraff && E.verktyg === 'lupp' && iDjurytan(...sikte(P.x, P.y))) lupp(P.x, P.y);
     if (P.ned && !nedTraff && E.verktyg === 'rontgen' && iDjurytan(...sikte(P.x, P.y))) rontgenFonster(P.x, P.y);
-    // föremålet följer pincetten
-    if (E.greppat && st) { const x = Math.round(P.x), y = Math.round(P.y); if (st.sjuk === 'tagg') { U.rect(g, x - 1, y + 2, 2, 6, '#7a5a2c'); U.rect(g, x - 1, y + 2, 1, 6, '#a07c48'); } else { U.rect(g, x - 2, y + 2, 5, 4, '#5a4a50'); U.rect(g, x - 1, y + 2, 2, 1, '#8a7a80'); } }
+    // föremålet följer pincetten och gungar medan man drar (m1)
+    if (E.greppat && st) {
+      const x = Math.round(P.x), y = Math.round(P.y), dx = P.x - E.greppat.x, dy = P.y - E.greppat.y, f = Math.min(1, Math.hypot(dx, dy) / 24);
+      for (let i = 1; i < 5; i++) U.rect(g, Math.round(E.greppat.x + (dx * i) / 5), Math.round(E.greppat.y + (dy * i) / 5), 1, 1, f > 0.7 ? K.gras1 : K.gul0);
+      const gung = Math.round(Math.sin(E.t * 30) * (1 - f));
+      if (st.sjuk === 'tagg') { U.rect(g, x - 1 + gung, y + 2, 2, 6, '#7a5a2c'); U.rect(g, x - 1 + gung, y + 2, 1, 6, '#a07c48'); } else { U.rect(g, x - 2 + gung, y + 2, 5, 4, '#5a4a50'); U.rect(g, x - 1 + gung, y + 2, 2, 1, '#8a7a80'); }
+    }
     // verktyget vid fingret
     if (P.ned && !nedTraff && E.verktyg && E.verktyg !== 'rontgen' && E.verktyg !== 'lupp' && iDjurytan(P.x, P.y)) { const ik = U.ikon(E.verktyg); g.drawImage(ik.c, Math.round(P.x - ik.w / 2), Math.round(P.y - ik.h - 4)); }
+    // dra ut: första gångerna visar en hand hur man drar (m1)
+    if (E.fas === 'behandling' && st?.typ === 'dra' && E.verktyg === st.v && !E.greppat && !P.ned && (L.dra | 0) < 2) {
+      const d = E.r.reg[st.del]; if (d) { const ox = E.ax + d.x, oy = E.ay + d.y, ut = Math.min(1, (tid % 1.6) / 1.1), rikt = ox < E.ax + (r.bbox.x0 + r.bbox.x1) / 2 ? -1 : 1; pekare(ox + rikt * ut * 26, oy - ut * 14 + 10); if (ut > 0.4) text(g, T('dra_hit'), ox + rikt * 30, oy - 26, { align: 'c', color: K.vit, outline: K.kontur }); }
+    }
     // hjälp: peka på rätt kroppsdel när verktyget är valt
-    if (E.fas === 'behandling' && st && E.verktyg === st.v && !P.ned && E.idle > 1.5) { const d = st.mal === 'klor' ? E.r.reg.tass_fram : st.mal === 'stygn' ? E.r.reg.sar : E.r.reg[st.del]; if (d) pekare(E.ax + d.x, E.ay + d.y); }
-    if (E.fas === 'diagnos' && E.verktyg && !P.ned && E.idle > 7) { const c = E.clues.find((c) => !c.hittad); if (c && c.l.v === E.verktyg) { const d = E.r.reg[c.l.del[0]]; if (d) pekare(E.ax + d.x, E.ay + d.y); } }
+    else if (E.fas === 'behandling' && st && E.verktyg === st.v && !P.ned && E.idle > 1.5 && L.tut >= 99) { const d = st.mal === 'klor' ? E.r.reg.tass_fram : st.mal === 'stygn' ? E.r.reg.sar : E.r.reg[st.del]; if (d) pekare(E.ax + d.x, E.ay + d.y); }
+    if (E.fas === 'diagnos' && E.verktyg && !P.ned && E.idle > 7 && L.tut >= 99) { const c = E.clues.find((c) => !c.hittad); if (c && c.l.v === E.verktyg) { const d = E.r.reg[c.l.del[0]]; if (d) pekare(E.ax + d.x, E.ay + d.y); } }
     ritaPartiklar(dt);
     // bubblor
     E.bubblor = E.bubblor.filter((b) => (b.t += dt) < b.liv);
@@ -314,19 +392,16 @@ SC.undersok = {
       U.bubbla(g, x, y, bw2, bh, b.x, y + bh + 6);
       rader.forEach((rr, i) => text(g, rr, x + 5, y + 4 + i * 10, { color: b.typ === 'info' ? K.ink2 : K.ink }));
     }
-    rubrik(lay); verktygsla(lay);
-    // tillbaka
-    knapp(5, lay.headY + 4, 18, 16, '', () => { scenNamn = 'vantrum'; E = null; }, { farg: 'pap', ikon: null }); text(g, '<', 14, lay.headY + 8, { align: 'c', color: K.ink });
-    if (!E) return;
-    // banderollen med diagnosen
-    if (E.banner) {
-      E.banner.t += dt; const b = E.banner, bh = 30, y = Math.round(H * 0.32);
-      U.panel(g, 6, y, W - 12, bh, 'ram'); para(b.text, 10, y + 6, W - 20, { c: true, color: K.vit, shadow: K.tra4 });
-      if (b.t > b.liv) { E.banner = null; E.fas = 'behandling'; E.idle = 0; }
-    }
-    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) modal = { typ: 'resultat' };
+    rubrik(lay);
+    if (E.fas === 'diagnosKlar') diagnosKort(lay, dt); else verktygsla(lay);
+    // tillbaka: 22 × 22 bildpunkter = 44 × 44 punkter, och en fråga innan patienten lämnas (u5)
+    knapp(4, lay.headY + 3, 22, 22, '', () => (modal = { typ: 'lamna' }), { farg: 'pap', id: 'tillbaka' });
+    pil(g, 15, lay.headY + 13);
+    if (E.fas === 'klar' && E.t - E.klarT > 1.4 && !modal) oppnaResultat();
   },
 };
+// en pil åt vänster
+function pil(g2, x, y) { for (let i = 0; i < 4; i++) U.rect(g2, x - 3 + i, y - i, 1, i * 2 + 1, K.ink); U.rect(g2, x + 1, y - 1, 5, 3, K.ink); }
 function ring(x, y, f) {
   const n = 16; x = Math.round(x); y = Math.round(y);
   for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, px = Math.round(x + Math.cos(a) * 6), py = Math.round(y + Math.sin(a) * 6); U.rect(g, px - 1, py - 1, 3, 3, K.kontur); U.rect(g, px, py, 1, 1, i / n < f ? K.gul1 : K.pap3); }
@@ -338,7 +413,6 @@ function pekare(x, y) {
 }
 // Luppen och röntgenplattan förstorar inte (Drömgården: 1 bildpunkt = 2×2 överallt, aldrig blandade storlekar).
 // De ligger ovanför fingret och visar det som finns just där, i samma skala.
-// luppen och plattan ligger ovanför fingret, så det är deras mitt som undersöks
 function sikte(x, y) { return E && E.verktyg === 'rontgen' ? [x, Math.max(28, y - 35)] : E && E.verktyg === 'lupp' ? [x, y - 24] : [x, y]; }
 function lupp(px, py) {
   const cx = Math.round(px), cy = Math.round(py) - 24, R = 13;
@@ -349,126 +423,412 @@ function lupp(px, py) {
     else if (d > R) U.rect(g, cx + x, cy + y, 1, 1, x + y < 0 ? '#d8dce8' : '#8a90a0');
     else if (x + y < -R * 0.9 && d > R - 3) { g.fillStyle = 'rgba(255,248,236,0.35)'; g.fillRect(cx + x, cy + y, 1, 1); }
   }
-  // skaftet ner mot fingret
   for (let i = 0; i < 9; i++) { U.rect(g, cx + 9 + i, cy + 9 + i, 3, 3, K.kontur); U.rect(g, cx + 10 + i, cy + 10 + i, 1, 1, K.tra1); }
 }
 function rontgenFonster(px, py) {
-  // röntgenplattan hålls ovanför fingret och visar skelettet där den ligger
   const w = 64, h = 50, x = Math.round(Math.max(3, Math.min(V.W - w - 3, px - w / 2))), y = Math.round(Math.max(3, py - h - 10));
   const xr = rontgenBild(E.r, E.fall.sjuk.includes('benbrott') && !E.klar.benbrott);
   U.rect(g, x - 3, y - 3, w + 6, h + 6, K.kontur); U.rect(g, x - 2, y - 2, w + 4, h + 4, '#3a5888'); U.rect(g, x - 2, y - 2, w + 4, 1, '#8ad0f0');
   U.rect(g, x, y, w, h, '#14284a');
   g.drawImage(xr, x - E.ax, y - E.ay, w, h, x, y, w, h);
   for (let i = 0; i < 4; i++) U.rect(g, x + 2 + i * 2, y + 2, 1, 1, '#8ad0f0');
-  // handtaget som fingret håller i
   U.rect(g, Math.round(px) - 5, y + h + 3, 11, 4, K.kontur); U.rect(g, Math.round(px) - 4, y + h + 3, 9, 2, '#6a8ea4');
 }
+// rubriken: namn och art, fyndrutorna, och under den symptomet, diagnosen eller behandlingsstegen
 function rubrik(lay) {
   const { W } = V, f = E.fall, y = lay.headY;
   U.panel(g, 2, y, W - 4, lay.headH, 'ram');
-  text(g, f.namn + ' · ' + T('a_' + f.art), 28, y + 6, { color: K.vit, shadow: K.tra4 });
-  // fynd som prickar
-  const n = E.clues.length; E.clues.forEach((c, i) => { const x = W - 10 - (n - i) * 8, yy = y + 7; U.rect(g, x, yy, 6, 6, K.kontur); U.rect(g, x + 1, yy + 1, 4, 4, c.hittad ? K.gras1 : K.pap3); });
-  const { s, prog } = rubrikText();
-  U.panel(g, 5, y + 18, W - 10, lay.headH - 21, 'pap');
-  para(s, 9, y + 22, W - 18);
-  if (prog >= 0) U.matare(g, W - 46, y + lay.headH - 10, 38, 5, prog, 'gron');
+  text(g, f.namn + ' · ' + T('a_' + f.art), 30, y + 6, { color: K.vit, shadow: K.tra4 });
+  // en ruta per fynd; tomma rutor väntar på nästa fynd (m3)
+  const n = E.clues.length; E.clues.forEach((c, i) => { const x = W - 8 - (n - i) * 10, yy = y + 6; U.rect(g, x, yy, 8, 8, K.kontur); U.rect(g, x + 1, yy + 1, 6, 6, c.hittad ? K.gras1 : K.pap2); if (c.hittad) text(g, '✓', x + 1, yy, { color: K.vit }); });
+  const px = 30, pw = W - 34, py = y + 28;
+  U.panel(g, 5, py - 2, W - 10, lay.headH - 29, 'pap');
+  if (E.fas === 'diagnos') {
+    const ej = f.sjuk.find((s) => !sjukHittad(s)) || f.sjuk[0], hittade = f.sjuk.filter(sjukHittad).length;
+    let rader = wrapT(T('sym_' + ej, { namn: f.namn }), W - 18);
+    if (f.sjuk.length > 1) rader.push(T('fel_antal', { n: f.sjuk.length, m: hittade }));
+    else if (!E.verktyg) rader.push(...wrapT(T('hitta'), W - 18));
+    rader.slice(0, 3).forEach((r, i) => text(g, r, 9, py + 2 + i * 10, { color: i >= rader.length - (f.sjuk.length > 1 ? 1 : 0) && f.sjuk.length > 1 ? K.rod2 : K.ink }));
+  } else if (E.fas === 'diagnosKlar' || E.fas === 'klar') {
+    // diagnosen står under rubriken, så att djurets ansikte syns hela tiden (u3); den glider ned från rubriken (a3)
+    const glid = E.fas === 'diagnosKlar' ? Math.round(Math.max(0, 1 - E.kortT * 5) * -8) : 0;
+    g.save(); g.beginPath(); g.rect(6, py - 1, W - 12, lay.headH - 31); g.clip();
+    const s = E.fas === 'klar' ? T('botad', { namn: f.namn }) : T('diagnos') + ': ' + [...new Set(f.sjuk)].map((s) => T('dia_' + s)).join(' + ');
+    para(s, 9, py + 2 + glid, W - 18, { color: E.fas === 'klar' ? K.gras4 : K.rod2 });
+    g.restore();
+  } else {
+    // behandlingen: stegen som en rad med bockar (u4), sedan steget som gäller nu
+    stegRad(9, py + 2, W - 18);
+    const s2 = E.steg[E.si]; if (s2) para(`${E.si + 1}. ${T(s2.text)}`, 9, py + 13, W - 60);
+    let prog = -1; if (s2 && (s2.typ === 'gnid' || s2.typ === 'hall')) prog = E.prog; if (s2?.mal === 'klor') prog = E.klippt.length / Math.max(1, E.r?.klor.length || 1); if (s2?.mal === 'stygn') prog = E.stygn / 4;
+    if (prog >= 0) U.matare(g, W - 48, py + 24, 40, 5, prog, 'gron');
+  }
+  void px; void pw;
 }
-// texten i rubriken: symptomet, steget eller att djuret är friskt
-function rubrikText() {
-  const f = E.fall; let s, prog = -1;
-  if (E.fas === 'diagnos') s = T('sym_' + f.sjuk[0], { namn: f.namn }) + (E.verktyg ? '' : '\n' + T('hitta'));
-  else if (E.fas === 'behandling' || E.fas === 'diagnosKlar') { const st = E.steg[E.si]; s = st ? `${E.si + 1}/${E.steg.length} ${T(st.text)}` : ''; if (st && (st.typ === 'gnid' || st.typ === 'hall')) prog = E.prog; if (st?.mal === 'klor') prog = E.klippt.length / Math.max(1, E.r?.klor.length || 1); if (st?.mal === 'stygn') prog = E.stygn / 4; }
-  else s = T('botad', { namn: f.namn });
-  return { s, prog };
+// «1 Bedöva ✓ → 2 Gipsa»: klara steg är gröna, det som gäller nu är gult; ryms inte namnen visas bara siffror
+function stegRad(x, y, maxW, steg = E.steg, si = E.si) {
+  const namn = (st) => T('sk_' + st.text.slice(3));
+  const delar = steg.map((st, i) => (i + 1) + ' ' + namn(st) + (i < si ? ' ✓' : ''));
+  const pilW = textW(' → ');
+  let full = delar.reduce((a, d) => a + textW(d) + 6, 0) + pilW * (delar.length - 1) <= maxW;
+  const ord = full ? delar : steg.map((st, i) => (i === si ? (i + 1) + ' ' + namn(st) : String(i + 1) + (i < si ? '✓' : '')));
+  let cx = x;
+  ord.forEach((d, i) => {
+    const w = textW(d) + 6, farg = i < si ? K.gras1 : i === si ? K.gul1 : K.pap2;
+    U.rect(g, cx, y - 1, w, 10, K.kontur); U.rect(g, cx + 1, y, w - 2, 8, farg);
+    text(g, d, cx + 3, y + 1, { color: i < si ? K.vit : K.ink });
+    cx += w; if (i < ord.length - 1) { text(g, '→', cx + 2, y + 1, { color: K.ink2 }); cx += pilW + 2; }
+  });
+}
+// diagnoskortet i verktygslådans plats: vad behandlingen blir och knappen Behandla! (u3)
+function diagnosKort(lay, dt) {
+  const { W } = V, { trayY, trayH } = lay;
+  E.kortT += dt;
+  U.panel(g, 2, trayY, W - 4, trayH + V.bot + 2, 'ram');
+  text(g, T('behandling'), 10, trayY + 4, { color: K.vit, shadow: K.tra4 });
+  U.panel(g, 6, trayY + 15, W - 12, 18, 'pap');
+  stegRad(10, trayY + 20, W - 20);
+  knapp(10, trayY + 38, W - 20, 26, T('behandla_knapp'), borjaBehandla, { farg: 'orange', id: 'behandla', ikon: E.steg[0]?.v });
+  // den som väntar går vidare efter 2 s (utom i guiden, som väntar på trycket)
+  if (E.kortT > 2.2 && L.tut >= 99) borjaBehandla();
 }
 function verktygsla(lay) {
-  const { W } = V, alla = verktygen(), { cs, per, trayY, trayH } = lay;
+  const { W } = V, alla = lada(E.fas === 'behandling' || E.fas === 'klar' ? 'behandling' : 'diagnos'), { trayY, trayH } = lay, { cs, namnW } = cellMatt();
   U.panel(g, 2, trayY, W - 4, trayH + V.bot + 2, 'ram');
-  const x0 = Math.round((W - per * cs) / 2);
-  const st = E.steg[E.si], tips = E.fas === 'behandling' && st && E.verktyg !== st.v && E.idle > 3 ? st.v : E.fas === 'diagnos' && E.idle > 6 ? E.clues.find((c) => !c.hittad)?.l.v : null;
+  text(g, T(E.fas === 'diagnos' ? 'rub_undersok' : 'rub_behandla'), 10, trayY + 4, { color: K.vit, shadow: K.tra4 });
+  // fler verktyg kommer med nivåerna
+  const nastaN = Object.entries(VERKTYG_NIVA).filter(([v, n]) => n > L.niva && (E.fas === 'diagnos') === UNDERSOK.includes(v)).map(([, n]) => n).sort((a, b) => a - b)[0];
+  if (nastaN) text(g, T('fler_niva', { n: nastaN }), W - 10, trayY + 4, { align: 'r', color: K.pap1 });
+  const st = E.steg[E.si];
+  // nästa verktyg lyser direkt under behandlingen (u4); under undersökningen efter en stund
+  const nastaV = E.fas === 'behandling' && st && E.verktyg !== st.v ? st.v : null;
+  const tips = nastaV || (E.fas === 'diagnos' && E.idle > 6 && L.tut >= 99 ? E.clues.find((c) => !c.hittad)?.l.v : null);
+  const hojd = radHojder(alla), radX = (i) => { const n = Math.min(PER, alla.length - Math.floor(i / PER) * PER); return Math.round((W - n * cs) / 2); };
+  let ry = trayY + 15;
   alla.forEach((v, i) => {
-    const x = x0 + (i % per) * cs, y = trayY + 4 + Math.floor(i / per) * cs, vald = E.verktyg === v;
-    U.panel(g, x + 1, y + 1, cs - 2, cs - 2, 'pap');
-    if (!vald) { g.fillStyle = 'rgba(124,74,42,0.18)'; g.fillRect(x + 2, y + 2, cs - 4, cs - 4); }
-    if (vald) { U.rect(g, x, y, cs, 1, K.gul1); U.rect(g, x, y + cs - 1, cs, 1, K.gul1); U.rect(g, x, y, 1, cs, K.gul1); U.rect(g, x + cs - 1, y, 1, cs, K.gul1); }
+    const rad = Math.floor(i / PER); if (i % PER === 0 && i) ry += hojd[rad - 1];
+    const ch = hojd[rad], x = radX(i) + (i % PER) * cs, y = ry, vald = E.verktyg === v;
+    RK['v_' + v] = { x, y, w: cs, h: ch };
+    U.panel(g, x + 1, y + 1, cs - 2, ch - 2, 'pap');
+    if (!vald) { g.fillStyle = 'rgba(124,74,42,0.14)'; g.fillRect(x + 2, y + 2, cs - 4, ch - 4); }
+    if (vald) { U.rect(g, x, y, cs, 1, K.gul1); U.rect(g, x, y + ch - 1, cs, 1, K.gul1); U.rect(g, x, y, 1, ch, K.gul1); U.rect(g, x + cs - 1, y, 1, ch, K.gul1); }
     const ik = U.ikon(v), dy = vald ? -1 : 0;
-    g.drawImage(ik.c, x + Math.round((cs - ik.w) / 2), y + Math.round((cs - ik.h) / 2) + dy);
-    if (tips === v && Math.sin(tid * 7) > 0) { U.rect(g, x - 1, y - 1, cs + 2, 1, K.gul0); U.rect(g, x - 1, y + cs, cs + 2, 1, K.gul0); U.rect(g, x - 1, y, 1, cs, K.gul0); U.rect(g, x + cs, y, 1, cs, K.gul0); }
-    hit(x, y, cs, cs, () => { E.verktyg = vald ? null : v; E.idle = 0; });
+    g.drawImage(ik.c, x + Math.round((cs - ik.w) / 2), y + 3 + dy);
+    // namnet står under varje verktyg (u2)
+    bryt(T('v_' + v), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 22 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
+    if (tips === v && Math.sin(tid * 7) > -0.2) { U.rect(g, x - 1, y - 1, cs + 2, 1, K.gul0); U.rect(g, x - 1, y + ch, cs + 2, 1, K.gul0); U.rect(g, x - 1, y, 1, ch, K.gul0); U.rect(g, x + cs, y, 1, ch, K.gul0); }
+    // märken: «Nästa» på verktyget som behövs, «Nytt!» på verktyg man inte valt förut
+    const mark = nastaV === v ? ['nasta_v', K.gul1, K.ink] : !L.settV?.[v] ? ['nytt', K.rod1, K.vit] : null;
+    if (mark) { const s = T(mark[0]), mw = textW(s) + 4, mx = Math.round(x + cs / 2 - mw / 2), my = y - 5; U.rect(g, mx, my, mw, 9, K.kontur); U.rect(g, mx + 1, my + 1, mw - 2, 7, mark[1]); text(g, s, mx + 2, my + 1, { color: mark[2] }); }
+    hit(x, y, cs, ch, () => { E.verktyg = vald ? null : v; E.idle = 0; if (!L.settV[v]) { L.settV[v] = 1; spara(); } });
   });
-  const namn = E.verktyg ? T('v_' + E.verktyg) : '';
-  if (namn) text(g, namn, W / 2, trayY + trayH - 11, { align: 'c', color: K.vit, shadow: K.tra4 });
 }
 
 // ---------- rutor ovanpå ----------
+function nastaMal() {
+  // det närmaste att bygga: först maskiner (de ger nya patienter), sedan inredning
+  const kan = BUTIK.filter((b) => !L.agt[b.id] && b.niva <= L.niva);
+  return kan.find((b) => b.typ === 'maskin') || kan.sort((a, b) => a.pris - b.pris)[0] || null;
+}
+function oppnaResultat() {
+  const f = E.fall, stj = E.miss <= 1 ? 3 : E.miss <= 3 ? 2 : 1;
+  const pris = f.sjuk.reduce((s, k) => s + SJUK[k].pris, 0), mynt = Math.round(pris * (0.7 + 0.15 * stj)), xp = 8 + f.sjuk.length * 6 + stj * 2;
+  const d = dagNu(), dagGava = !d.gava && d.n + 1 >= DAG_MAL;
+  modal = { typ: 'resultat', t: 0, stj, mynt, xp, dagGava, mal: nastaMal() };
+}
+function lamnaRuta(rad, titel, w, h) {
+  const { W, H } = V, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
+  skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
+  U.panel(g, x, y, w, h, 'ram'); text(g, titel, W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
+  return { x, y };
+}
 const MOD = {
   resultat: {
-    rita() {
-      const { W, H } = V, f = E.fall, w = Math.min(W - 20, 180), h = 128, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 20;
+    rita(dt) {
+      const { W, H } = V, f = E.fall, M = modal; M.t += dt;
+      const w = Math.min(W - 16, 184), h = 140;
+      // rutan studsar in (a2)
+      const s = M.t < 0.25 ? Math.round((1 - M.t / 0.25) * 30) : M.t < 0.35 ? -Math.round(Math.sin(((M.t - 0.25) / 0.1) * Math.PI) * 3) : 0;
+      const x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 40 + s;
       skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
-      U.panel(g, x, y, w, h, 'ram'); U.panel(g, x + 5, y + 18, w - 10, h - 50, 'pap');
+      U.panel(g, x, y, w, h, 'ram'); U.panel(g, x + 5, y + 18, w - 10, h - 52, 'pap');
       text(g, T('botad', { namn: f.namn }), W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
-      const stj = E.miss <= 1 ? 3 : E.miss <= 3 ? 2 : 1, ik = U.ikon('stjarna');
-      for (let i = 0; i < 3; i++) { g.globalAlpha = i < stj ? 1 : 0.25; g.drawImage(ik.c, Math.round(W / 2 - ik.w * 1.5 - 4 + i * (ik.w + 4)), y + 24); } g.globalAlpha = 1;
-      const pris = f.sjuk.reduce((s, k) => s + SJUK[k].pris, 0), mynt = Math.round(pris * (0.7 + 0.15 * stj)), xp = 8 + f.sjuk.length * 6 + stj * 2;
-      const m = U.ikon('mynt'); g.drawImage(m.c, Math.round(W / 2 - 26), y + 30 + ik.h); text(g, '+' + mynt, Math.round(W / 2 - 24 + m.w), y + 34 + ik.h, { color: K.ink });
-      text(g, '+' + xp + ' XP', Math.round(W / 2 + 14), y + 34 + ik.h, { color: K.ink2 });
-      text(g, T('tack'), W / 2, y + 50 + ik.h, { align: 'c', color: K.ink2 });
-      knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => {
-        L.mynt += mynt; L.xp += xp; L.botade++; for (const s of f.sjuk) L.sett[s] = 1;
-        L.ko = L.ko.filter((k) => k.id !== f.id); const fore = L.niva; let ny = false;
-        while (L.xp >= xpTill(L.niva)) { L.xp -= xpTill(L.niva); L.niva++; ny = true; }
-        fyllKo(); spara(); ljud.mynt();
-        modal = ny ? { typ: 'niva', fore } : null; scenNamn = 'vantrum'; E = null;
-        partikel(40, V.top + 12, 'mynt', 4, { upp: 20, sprid: 30 });
-      }, { farg: 'orange' });
+      // stjärnorna kommer en i taget med ett ljud
+      const ik = U.ikon('stjarna');
+      for (let i = 0; i < 3; i++) {
+        const tI = 0.4 + i * 0.35, syns = M.t >= tI, fick = i < M.stj;
+        if (syns && fick && !M['s' + i]) { M['s' + i] = 1; ljud.stjarna(i); partikel(W / 2 - ik.w * 1.5 - 4 + i * (ik.w + 4) + ik.w / 2, y + 30, 'gnista', 5, { sprid: 50, upp: 40 }); }
+        const pop = syns && fick && M.t - tI < 0.12 ? -2 : 0;
+        g.globalAlpha = syns && fick ? 1 : 0.25; g.drawImage(ik.c, Math.round(W / 2 - ik.w * 1.5 - 4 + i * (ik.w + 4)), y + 23 + pop); g.globalAlpha = 1;
+      }
+      // mynten räknas upp
+      const tM = Math.max(0, Math.min(1, (M.t - 1.4) / 0.8)), visa = Math.round(M.mynt * tM);
+      if (tM > 0 && tM < 1 && Math.floor(M.t * 20) !== M.tk) { M.tk = Math.floor(M.t * 20); ljud.tick(); }
+      const m = U.ikon('mynt'); g.drawImage(m.c, Math.round(W / 2 - 30), y + 28 + ik.h); text(g, '+' + visa, Math.round(W / 2 - 28 + m.w), y + 32 + ik.h, { color: K.ink });
+      text(g, '+' + M.xp + ' XP', Math.round(W / 2 + 14), y + 32 + ik.h, { color: K.ink2 });
+      // varför det blev så många stjärnor (m4, u6)
+      text(g, T('stj_rad'), W / 2, y + 46 + ik.h, { align: 'c', color: M.stj < 3 ? K.rod2 : K.ink2 });
+      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : T('tack'), W / 2, y + 58 + ik.h, { align: 'c', color: M.dagGava ? K.gras4 : K.ink2 });
+      knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => fortsatt(M), { farg: 'orange', id: 'fortsatt' });
+      // under rutan: hur nära nästa maskin är (u6)
+      if (M.mal) {
+        const b = M.mal, nu = Math.min(b.pris, L.mynt + visa), bw = w, by = y + h + 6, bik = U.ikon(b.ikon);
+        U.panel(g, x, by, bw, 26, 'pap'); g.drawImage(bik.c, x + 4, by + 4);
+        const namn = T(b.text).split(' – ')[0];
+        text(g, namn, x + 8 + bik.w, by + 5, { color: K.ink }); text(g, nu + ' / ' + b.pris, x + bw - 8, by + 5, { align: 'r', color: nu >= b.pris ? K.gras4 : K.ink2 });
+        U.matare(g, x + 8 + bik.w, by + 16, bw - 16 - bik.w, 5, nu / b.pris, nu >= b.pris ? 'gron' : 'gul');
+        // Startpaketet (badkar + röntgen + 300 mynt) erbjuds här när badkaret inte är köpt än (p2)
+        if (b.id === 'badkar' && !S.owns('starter') && !S.owns('allt') && L.botade >= 1 && M.t > 2.2) {
+          const pris = S.priceText('starter'); if (pris) { const sy2 = by + 30; knapp(x, sy2, bw, 24, T('k_starter') + ' · ' + pris, () => { S.handelse('erbjudande_tryck'); modal = { typ: 'foralder', k: 'starter' }; }, { farg: 'bla', ikon: 'gava' }); if (!M.visat) { M.visat = 1; S.handelse('erbjudande_visat'); } }
+        }
+      }
     },
   },
   niva: {
-    rita() {
-      const { W, H } = V, w = Math.min(W - 20, 180), h = 120, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
-      skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
-      U.panel(g, x, y, w, h, 'ram'); text(g, T('ny_niva') + ' ' + L.niva, W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
+    rita(dt) {
+      const M = modal; M.t = (M.t || 0) + dt;
+      if (!M.k) { M.k = 1; konfetti(70); ljud.niva(); }
+      const nyaArt = Object.keys(ARTER).filter((a) => ART_NIVA[a] === L.niva);
+      const nyaV = Object.entries(VERKTYG_NIVA).filter(([v, n]) => n === L.niva && verktygOk(v)).map(([v]) => T('v_' + v));
+      const nya = [...nyaArt.map((a) => T('a_' + a)), ...Object.entries(SJUK).filter(([, s]) => s.niva === L.niva && (!s.maskin || L.agt[s.maskin])).map(([k]) => T('dia_' + k))];
+      const stort = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+      const w = Math.min(V.W - 20, 180), radT = T('oppnat') + '\n' + (nya.map(stort).join(', ') || '–') + (nyaV.length ? '\n' + T('nya_verktyg') + '\n' + nyaV.join(', ') : '');
+      const n = wrapT(radT, w - 18).length, art = nyaArt[0], h = 64 + n * 10 + (art ? 40 : 0);
+      // skylten studsar in
+      const s = M.t < 0.3 ? Math.round((1 - M.t / 0.3) * -40) : 0;
+      const { x, y } = lamnaRuta(null, T('ny_niva') + ' ' + L.niva, w, h);
+      void s;
       U.panel(g, x + 5, y + 18, w - 10, h - 50, 'pap');
-      const nya = [...Object.keys(ARTER).filter((a) => ART_NIVA[a] === L.niva).map((a) => T('a_' + a)), ...Object.entries(SJUK).filter(([, s]) => s.niva === L.niva && (!s.maskin || L.agt[s.maskin])).map(([k]) => T('dia_' + k))];
-      para(T('oppnat') + '\n' + (nya.map((n) => n.charAt(0).toUpperCase() + n.slice(1)).join(', ') || '–'), x + 9, y + 23, w - 18);
+      // den nya arten tittar fram och vinkar (a5)
+      let ty = y + 23;
+      if (art) { const r = djurBild(art, { k: 0.3, min: 'glad', svans: [-0.18, 0, 0.18, 0][Math.floor(M.t * 8) % 4] }); const upp = Math.round(Math.min(1, M.t / 0.6) * 34); g.save(); g.beginPath(); g.rect(x + 6, y + 19, w - 12, 38); g.clip(); g.drawImage(r.c, Math.round(V.W / 2 - (r.bbox.x0 + r.bbox.x1) / 2), y + 19 + 38 - upp - (r.bbox.y0)); g.restore(); ty += 40; }
+      para(radT.split('\n').map((r, i) => (i === 1 ? r : r)).join('\n'), x + 9, ty, w - 18);
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => (modal = null), { farg: 'orange' });
     },
   },
+  lamna: {
+    rita() {
+      const f = E?.fall; if (!f) { modal = null; return; }
+      const w = Math.min(V.W - 20, 176), h = 80, { x, y } = lamnaRuta(null, T('lamna', { namn: f.namn }), w, h);
+      U.panel(g, x + 5, y + 18, w - 10, 24, 'pap'); para(T('lamna_text', { namn: f.namn }), x + 9, y + 22, w - 18);
+      const bw = Math.floor((w - 26) / 2);
+      knapp(x + 8, y + h - 32, bw, 24, T('stanna'), () => (modal = null), { farg: 'gron' });
+      knapp(x + w - 8 - bw, y + h - 32, bw, 24, T('lamna_knapp'), () => { modal = null; scenNamn = 'vantrum'; E = null; }, { farg: 'orange' });
+    },
+  },
   butik: {
+    drag() { modal.sy = (modal.sy || 0) - (P.y - P.py); },
     rita() {
       const { W, H } = V, w = W - 10, x = 5, y = V.top + 26, h = H - y - V.bot - 8;
       skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
       U.panel(g, x, y, w, h, 'ram'); text(g, T('butik'), W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
-      const rh = 30;
-      BUTIK.forEach((b, i) => {
-        const ry = y + 20 + i * (rh + 3); if (ry + rh > y + h - 34) return;
-        const last = b.niva > L.niva, agd = !!L.agt[b.id];
-        U.panel(g, x + 4, ry, w - 8, rh, last ? 'mork' : 'pap');
-        const ik = U.ikon(b.ikon); g.drawImage(ik.c, x + 8, ry + Math.round((rh - ik.h) / 2));
-        para(T(b.text), x + 12 + ik.w, ry + 5, w - ik.w - 76, { color: K.ink });
-        if (agd) text(g, '✓ ' + T('agd'), x + w - 40, ry + 11, { align: 'c', color: K.gras4 });
-        else if (last) text(g, T('last', { n: b.niva }), x + w - 40, ry + 11, { align: 'c', color: K.ink2 });
-        else knapp(x + w - 64, ry + 4, 56, rh - 8, String(b.pris), () => { if (L.mynt < b.pris) { ljud.fel(); return; } L.mynt -= b.pris; L.agt[b.id] = 1; spara(); ljud.mynt(); partikel(x + w - 36, ry + 10, 'gnista', 8); }, { farg: L.mynt >= b.pris ? 'gron' : 'gra', ikon: 'mynt' });
+      const rader = S.butiksRader(BUTIK), rh = 32, top = y + 19, bot = y + h - 34, M = modal;
+      // listan rullas med fingret; rader som inte ryms helt ritas utan knappar
+      const total = rader.length * (rh + 3), maxS = Math.max(0, total - (bot - top));
+      M.sy = Math.max(0, Math.min(maxS, M.sy || 0));
+      g.save(); g.beginPath(); g.rect(x + 2, top, w - 4, bot - top); g.clip();
+      let ry = top + 1 - Math.round(M.sy);
+      for (const b of rader) {
+        if (ry + rh < top || ry > bot) { ry += rh + 3; continue; }
+        const n0 = traffar.length, hel = ry >= top && ry + rh <= bot;
+        if (b.iap) kopRad(x + 4, ry, w - 8, rh, b.iap);
+        else {
+          const last = b.niva > L.niva, agd = !!L.agt[b.id], ry2 = ry;
+          U.panel(g, x + 4, ry, w - 8, rh, last ? 'mork' : 'pap');
+          const ik = U.ikon(b.ikon); g.drawImage(ik.c, x + 8, ry + Math.round((rh - ik.h) / 2));
+          // maskinerna säger vilka nya patienter de ger (u7)
+          const ger = b.typ === 'maskin' ? Object.entries(SJUK).filter(([, s]) => s.maskin === b.id).map(([k]) => '+ ' + T('dia_' + k)).join(', ') : '';
+          text(g, T(b.text).split(' – ')[0], x + 12 + ik.w, ry + 5, { color: K.ink });
+          if (ger) text(g, ger, x + 12 + ik.w, ry + 17, { color: K.gras4 });
+          if (agd) text(g, '✓ ' + T('agd'), x + w - 40, ry + 12, { align: 'c', color: K.gras4 });
+          else if (last) text(g, T('last', { n: b.niva }), x + w - 40, ry + 12, { align: 'c', color: K.ink2 });
+          else knapp(x + w - 64, ry + 4, 56, rh - 8, String(b.pris), () => { if (L.mynt < b.pris) { ljud.fel(); return; } L.mynt -= b.pris; L.agt[b.id] = 1; spara(); ljud.mynt(); partikel(x + w - 36, ry2 + 10, 'gnista', 8); byggT = { id: b.id, t: 0 }; }, { farg: L.mynt >= b.pris ? 'gron' : 'gra', ikon: 'mynt', id: 'bu_' + b.id });
+        }
+        if (!hel) traffar.length = n0;
+        ry += rh + 3;
+      }
+      g.restore();
+      // en liten pil visar att listan fortsätter
+      if (M.sy < maxS - 1 && Math.sin(tid * 5) > -0.3) for (let i = 0; i < 4; i++) U.rect(g, W / 2 - 3 + i, bot - 6 + i, 7 - i * 2, 1, K.vit);
+      if (M.sy > 1) for (let i = 0; i < 4; i++) U.rect(g, W / 2 - i, top + 2 + i, i * 2 + 1, 1, K.vit);
+      knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = null), { farg: 'orange' });
+    },
+  },
+  meny: {
+    rita() {
+      const { W } = V, rader = [
+        ['ljud', () => { INST.ljud = !INST.ljud; sparaInst(); }, INST.ljud ? T('pa') : T('av')],
+        ['musik', () => { INST.musik = !INST.musik; sparaInst(); if (INST.musik) musikStart(); else musikStopp(); }, INST.musik ? T('pa') : T('av')],
+        ['sprak', () => (modal = { typ: 'sprak' }), (LANGS.find((l) => l[0] === LANG) || LANGS[0])[1]],
+        ['sa_spelar', () => { modal = null; startaGuiden(); }],
+        ['aterstall', () => S.aterstall().then((n) => partikel(W / 2, V.H / 2, 'text', 1, { text: T(n ? 'aterstallt' : 'inget_kop'), liv: 2, upp: 10 }))],
+        ['betygsatt', () => S.betygLank()],
+        ['fler_spel', () => (modal = { typ: 'fler' })],
+        ['integritet', () => S.integritet()],
+      ];
+      const w = Math.min(W - 16, 190), rh = 24, h = 20 + rader.length * (rh + 2) + 34, { x, y } = lamnaRuta(null, T('meny'), w, h);
+      rader.forEach(([k, fn, varde], i) => {
+        const ry = y + 19 + i * (rh + 2);
+        knapp(x + 5, ry, w - 10, rh, '', fn, { farg: 'pap', id: 'm_' + k });
+        text(g, T(k), x + 11, ry + 8, { color: K.ink });
+        text(g, varde ? varde + '  >' : '>', x + w - 12, ry + 8, { align: 'r', color: K.ink2 });
       });
       knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = null), { farg: 'orange' });
     },
   },
+  sprak: {
+    rita() {
+      const { W } = V, w = Math.min(W - 12, 190), rh = 22, n = Math.ceil(LANGS.length / 2), h = 20 + n * (rh + 2) + 34, { x, y } = lamnaRuta(null, T('sprak'), w, h);
+      const cw = Math.floor((w - 13) / 2);
+      LANGS.forEach(([id, namn], i) => {
+        const cx = x + 5 + (i % 2) * (cw + 3), cy = y + 19 + Math.floor(i / 2) * (rh + 2);
+        knapp(cx, cy, cw, rh, namn, () => setLang(id), { farg: id === LANG ? 'gron' : 'pap' });
+      });
+      knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = { typ: 'meny' }), { farg: 'orange' });
+    },
+  },
+  fler: {
+    rita() {
+      const { W, H } = V, lista = S.flerLista(), w = Math.min(W - 12, 190), rh = 26, max = Math.max(3, Math.floor((H - V.top - V.bot - 90) / (rh + 2)));
+      const n = Math.min(lista.length, max), h = 20 + n * (rh + 2) + 34, { x, y } = lamnaRuta(null, T('fler_titel'), w, h);
+      lista.slice(0, n).forEach((a, i) => {
+        const ry = y + 19 + i * (rh + 2);
+        knapp(x + 5, ry, w - 10, rh, '', () => S.flerOppna(a), { farg: 'pap' });
+        const im = S.fler.ikoner[a.id];
+        // App Store-ikonen visas i 20 × 20 (heltalsskala ned från Apples bild; inga halva bildpunkter i spelets egen grafik)
+        if (im) { g.imageSmoothingEnabled = true; g.drawImage(im, x + 9, ry + 2, 20, 20); g.imageSmoothingEnabled = false; } else U.rect(g, x + 9, ry + 2, 20, 20, K.pap2);
+        text(g, a.namn.length > 24 ? a.namn.slice(0, 23) + '…' : a.namn, x + 34, ry + 9, { color: K.ink });
+      });
+      knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = { typ: 'meny' }), { farg: 'orange' });
+    },
+  },
+  // föräldrafrågan före varje köp med riktiga pengar
+  foralder: {
+    rita() {
+      const M = modal; if (!M.a) { M.a = 4 + Math.floor(Math.random() * 6); M.b = 3 + Math.floor(Math.random() * 6); const r = M.a + M.b; M.svar = [r, r + 2, r - 1].sort(() => Math.random() - 0.5); }
+      const w = Math.min(V.W - 20, 176), h = 96, { x, y } = lamnaRuta(null, T('k_vuxen'), w, h);
+      U.panel(g, x + 5, y + 18, w - 10, 22, 'pap'); text(g, T('k_fraga', { a: M.a, b: M.b }), V.W / 2, y + 25, { align: 'c', color: K.ink });
+      const bw = Math.floor((w - 24) / 3);
+      M.svar.forEach((v, i) => knapp(x + 6 + i * (bw + 6), y + 46, bw, 22, String(v), () => {
+        if (v !== M.a + M.b) { ljud.fel(); modal = null; return; }
+        modal = { typ: 'vantar', k: M.k };
+        S.kopa(M.k).then((r) => { modal = r === 'ok' ? { typ: 'tack', k: M.k } : { typ: 'info', text: T(r === 'web' ? 'k_webb' : r === 'pending' ? 'k_vantar' : r === 'cancel' ? 'k_avbrutet' : 'k_fel') }; if (r === 'ok') spara(); });
+      }, { farg: 'pap' }));
+      knapp(x + 10, y + h - 26, w - 20, 20, T('stang'), () => (modal = null), { farg: 'orange' });
+    },
+  },
+  vantar: { rita() { const w = 150, { x, y } = lamnaRuta(null, 'App Store', w, 50); text(g, '…', x + w / 2, y + 28, { align: 'c', color: K.vit }); } },
+  info: { rita() { const w = Math.min(V.W - 20, 176), n = wrapT(modal.text, w - 18).length, h = 56 + n * 10, { x, y } = lamnaRuta(null, 'Pixel Vet', w, h); U.panel(g, x + 5, y + 18, w - 10, n * 10 + 8, 'pap'); para(modal.text, x + 9, y + 22, w - 18); knapp(x + 10, y + h - 28, w - 20, 22, T('fortsatt'), () => (modal = null), { farg: 'orange' }); } },
+  tack: {
+    rita(dt) {
+      const M = modal; M.t = (M.t || 0) + dt; if (!M.k2) { M.k2 = 1; konfetti(50); ljud.niva(); }
+      const p = S.PRODUCTS[M.k], w = Math.min(V.W - 20, 176), h = 92, { x, y } = lamnaRuta(null, T('k_tack'), w, h);
+      U.panel(g, x + 5, y + 18, w - 10, 40, 'pap'); const ik = U.ikon(p?.ikon || 'gava'); g.drawImage(ik.c, x + 10, y + 28);
+      text(g, T(p?.namn || ''), x + 16 + ik.w, y + 24, { color: K.ink }); para(T(p?.text || ''), x + 16 + ik.w, y + 35, w - 34 - ik.w);
+      knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => (modal = null), { farg: 'orange' });
+    },
+  },
+  // notiser: spelets egen fråga före Apples (efter andra botade patienten)
+  notis: {
+    rita() {
+      const w = Math.min(V.W - 20, 176), n = wrapT(T('n_fraga'), w - 18).length, h = 64 + n * 10, { x, y } = lamnaRuta(null, 'Pixel Vet', w, h);
+      U.panel(g, x + 5, y + 18, w - 10, n * 10 + 8, 'pap'); para(T('n_fraga'), x + 9, y + 22, w - 18);
+      const bw = Math.floor((w - 26) / 2);
+      knapp(x + 8, y + h - 32, bw, 24, T('n_nej'), () => { modal = null; S.notisSvar(false); }, { farg: 'pap' });
+      knapp(x + w - 8 - bw, y + h - 32, bw, 24, T('n_ja'), () => { modal = null; S.notisSvar(true); }, { farg: 'gron' });
+    },
+  },
 };
+// en köprad i butiken: riktiga pengar står i spelarens valuta från App Store (aldrig ett hårdkodat pris)
+function kopRad(x, y, w, h, k) {
+  const p = S.PRODUCTS[k], agd = p.once && S.owns(k);
+  U.panel(g, x, y, w, h, 'pap');
+  U.rect(g, x + 2, y + 2, 2, h - 4, K.gul1);
+  const ik = U.ikon(p.ikon); g.drawImage(ik.c, x + 6, y + Math.round((h - ik.h) / 2));
+  text(g, T(p.namn), x + 10 + ik.w, y + 5, { color: K.ink });
+  if (p.badge && !agd) { const b = T(p.badge), bx = x + 14 + ik.w + textW(T(p.namn)), bw = textW(b) + 4; if (bx + bw < x + w - 66) { U.rect(g, bx, y + 4, bw, 9, K.kontur); U.rect(g, bx + 1, y + 5, bw - 2, 7, K.rod1); text(g, b, bx + 2, y + 5, { color: K.vit }); } }
+  const rader = wrapT(T(p.text), w - ik.w - 80); text(g, rader[0] + (rader.length > 1 ? '…' : ''), x + 10 + ik.w, y + 17, { color: K.ink2 });
+  if (agd) { text(g, '✓ ' + T('agd'), x + w - 36, y + 12, { align: 'c', color: K.gras4 }); return; }
+  const pris = S.priceText(k) || (S.canBuy() ? '…' : T('k_webb'));
+  knapp(x + w - 62, y + 4, 58, h - 8, pris, () => (modal = { typ: 'foralder', k }), { farg: 'bla', id: 'kop_' + k });
+}
 function skymning() { g.fillStyle = 'rgba(20,14,20,0.55)'; g.fillRect(0, 0, V.W, V.H); }
+function fortsatt(M) {
+  const f = E.fall;
+  L.mynt += M.mynt; L.xp += M.xp; L.botade++; for (const s of f.sjuk) L.sett[s] = 1;
+  const d = dagNu(); d.n++; if (M.dagGava) { d.gava = true; L.mynt += DAG_GAVA; }
+  L.ko = L.ko.filter((k) => k.id !== f.id); let ny = false;
+  while (L.xp >= xpTill(L.niva)) { L.xp -= xpTill(L.niva); L.niva++; ny = true; }
+  fyllKo(); spara(); ljud.mynt();
+  if (L.botade === 1) S.handelse('forsta_patient');
+  if (ny) S.handelse('niva_' + L.niva);
+  modal = ny ? { typ: 'niva' } : null; scenNamn = 'vantrum'; E = null;
+  partikel(40, V.top + 12, 'mynt', 4, { upp: 20, sprid: 30 });
+  // betygsfrågan bara i glada stunder: tre stjärnor eller ny nivå, efter tre speldagar
+  if (M.stj === 3 || ny) S.gladStund(ny ? 'niva' : 'stjarnor', L.days.length);
+  if (L.botade === 2) S.fragaNotiser();
+}
+// «Så spelar man» i menyn startar guiden igen med en patient med långa klor
+function startaGuiden() { L.tut = 0; if (!L.ko[0]?.guide) { L.ko.unshift(guidePatient()); L.ko = L.ko.slice(0, 3); } scenNamn = 'vantrum'; E = null; spara(); }
+
+// ---------- guiden (grundregel 1c): 5 steg som går vidare när spelaren gör saken ----------
+function guideSteg() {
+  if (L.tut >= 99) return null;
+  if (L.tut === 0 && scenNamn === 'vantrum' && !modal) return { nr: 1, hal: RK.ta_emot, text: T('g_ta_emot', { namn: L.ko[0]?.namn || '' }) };
+  if (L.tut === 4 && scenNamn === 'vantrum' && !modal) return { nr: 5, hal: RK.bygg, text: T('g_bygg') };
+  if (scenNamn !== 'undersok' || !E || modal) return null;
+  if (L.tut === 1 && E.fas === 'diagnos') {
+    if (E.verktyg !== 'lupp') return { nr: 2, hal: RK.v_lupp, text: T('g_lupp') };
+    const d = E.r?.reg.tass_fram; return { nr: 2, hal: RK.djur, text: T('g_lupp2'), pek: d && [E.ax + d.x, E.ay + d.y + 24] };
+  }
+  if (L.tut === 2 && E.fas === 'diagnosKlar') return { nr: 3, hal: RK.behandla, text: T('g_behandla') };
+  if (L.tut === 3 && E.fas === 'behandling') {
+    if (E.verktyg !== 'klotang') return { nr: 4, hal: RK.v_klotang, text: T('g_klotang') };
+    const i = E.r?.klor.findIndex((_, i) => !E.klippt.includes(i)), c = E.r?.klor[i];
+    return { nr: 4, hal: RK.djur, text: T('g_klipp'), pek: c && [E.ax + c.x, E.ay + c.y] };
+  }
+  return null;
+}
+function ritaGuide() {
+  const s = guideSteg(); G.hal = null; G.skip = null;
+  if (!s || !s.hal) return;
+  const { W, H } = V, h = s.hal, pad = 2;
+  const hx = Math.max(0, h.x - pad), hy = Math.max(0, h.y - pad), hw = h.w + pad * 2, hh = h.h + pad * 2;
+  g.fillStyle = 'rgba(20,14,20,0.6)';
+  g.fillRect(0, 0, W, hy); g.fillRect(0, hy + hh, W, H - hy - hh); g.fillRect(0, hy, hx, hh); g.fillRect(hx + hw, hy, W - hx - hw, hh);
+  const puls = Math.sin(tid * 6) > 0 ? K.gul0 : K.gul1;
+  if (s.hal !== RK.djur) { U.rect(g, hx - 1, hy - 1, hw + 2, 2, puls); U.rect(g, hx - 1, hy + hh - 1, hw + 2, 2, puls); U.rect(g, hx - 1, hy, 2, hh, puls); U.rect(g, hx + hw - 1, hy, 2, hh, puls); }
+  G.hal = s.hal;
+  if (s.pek) pekare(s.pek[0], s.pek[1]); else pekare(h.x + h.w / 2, h.y - 1);
+  // textrutan hamnar på andra sidan skärmen än hålet
+  const tw = W - 16, rader = wrapT(s.text, tw - 12), th = rader.length * 10 + 30;
+  const uppe = h.y + h.h / 2 > H / 2 || s.hal === RK.djur && false;
+  const ty = s.hal === RK.djur ? H - V.bot - th - 6 : uppe ? Math.max(V.top + 48, Math.min(h.y - th - 24, V.top + 70)) : Math.min(H - V.bot - th - 6, h.y + h.h + 20);
+  U.panel(g, 8, ty, tw, th, 'pap');
+  rader.forEach((r, i) => text(g, r, 14, ty + 6 + i * 10, { color: K.ink }));
+  text(g, s.nr + '/5', 14, ty + th - 14, { color: K.ink2 });
+  const sw = textW(T('hoppa')) + 12, sx = 8 + tw - sw - 4, sy = ty + th - 22;
+  U.knapp(g, sx, sy, sw, 20, T('hoppa'), { farg: 'pap' });
+  G.skip = { x: sx, y: sy, w: sw, h: 20 };
+  hit(sx, sy, sw, 20, () => { L.tut = 99; spara(); S.handelse('intro_hoppad'); });
+}
+
+// ---------- maskinen byggs i rummet (a6): ett dammoln när ett köp görs ----------
+let byggT = null;
 
 // ---------- slingan ----------
 let senast = performance.now();
 function ram(nu) {
   const dt = Math.min(0.05, (nu - senast) / 1000); senast = nu; tid += dt;
-  traffar = [];
+  traffar = []; RK = {};
   g.imageSmoothingEnabled = false;
   g.fillStyle = '#2a1c1e'; g.fillRect(0, 0, V.W, V.H);
   try {
     (SC[scenNamn] || SC.vantrum).rita(dt);
     if (scenNamn !== 'undersok') ritaPartiklar(dt);
     if (modal) MOD[modal.typ]?.rita(dt);
+    if (modal) ritaPartiklar(0);
+    ritaGuide();
   } catch (e) { console.error(e); }
   window.KLAR = true;
   requestAnimationFrame(ram);
@@ -477,4 +837,4 @@ resize();
 requestAnimationFrame(ram);
 
 // för provkörningar (Playwright)
-window.__pv = { L, V, E: () => E, startaFall, scen: () => scenNamn, modal: () => modal, satModal: (m) => (modal = m), valj: (v) => E && (E.verktyg = v), spara };
+window.__pv = { L, V, E: () => E, startaFall, scen: () => scenNamn, modal: () => modal, satModal: (m) => (m && m.typ === 'resultat' && E ? oppnaResultat() : (modal = m)), valj: (v) => E && (E.verktyg = v), spara, RK: () => RK, G: () => G };

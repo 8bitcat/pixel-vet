@@ -1,4 +1,6 @@
-// Texterna. Svenska och engelska nu; de övriga 13 språken läggs till med samma nycklar innan 1.0.
+// Texterna på 15 språk. Svenska och engelska står här; de övriga 13 ligger i js/i18n/<id>.js (export default { nyckel: text })
+// med samma nycklar. Saknas en text visas engelskan. Språket väljs i menyn (sparas i 'pixelvet.lang'), annars enhetens språk.
+// ?lang=de tvingar ett språk (prov och butiksbilder). Byte av språk laddar om sidan.
 const SV = {
   titel: 'Pixel Vet', vantrum: 'Väntrummet', ta_emot: 'Ta emot', bygg: 'Bygg', stil: 'Stil', niva: 'Nivå', botade: 'botade',
   hej: 'Hej! Det här är {namn}.', nasta: 'Nästa patient', undersok: 'Undersök {namn}', hitta: 'Hitta felet: välj ett verktyg och håll det på djuret',
@@ -28,6 +30,27 @@ const SV = {
   bu_badkar: 'Badkar – tvätta leriga djur', bu_rontgen: 'Röntgen – hitta brutna ben', bu_matta: 'Mjuk matta', bu_soffa: 'Soffa för ägarna', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultraljud – snart',
   // arter
   a_hund: 'hund', a_katt: 'katt', a_kanin: 'kanin', a_marsvin: 'marsvin', a_gris: 'minigris', a_lamm: 'lamm', a_rav: 'räv',
+  // väntrummet, menyn och guiden (apprapporten u1, u5, u8)
+  meny: 'Meny', ljud: 'Ljud', musik: 'Musik', sprak: 'Språk', sa_spelar: 'Så spelar man', aterstall: 'Återställ köp', betygsatt: 'Betygsätt',
+  fler_spel: 'Fler spel', integritet: 'Integritet', pa: 'På', av: 'Av', dagens: 'Dagens patienter {n}/{m}', dagens_gava: 'Dagens gåva: +{n} mynt!',
+  g_ta_emot: 'Tryck på Ta emot för att ta in {namn}', g_lupp: 'Tryck på Lupp', g_lupp2: 'Håll luppen på tassarna', g_behandla: 'Tryck på Behandla!',
+  g_klotang: 'Tryck på Klotång', g_klipp: 'Klipp varje lång klo', g_bygg: 'Tryck på Bygg. Mynten bygger maskiner som ger nya patienter.',
+  hoppa: 'Hoppa över', nytt: 'Nytt!', nasta_v: 'Nästa', fler_niva: 'Fler verktyg på nivå {n}', rub_undersok: 'Undersök', rub_behandla: 'Behandla',
+  behandla_knapp: 'Behandla!', behandling: 'Behandling', fel_antal: '{n} saker är fel – {m} hittade', lamna: 'Lämna {namn}?',
+  lamna_text: '{namn} väntar kvar i väntrummet.', stanna: 'Stanna', lamna_knapp: 'Lämna', stj_rad: '3 stjärnor = högst två fel verktyg',
+  oppnar: 'Ger:', nya_verktyg: 'Nya verktyg:', dra_hit: 'Dra ut', aterstallt: 'Köpen är återställda', inget_kop: 'Inga köp att återställa',
+  // korta namn på behandlingsstegen (raden med bockar)
+  sk_klor: 'Klipp', sk_tagg: 'Dra ut', sk_salva: 'Salva', sk_fasting: 'Dra ut', sk_sprit: 'Sprit', sk_ora1: 'Rengör', sk_ora2: 'Droppar',
+  sk_medicin: 'Medicin', sk_vaccin: 'Spruta', sk_sar1: 'Tvätta', sk_bedov: 'Bedöva', sk_sy: 'Sy', sk_forband: 'Förband', sk_oga1: 'Torka',
+  sk_oga2: 'Droppar', sk_schampo: 'Schampo', sk_dusch: 'Skölj', sk_handduk: 'Torka', sk_gips: 'Gipsa',
+  // köp, notiser och Fler spel
+  k_starter: 'Startpaketet', k_starter_t: 'Badkar + röntgen + 300 mynt', k_allt: 'Allt-i-ett', k_allt_t: 'Alla maskiner och all inredning, allt som kommer och 500 mynt',
+  k_mynt1: 'Myntpung', k_mynt1_t: '250 mynt', k_mynt3: 'Myntkista', k_mynt3_t: '8 000 mynt', k_popular: 'Populärast', k_varde: 'Bäst värde',
+  k_vuxen: 'Fråga en vuxen', k_fraga: 'Hur mycket är {a} + {b}?', k_tack: 'Tack för köpet!', k_webb: 'Finns i appen', k_vantar: 'Köpet väntar på godkännande.',
+  k_fel: 'Köpet gick inte igenom. Försök igen senare.', k_avbrutet: 'Köpet avbröts.', fler_titel: 'Fler spel från 8bitcat',
+  n_fraga: 'Vill du få en påminnelse när nya patienter väntar?', n_ja: 'Ja, gärna', n_nej: 'Inte nu',
+  n_1: 'Nya patienter väntar i väntrummet!', n_2: 'En valp har ont i tassen. Kan du hjälpa?', n_3: 'Dagens patienter har kommit. Fem botade ger en gåva!',
+  n_4: 'Det är kö på mottagningen i dag.', n_5: 'Någon har rullat sig i leran igen. Dags för ett bad?', n_6: 'Djuren saknar sin doktor.',
 };
 const EN = {
   titel: 'Pixel Vet', vantrum: 'Waiting room', ta_emot: 'Next', bygg: 'Build', stil: 'Style', niva: 'Level', botade: 'healed',
@@ -51,8 +74,41 @@ const EN = {
   v_forband: 'Bandage', v_gips: 'Cast', v_schampo: 'Shampoo', v_dusch: 'Shower', v_handduk: 'Towel',
   bu_badkar: 'Bathtub – wash muddy pets', bu_rontgen: 'X-ray – find broken bones', bu_matta: 'Soft rug', bu_soffa: 'Sofa for owners', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultrasound – soon',
   a_hund: 'dog', a_katt: 'cat', a_kanin: 'bunny', a_marsvin: 'guinea pig', a_gris: 'mini pig', a_lamm: 'lamb', a_rav: 'fox',
+  meny: 'Menu', ljud: 'Sound', musik: 'Music', sprak: 'Language', sa_spelar: 'How to play', aterstall: 'Restore purchases', betygsatt: 'Rate the game',
+  fler_spel: 'More games', integritet: 'Privacy', pa: 'On', av: 'Off', dagens: "Today's patients {n}/{m}", dagens_gava: "Today's gift: +{n} coins!",
+  g_ta_emot: 'Tap Next to bring in {namn}', g_lupp: 'Tap Magnifier', g_lupp2: 'Hold the magnifier on the paws', g_behandla: 'Tap Treat!',
+  g_klotang: 'Tap Clippers', g_klipp: 'Clip every long claw', g_bygg: 'Tap Build. Coins buy machines that bring new patients.',
+  hoppa: 'Skip', nytt: 'New!', nasta_v: 'Next', fler_niva: 'More tools at level {n}', rub_undersok: 'Examine', rub_behandla: 'Treat',
+  behandla_knapp: 'Treat!', behandling: 'Treatment', fel_antal: '{n} things are wrong – {m} found', lamna: 'Leave {namn}?',
+  lamna_text: '{namn} will wait in the waiting room.', stanna: 'Stay', lamna_knapp: 'Leave', stj_rad: '3 stars = two wrong tools at most',
+  oppnar: 'Brings:', nya_verktyg: 'New tools:', dra_hit: 'Pull out', aterstallt: 'Purchases restored', inget_kop: 'No purchases to restore',
+  sk_klor: 'Clip', sk_tagg: 'Pull', sk_salva: 'Ointment', sk_fasting: 'Pull', sk_sprit: 'Alcohol', sk_ora1: 'Clean', sk_ora2: 'Drops',
+  sk_medicin: 'Medicine', sk_vaccin: 'Shot', sk_sar1: 'Wash', sk_bedov: 'Numb', sk_sy: 'Stitch', sk_forband: 'Bandage', sk_oga1: 'Wipe',
+  sk_oga2: 'Drops', sk_schampo: 'Shampoo', sk_dusch: 'Rinse', sk_handduk: 'Dry', sk_gips: 'Cast',
+  k_starter: 'Starter pack', k_starter_t: 'Bathtub + X-ray + 300 coins', k_allt: 'All-in-one', k_allt_t: 'All machines and decor, everything that comes and 500 coins',
+  k_mynt1: 'Coin pouch', k_mynt1_t: '250 coins', k_mynt3: 'Coin chest', k_mynt3_t: '8,000 coins', k_popular: 'Popular', k_varde: 'Best value',
+  k_vuxen: 'Ask a grown-up', k_fraga: 'What is {a} + {b}?', k_tack: 'Thank you!', k_webb: 'In the app', k_vantar: 'The purchase is waiting for approval.',
+  k_fel: 'The purchase did not go through. Please try again later.', k_avbrutet: 'The purchase was cancelled.', fler_titel: 'More games from 8bitcat',
+  n_fraga: 'Would you like a reminder when new patients are waiting?', n_ja: 'Yes, please', n_nej: 'Not now',
+  n_1: 'New patients are waiting in the waiting room!', n_2: 'A puppy has a sore paw. Can you help?', n_3: "Today's patients are here. Heal five for a gift!",
+  n_4: 'There is a queue at the clinic today.', n_5: 'Someone rolled in the mud again. Bath time?', n_6: 'The animals miss their doctor.',
 };
-const SPRAK = { sv: SV, en: EN };
-const lang = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').slice(0, 2);
-const D = SPRAK[lang] || EN;
+export const LANGS = [
+  ['en', 'English'], ['sv', 'Svenska'], ['de', 'Deutsch'], ['fr', 'Français'], ['es', 'Español'], ['it', 'Italiano'],
+  ['pt', 'Português'], ['nl', 'Nederlands'], ['nb', 'Norsk'], ['da', 'Dansk'], ['fi', 'Suomi'], ['pl', 'Polski'],
+  ['tr', 'Türkçe'], ['id', 'Bahasa Indonesia'], ['cs', 'Čeština'],
+];
+const IDS = LANGS.map((l) => l[0]), LANG_KEY = 'pixelvet.lang';
+function valj() {
+  try { const q = new URLSearchParams(location.search).get('lang'); if (IDS.includes(q)) return q; } catch {}
+  try { const s = localStorage.getItem(LANG_KEY); if (IDS.includes(s)) return s; } catch {}
+  const navs = (navigator.languages?.length ? navigator.languages : [navigator.language]) || [];
+  for (const l of navs) { const b = String(l || '').toLowerCase().split('-')[0]; const id = b === 'no' || b === 'nn' ? 'nb' : b === 'in' ? 'id' : b; if (IDS.includes(id)) return id; }
+  return 'en';
+}
+export const LANG = valj();
+let D = LANG === 'sv' ? SV : EN;
+if (LANG !== 'sv' && LANG !== 'en') { try { D = (await import(`./i18n/${LANG}.js`)).default || EN; } catch (e) { console.warn('språket saknas', LANG, e?.message); } }
+export const SV_TEXT = SV, EN_TEXT = EN;
+export function setLang(id) { try { localStorage.setItem(LANG_KEY, id); } catch {} location.reload(); }
 export function T(k, v = {}) { let s = D[k] ?? EN[k] ?? k; for (const [a, b] of Object.entries(v)) s = s.replaceAll('{' + a + '}', b); return s; }

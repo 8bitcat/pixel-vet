@@ -118,6 +118,7 @@ const IKONER = {
   soffa(D) { D.part(); D.poly([[2.5, 4], [13.5, 4], [13.5, 9], [2.5, 9]], 0x5a7ac0, { l: 0.4 }); D.part(); D.poly([[2.5, 8.5], [13.5, 8.5], [13.5, 12], [2.5, 12]], 0x7a9ad0, { l: 0.4 }); D.part(); D.cap(2, 7.5, 2, 12, 1.5, 1.5, 0x5a7ac0); D.part(); D.cap(14, 7.5, 14, 12, 1.5, 1.5, 0x5a7ac0); D.part(); D.cap(3.5, 12.5, 3.5, 14, 0.7, 0.7, 0x8a5a34); D.part(); D.cap(12.5, 12.5, 12.5, 14, 0.7, 0.7, 0x8a5a34); },
   akvarium(D) { D.part(); D.poly([[1.5, 3.5], [14.5, 3.5], [14.5, 13.5], [1.5, 13.5]], 0x5a6070, { l: 0.3 }); D.part({ line: false }); D.poly([[2.6, 4.6], [13.4, 4.6], [13.4, 12.4], [2.6, 12.4]], 0x6cc4e4, { l: 0.45, bev: 0.1 }); D.part({ line: false }); D.ell(7.5, 8, 2.4, 1.6, 0xf0843c); D.poly([[9.5, 8], [11.6, 6.4], [11.6, 9.6]], 0xf0843c, { l: 0.4, bev: 0 }); D.px(6.4, 7.4, 0x2a1c1e); D.part({ line: false }); D.cap(4, 12.4, 4, 9, 0.6, 0.5, 0x5ab878); D.part({ line: false }); D.ell(11.5, 5.8, 0.7, 0.7, 0xfff8ec); },
   kugge(D) { D.part(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; D.cap(8, 8, 8 + Math.cos(a) * 6.5, 8 + Math.sin(a) * 6.5, 1.4, 1.4, 0xb0b4c4); } D.part(); D.ell(8, 8, 4.8, 4.8, 0xb0b4c4); D.part({ line: false }); D.ell(8, 8, 1.8, 1.8, 0x6a7080, { flat: 0.6 }); },
+  gava(D) { D.part(); D.poly([[2.5, 7.5], [13.5, 7.5], [13.5, 14.5], [2.5, 14.5]], 0xe85060, { l: 0.4 }); D.part(); D.poly([[1.5, 4.8], [14.5, 4.8], [14.5, 8], [1.5, 8]], 0xf27484, { l: 0.4 }); D.part({ line: false }); D.poly([[7, 4.8], [9, 4.8], [9, 14.5], [7, 14.5]], 0xf6d050, { l: 0.5, bev: 0 }); D.part(); D.ell(5.8, 3.4, 2.2, 1.5, 0xf6d050); D.ell(10.2, 3.4, 2.2, 1.5, 0xf6d050); },
   badkar(D) { D.part(); D.poly([[1.5, 7], [14.5, 7], [13, 14], [3, 14]], 0xf4f4ec, { l: 0.4 }); D.part({ line: false }); D.poly([[2.5, 7], [13.5, 7], [13.5, 8.5], [2.5, 8.5]], 0x6cc4e4, { l: 0.4, bev: 0 }); D.part(); D.cap(3, 7, 3, 3, 0.8, 0.8, 0xc8ccd8); D.part(); D.ell(6, 5, 1.6, 1.6, 0xfff8ec); D.ell(10, 4, 2, 2, 0xfff8ec); },
 };
 export const IKONNAMN = Object.keys(IKONER);
@@ -158,3 +159,27 @@ export function ikon(namn, stor = 1) {
   const P = F.bake({ outline: false }); P.kontur();
   r = { c: P.canvas(), w, h }; IK.set(key, r); return r;
 }
+
+// Besvärens bilder i väntrummets pratbubblor (apprapporten u1): ritade punkt för punkt, 1 = ljus, 2 = bas, 3 = skugga.
+const SJUKBILD = {
+  klor: { c: [0xfff8ec, 0xf0a0a0, 0xc06060], r: ['.1...1...1.', '.1...1...1.', '.1...1...1.', '222.222.222', '222.222.222', '.2...2...2.', '...22222...', '..2233322..', '..2233322..', '...22222...'] },
+  tagg: { c: [0xc89a5a, 0x8a5a34, 0x5a3a20], r: ['....3....', '....2....', '...12....', '...123...', '..1223...', '..12233..', '.122233..', '.1222333.'] },
+  fasting: { c: [0x9a8a90, 0x5a4a50, 0x3a2c30], r: ['.3.....3.', '..3...3..', '...121...', '3.21222.3', '.3222223.', '3.22222.3', '..22223..', '.3.333.3.'] },
+  ora: { c: [0xffc0b0, 0xe8806c, 0xc23e3a], r: ['..222....', '.21122...', '.213322..', '.2133322.', '.213322..', '.21332...', '..2222...', '...22....'] },
+  feber: { c: [0xffffff, 0xe8f0f8, 0xe84a4a], r: ['....22...', '...2112..', '...2132..', '...2132..', '...2132..', '...2132..', '..233332.', '..233332.', '...2332..'] },
+  sar: { c: [0xff9a84, 0xe84a4a, 0xa82828], r: ['.......3.', '......23.', '.....23..', '....12...', '...12....', '..12.....', '.12......', '.2.......'] },
+  oga: { c: [0xfff8ec, 0xe86a6a, 0x3a2622], r: ['..22222..', '.2111112.', '211333112', '213333312', '211333112', '.2111112.', '..22222..'] },
+  smuts: { c: [0xb08048, 0x8a6038, 0x5a3a20], r: ['..2...2..', '.222.22..', '2212222..', '.2112222.', '..22223..', '.2222.23.', '..3...3..'] },
+  benbrott: { c: [0xfff8ec, 0xe0d8c8, 0xe84a4a], r: ['.11...11.', '1221.1221', '.2223222.', '...232...', '.2223222.', '1221.1221', '.11...11.'] },
+};
+const SB = new Map();
+export function sjukIkon(namn) {
+  let r = SB.get(namn); if (r) return r;
+  const d = SJUKBILD[namn] || SJUKBILD.klor, h = d.r.length, w = Math.max(...d.r.map((x) => x.length));
+  const P = A.Pix(w + 2, h + 2);
+  d.r.forEach((rad, y) => [...rad].forEach((t, x) => { const c = d.c[+t - 1]; if (t !== '.' && c != null) P.px(x + 1, y + 1, c); }));
+  P.kontur();
+  r = { c: P.canvas(), w: w + 2, h: h + 2 }; SB.set(namn, r); return r;
+}
+// menyknappens tre streck
+export function menyIkon(g, x, y, farg = K.ink) { for (let i = 0; i < 3; i++) rect(g, x, y + i * 4, 10, 2, farg); }

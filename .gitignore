@@ -1,5 +1,6 @@
 .vscode/
 node_modules/
-shots/tmp/
-*.log
-app/ios/App/build/
+app/node_modules/
+app/www/
+app/ios/
+app-paket/*.tmp
