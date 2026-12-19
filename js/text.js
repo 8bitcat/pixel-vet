@@ -30,6 +30,7 @@ const SV = {
   bu_badkar: 'Badkar – tvätta leriga djur', bu_rontgen: 'Röntgen – hitta brutna ben', bu_matta: 'Mjuk matta', bu_soffa: 'Soffa för ägarna', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultraljud – snart',
   // arter
   a_hund: 'hund', a_katt: 'katt', a_kanin: 'kanin', a_marsvin: 'marsvin', a_gris: 'minigris', a_lamm: 'lamm', a_rav: 'räv',
+  album: 'Djuralbum', album_ny: 'Nytt kort i albumet!', album_antal: '{n} av {m} djur',
   a_hamster: 'hamster', a_igelkott: 'igelkott', a_papegoja: 'papegoja', a_fol: 'föl', a_skoldpadda: 'sköldpadda', sym_nabb: '{namn} kan inte äta fröna ordentligt.', sym_skal: '{namn} ramlade ner från en sten.', sym_taggar: '{namn} försöker nå något på ryggen.', dia_nabb: 'För lång näbb', dia_skal: 'Spricka i skalet', dia_taggar: 'Löv i taggarna', fy_nabb: 'Näbben har vuxit för lång!', fy_skal1: 'Aj! Det gör ont på skalet.', fy_skal2: 'En spricka i skalet!', fy_taggar: 'Ett löv sitter fast!', st_nabb: 'Fila näbben kortare', st_taggar: 'Ta tag i lövet och dra ut det', st_skal1: 'Tvätta sprickan', st_skal2: 'Smörj in sprickan', sk_nabb: 'Fila', sk_taggar: 'Dra ut', sk_skal1: 'Tvätta', sk_skal2: 'Smörj', v_fil: 'Fil',
   // väntrummet, menyn och guiden (apprapporten u1, u5, u8)
   meny: 'Meny', ljud: 'Ljud', musik: 'Musik', sprak: 'Språk', sa_spelar: 'Så spelar man', aterstall: 'Återställ köp', betygsatt: 'Betygsätt',
@@ -75,6 +76,7 @@ const EN = {
   v_forband: 'Bandage', v_gips: 'Cast', v_schampo: 'Shampoo', v_dusch: 'Shower', v_handduk: 'Towel',
   bu_badkar: 'Bathtub – wash muddy pets', bu_rontgen: 'X-ray – find broken bones', bu_matta: 'Soft rug', bu_soffa: 'Sofa for owners', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultrasound – soon',
   a_hund: 'dog', a_katt: 'cat', a_kanin: 'bunny', a_marsvin: 'guinea pig', a_gris: 'mini pig', a_lamm: 'lamb', a_rav: 'fox',
+  album: 'Animal album', album_ny: 'New card in your album!', album_antal: '{n} of {m} animals',
   a_hamster: 'hamster', a_igelkott: 'hedgehog', a_papegoja: 'parrot', a_fol: 'foal', a_skoldpadda: 'turtle', sym_nabb: '{namn} has trouble eating seeds.', sym_skal: '{namn} fell off a rock.', sym_taggar: '{namn} keeps reaching for something on its back.', dia_nabb: 'Overgrown beak', dia_skal: 'Cracked shell', dia_taggar: 'Leaf in the spines', fy_nabb: 'The beak has grown too long!', fy_skal1: 'Ouch! The shell hurts.', fy_skal2: 'A crack in the shell!', fy_taggar: 'A leaf is stuck!', st_nabb: 'File the beak shorter', st_taggar: 'Grab the leaf and pull it out', st_skal1: 'Clean the crack', st_skal2: 'Rub ointment on the crack', sk_nabb: 'File', sk_taggar: 'Pull', sk_skal1: 'Clean', sk_skal2: 'Ointment', v_fil: 'File',
   meny: 'Menu', ljud: 'Sound', musik: 'Music', sprak: 'Language', sa_spelar: 'How to play', aterstall: 'Restore purchases', betygsatt: 'Rate the game',
   fler_spel: 'More games', integritet: 'Privacy', pa: 'On', av: 'Off', dagens: "Today's patients {n}/{m}", dagens_gava: "Today's gift: +{n} coins!",

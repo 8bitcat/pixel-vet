@@ -41,4 +41,6 @@ export default {
   n_4: 'Het is druk in de kliniek vandaag.', n_5: 'Iemand heeft weer in de modder gerold. Tijd voor een bad?', n_6: 'De dieren missen hun dokter.',
   // s1: nya arter och besvär
   a_hamster: 'hamster', a_igelkott: 'egel', a_papegoja: 'papegaai', a_fol: 'veulen', a_skoldpadda: 'schildpad', sym_nabb: '{namn} kan de zaadjes niet goed eten.', sym_skal: '{namn} is van een steen gevallen.', sym_taggar: '{namn} probeert iets op de rug te pakken.', dia_nabb: 'Te lange snavel', dia_skal: 'Barst in het schild', dia_taggar: 'Blad tussen de stekels', fy_nabb: 'De snavel is te lang gegroeid!', fy_skal1: 'Au! Het schild doet pijn.', fy_skal2: 'Een barst in het schild!', fy_taggar: 'Er zit een blad vast!', st_nabb: 'Vijl de snavel korter', st_taggar: 'Pak het blad en trek het eruit', st_skal1: 'Was de barst', st_skal2: 'Smeer zalf op de barst', sk_nabb: 'Vijlen', sk_taggar: 'Trekken', sk_skal1: 'Wassen', sk_skal2: 'Zalf', v_fil: 'Vijl',
+  // s2: djuralbumet
+  album: 'Dierenalbum', album_ny: 'Nieuwe kaart in je album!', album_antal: '{n} van {m} dieren',
 };

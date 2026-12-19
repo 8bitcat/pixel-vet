@@ -41,4 +41,6 @@ export default {
   n_4: "Oggi c'è la fila in clinica.", n_5: "Qualcuno si è rotolato di nuovo nel fango. È l'ora del bagno?", n_6: 'Agli animali manca il dottore.',
   // s1: nya arter och besvär
   a_hamster: 'criceto', a_igelkott: 'riccio', a_papegoja: 'pappagallo', a_fol: 'puledro', a_skoldpadda: 'tartaruga', sym_nabb: '{namn} fatica a mangiare i semi.', sym_skal: '{namn} è caduto da un sasso.', sym_taggar: '{namn} cerca di raggiungere qualcosa sulla schiena.', dia_nabb: 'Becco troppo lungo', dia_skal: 'Guscio incrinato', dia_taggar: 'Foglia tra gli aculei', fy_nabb: 'Il becco è cresciuto troppo!', fy_skal1: 'Ahi! Il guscio fa male.', fy_skal2: 'Una crepa nel guscio!', fy_taggar: 'Una foglia è incastrata!', st_nabb: 'Lima il becco', st_taggar: 'Afferra la foglia e tirala via', st_skal1: 'Pulisci la crepa', st_skal2: 'Spalma la pomata', sk_nabb: 'Limare', sk_taggar: 'Estrai', sk_skal1: 'Pulire', sk_skal2: 'Pomata', v_fil: 'Lima',
+  // s2: djuralbumet
+  album: 'Album degli animali', album_ny: 'Nuova carta nel tuo album!', album_antal: '{n} di {m} animali',
 };

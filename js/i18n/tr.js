@@ -41,4 +41,6 @@ export default {
   n_4: 'Bugün klinikte sıra var.', n_5: 'Biri yine çamurda yuvarlandı. Banyo zamanı mı?', n_6: 'Hayvanlar doktorlarını özledi.',
   // s1: nya arter och besvär
   a_hamster: 'hamster', a_igelkott: 'kirpi', a_papegoja: 'papağan', a_fol: 'tay', a_skoldpadda: 'kaplumbağa', sym_nabb: '{namn} tohumları düzgün yiyemiyor.', sym_skal: '{namn} bir taştan düştü.', sym_taggar: '{namn} sırtındaki bir şeye uzanmaya çalışıyor.', dia_nabb: 'Çok uzun gaga', dia_skal: 'Çatlak kabuk', dia_taggar: 'Dikenlerde yaprak', fy_nabb: 'Gaga çok uzamış!', fy_skal1: 'Ay! Kabuğu acıyor.', fy_skal2: 'Kabukta bir çatlak!', fy_taggar: 'Bir yaprak takılmış!', st_nabb: 'Gagayı törpüle', st_taggar: 'Yaprağı tut ve çek', st_skal1: 'Çatlağı temizle', st_skal2: 'Çatlağa merhem sür', sk_nabb: 'Törpüle', sk_taggar: 'Çek', sk_skal1: 'Temizle', sk_skal2: 'Merhem', v_fil: 'Törpü',
+  // s2: djuralbumet
+  album: 'Hayvan albümü', album_ny: 'Albümde yeni kart!', album_antal: '{n}/{m} hayvan',
 };

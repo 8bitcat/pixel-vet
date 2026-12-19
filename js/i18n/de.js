@@ -41,4 +41,6 @@ export default {
   n_4: 'Heute ist die Praxis voll.', n_5: 'Jemand hat sich wieder im Matsch gewälzt. Zeit zum Baden?', n_6: 'Die Tiere vermissen ihren Doktor.',
   // s1: nya arter och besvär
   a_hamster: 'Hamster', a_igelkott: 'Igel', a_papegoja: 'Papagei', a_fol: 'Fohlen', a_skoldpadda: 'Schildkröte', sym_nabb: '{namn} kann die Körner nicht richtig fressen.', sym_skal: '{namn} ist von einem Stein gefallen.', sym_taggar: '{namn} will an etwas auf dem Rücken.', dia_nabb: 'Zu langer Schnabel', dia_skal: 'Riss im Panzer', dia_taggar: 'Blatt in den Stacheln', fy_nabb: 'Der Schnabel ist zu lang!', fy_skal1: 'Au! Der Panzer tut weh.', fy_skal2: 'Ein Riss im Panzer!', fy_taggar: 'Ein Blatt steckt fest!', st_nabb: 'Feile den Schnabel kürzer', st_taggar: 'Pack das Blatt und zieh es heraus', st_skal1: 'Wasche den Riss', st_skal2: 'Creme den Riss ein', sk_nabb: 'Feilen', sk_taggar: 'Ziehen', sk_skal1: 'Waschen', sk_skal2: 'Salbe', v_fil: 'Feile',
+  // s2: djuralbumet
+  album: 'Tieralbum', album_ny: 'Neue Karte im Album!', album_antal: '{n} von {m} Tieren',
 };

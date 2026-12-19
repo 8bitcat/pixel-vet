@@ -41,4 +41,6 @@ export default {
   n_4: 'Klinik sedang ramai antrean hari ini.', n_5: 'Ada yang berguling di lumpur lagi. Waktunya mandi?', n_6: 'Hewan-hewan rindu dokternya.',
   // s1: nya arter och besvär
   a_hamster: 'hamster', a_igelkott: 'landak', a_papegoja: 'burung beo', a_fol: 'anak kuda', a_skoldpadda: 'kura-kura', sym_nabb: '{namn} susah makan biji-bijian.', sym_skal: '{namn} jatuh dari batu.', sym_taggar: '{namn} mencoba meraih sesuatu di punggungnya.', dia_nabb: 'Paruh terlalu panjang', dia_skal: 'Cangkang retak', dia_taggar: 'Daun di duri', fy_nabb: 'Paruhnya tumbuh terlalu panjang!', fy_skal1: 'Aduh! Cangkangnya sakit.', fy_skal2: 'Ada retakan di cangkang!', fy_taggar: 'Ada daun yang tersangkut!', st_nabb: 'Kikir paruhnya', st_taggar: 'Pegang daunnya lalu tarik', st_skal1: 'Bersihkan retakannya', st_skal2: 'Oleskan salep di retakan', sk_nabb: 'Kikir', sk_taggar: 'Cabut', sk_skal1: 'Bersihkan', sk_skal2: 'Salep', v_fil: 'Kikir',
+  // s2: djuralbumet
+  album: 'Album hewan', album_ny: 'Kartu baru di album!', album_antal: '{n} dari {m} hewan',
 };

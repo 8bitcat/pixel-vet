@@ -41,4 +41,6 @@ export default {
   n_4: 'Na klinice je dnes fronta.', n_5: 'Někdo se zase vyválel v blátě. Čas na koupel?', n_6: 'Zvířátkům se stýská po doktorovi.',
   // s1: nya arter och besvär
   a_hamster: 'křeček', a_igelkott: 'ježek', a_papegoja: 'papoušek', a_fol: 'hříbě', a_skoldpadda: 'želva', sym_nabb: '{namn} nemůže pořádně jíst semínka.', sym_skal: '{namn} spadl z kamene.', sym_taggar: '{namn} se snaží dosáhnout na něco na zádech.', dia_nabb: 'Moc dlouhý zobák', dia_skal: 'Prasklý krunýř', dia_taggar: 'List v bodlinách', fy_nabb: 'Zobák moc přerostl!', fy_skal1: 'Au! Krunýř bolí.', fy_skal2: 'Prasklina v krunýři!', fy_taggar: 'Zasekl se tam list!', st_nabb: 'Zapiluj zobák', st_taggar: 'Chyť list a vytáhni ho', st_skal1: 'Umyj prasklinu', st_skal2: 'Namaž prasklinu mastí', sk_nabb: 'Pilovat', sk_taggar: 'Vytáhnout', sk_skal1: 'Umýt', sk_skal2: 'Mast', v_fil: 'Pilník',
+  // s2: djuralbumet
+  album: 'Album zvířat', album_ny: 'Nová karta v albu!', album_antal: '{n} z {m} zvířat',
 };

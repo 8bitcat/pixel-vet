@@ -41,4 +41,6 @@ export default {
   n_4: 'Hoy hay cola en la clínica.', n_5: 'Alguien se revolcó en el barro otra vez. ¿Hora del baño?', n_6: 'Los animales quieren ver a su doctor.',
   // s1: nya arter och besvär
   a_hamster: 'hámster', a_igelkott: 'erizo', a_papegoja: 'loro', a_fol: 'potrillo', a_skoldpadda: 'tortuga', sym_nabb: 'A {namn} le cuesta comer semillas.', sym_skal: '{namn} se cayó de una piedra.', sym_taggar: '{namn} intenta alcanzar algo en su espalda.', dia_nabb: 'Pico demasiado largo', dia_skal: 'Caparazón agrietado', dia_taggar: 'Hoja entre las púas', fy_nabb: '¡El pico ha crecido demasiado!', fy_skal1: '¡Ay! Le duele el caparazón.', fy_skal2: '¡Una grieta en el caparazón!', fy_taggar: '¡Hay una hoja atascada!', st_nabb: 'Lima el pico', st_taggar: 'Agarra la hoja y sácala', st_skal1: 'Limpia la grieta', st_skal2: 'Pon pomada en la grieta', sk_nabb: 'Limar', sk_taggar: 'Sacar', sk_skal1: 'Limpiar', sk_skal2: 'Pomada', v_fil: 'Lima',
+  // s2: djuralbumet
+  album: 'Álbum de animales', album_ny: '¡Nueva carta en tu álbum!', album_antal: '{n} de {m} animales',
 };

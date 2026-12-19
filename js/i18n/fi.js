@@ -41,4 +41,6 @@ export default {
   n_4: 'Klinikalla on tänään jonoa.', n_5: 'Joku on taas kieriskellyt mudassa. Kylvyn aika?', n_6: 'Eläimet kaipaavat tohtoriaan.',
   // s1: nya arter och besvär
   a_hamster: 'hamsteri', a_igelkott: 'siili', a_papegoja: 'papukaija', a_fol: 'varsa', a_skoldpadda: 'kilpikonna', sym_nabb: '{namn} ei pysty syömään siemeniä kunnolla.', sym_skal: '{namn} putosi kiveltä.', sym_taggar: '{namn} yrittää yltää johonkin selässään.', dia_nabb: 'Liian pitkä nokka', dia_skal: 'Halkeama kuoressa', dia_taggar: 'Lehti piikeissä', fy_nabb: 'Nokka on kasvanut liian pitkäksi!', fy_skal1: 'Auts! Kuoreen sattuu.', fy_skal2: 'Halkeama kuoressa!', fy_taggar: 'Lehti on juuttunut!', st_nabb: 'Viilaa nokka lyhyemmäksi', st_taggar: 'Tartu lehteen ja vedä se pois', st_skal1: 'Puhdista halkeama', st_skal2: 'Levitä voidetta halkeamaan', sk_nabb: 'Viilaa', sk_taggar: 'Vedä', sk_skal1: 'Puhdista', sk_skal2: 'Voide', v_fil: 'Viila',
+  // s2: djuralbumet
+  album: 'Eläinalbumi', album_ny: 'Uusi kortti albumissa!', album_antal: '{n}/{m} eläintä',
 };

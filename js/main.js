@@ -120,6 +120,14 @@ function djurBild(art, o) {
   if (DC.size > 260) DC.clear();
   r = ritaDjur(stil, art, o); DC.set(key, r); return r;
 }
+// s2: okända djur i albumet visas som en mörk skugga
+const SKUGGA = new Map();
+function skugga(r) {
+  let c = SKUGGA.get(r.c); if (c) return c;
+  c = document.createElement('canvas'); c.width = r.c.width; c.height = r.c.height;
+  const sg = c.getContext('2d'); sg.drawImage(r.c, 0, 0); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = '#5a4636'; sg.fillRect(0, 0, c.width, c.height);
+  SKUGGA.set(r.c, c); return c;
+}
 const XC = new Map();
 function rontgenBild(r, sjukt) { const k = r.c; let x = XC.get(k); if (!x) { if (XC.size > 20) XC.clear(); x = ritaRontgen(r, sjukt); XC.set(k, x); } return x; }
 
@@ -189,8 +197,11 @@ function hud() {
   // menyknappen uppe till höger (u8): 24 × 22 bildpunkter = 48 × 44 punkter
   knapp(W - 27, y - 2, 24, 22, '', () => (modal = { typ: 'meny' }), { farg: 'pap', id: 'meny' });
   U.menyIkon(g, W - 20, y + 4);
-  const nw = Math.min(96, W - 102); U.panel(g, W - 30 - nw, y, nw, 18, 'pap');
-  const s = U.ikon('stjarna'), nx = W - 30 - nw; g.drawImage(s.c, nx + 2, y + Math.round((18 - s.h) / 2));
+  // s2: albumet
+  knapp(W - 52, y - 2, 23, 22, '', () => (modal = { typ: 'album' }), { farg: 'pap', id: 'album' });
+  { const b = U.ikon('bok'); g.drawImage(b.c, W - 52 + Math.round((23 - b.w) / 2), y - 2 + Math.round((22 - b.h) / 2)); }
+  const nw = Math.min(96, W - 128); U.panel(g, W - 55 - nw, y, nw, 18, 'pap');
+  const s = U.ikon('stjarna'), nx = W - 55 - nw; g.drawImage(s.c, nx + 2, y + Math.round((18 - s.h) / 2));
   text(g, T('niva') + ' ' + L.niva, nx + s.w + 4, y + 3, { color: K.ink });
   U.matare(g, nx + s.w + 4, y + 11, nw - s.w - 9, 4, L.xp / xpTill(L.niva), 'gul');
 }
@@ -556,7 +567,9 @@ function oppnaResultat() {
   const f = E.fall, stj = E.miss <= 1 ? 3 : E.miss <= 3 ? 2 : 1;
   const pris = f.sjuk.reduce((s, k) => s + SJUK[k].pris, 0), mynt = Math.round(pris * (0.7 + 0.15 * stj)), xp = 8 + f.sjuk.length * 6 + stj * 2;
   const d = dagNu(), dagGava = !d.gava && d.n + 1 >= DAG_MAL;
-  modal = { typ: 'resultat', t: 0, stj, mynt, xp, dagGava, mal: nastaMal() };
+  // s2: djuralbumet får ett kort per art, med de bästa stjärnorna
+  const nyttKort = !L.album[f.art]; L.album[f.art] = Math.max(L.album[f.art] || 0, stj);
+  modal = { typ: 'resultat', t: 0, stj, mynt, xp, dagGava, nyttKort, mal: nastaMal() };
 }
 function lamnaRuta(rad, titel, w, h) {
   const { W, H } = V, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
@@ -590,7 +603,7 @@ const MOD = {
       text(g, '+' + M.xp + ' XP', Math.round(W / 2 + 14), y + 32 + ik.h, { color: K.ink2 });
       // varför det blev så många stjärnor (m4, u6)
       stjR.forEach((r, i) => text(g, r, W / 2, y + 46 + ik.h + i * 10, { align: 'c', color: M.stj < 3 ? K.rod2 : K.ink2 }));
-      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava ? K.gras4 : K.ink2 });
+      text(g, M.dagGava ? T('dagens_gava', { n: DAG_GAVA }) : M.nyttKort ? T('album_ny') : T('tack'), W / 2, y + 48 + stjR.length * 10 + ik.h, { align: 'c', color: M.dagGava || M.nyttKort ? K.gras4 : K.ink2 });
       knapp(x + 10, y + h - 30, w - 20, 24, T('fortsatt'), () => fortsatt(M), { farg: 'orange', id: 'fortsatt' });
       // under rutan: hur nära nästa maskin är (u6)
       if (M.mal) {
@@ -679,6 +692,7 @@ const MOD = {
   meny: {
     rita() {
       const { W } = V, rader = [
+        ['album', () => (modal = { typ: 'album' })],
         ['ljud', () => { INST.ljud = !INST.ljud; sparaInst(); }, INST.ljud ? T('pa') : T('av')],
         ['musik', () => { INST.musik = !INST.musik; sparaInst(); if (INST.musik) musikStart(); else musikStopp(); }, INST.musik ? T('pa') : T('av')],
         ['sprak', () => (modal = { typ: 'sprak' }), (LANGS.find((l) => l[0] === LANG) || LANGS[0])[1]],
@@ -696,6 +710,25 @@ const MOD = {
         text(g, varde ? varde + '  >' : '>', x + w - 12, ry + 8, { align: 'r', color: K.ink2 });
       });
       knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = null), { farg: 'orange' });
+    },
+  },
+  album: {
+    rita() {
+      const { W } = V, arter = Object.keys(ARTER).sort((a, b) => (ART_NIVA[a] || 1) - (ART_NIVA[b] || 1));
+      const kol = 3, w = Math.min(W - 10, 188), cw = Math.floor((w - 10) / kol), ch = 60, rader = Math.ceil(arter.length / kol);
+      const h = 34 + rader * (ch + 2) + 34, { x, y } = lamnaRuta(null, T('album'), w, h);
+      const har = arter.filter((a) => L.album[a]).length;
+      text(g, T('album_antal', { n: har, m: arter.length }), W / 2, y + 19, { align: 'c', color: K.pap1 });
+      arter.forEach((a, i) => {
+        const kx = x + 5 + (i % kol) * cw, ky = y + 30 + Math.floor(i / kol) * (ch + 2), st = L.album[a] || 0, bw = cw - 2;
+        U.panel(g, kx, ky, bw, ch, st ? 'pap' : 'mork');
+        const r = djurBild(a, { k: 0.16, min: st ? 'glad' : 'normal' });
+        g.drawImage(st ? r.c : skugga(r), Math.round(kx + bw / 2 - (r.bbox.x0 + r.bbox.x1) / 2), Math.round(ky + 36 - r.bbox.y1));
+        const namn = st ? T('a_' + a) : (ART_NIVA[a] || 1) > L.niva ? T('niva') + ' ' + ART_NIVA[a] : '?';
+        bryt(namn, bw - 4).slice(0, 2).forEach((rr, j, all) => text(g, rr, kx + bw / 2, ky + 38 + j * 8 - (all.length > 1 ? 1 : 0), { align: 'c', color: st ? K.ink : K.pap1 }));
+        if (st) for (let j = 0; j < 3; j++) { const sx = Math.round(kx + bw / 2 - 9 + j * 7), sy = ky + ch - 6, c = j < st ? K.gul1 : K.tra2; U.rect(g, sx, sy - 1, 1, 3, c); U.rect(g, sx - 1, sy, 3, 1, c); }
+      });
+      knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = null), { farg: 'orange', id: 'album_stang' });
     },
   },
   sprak: {

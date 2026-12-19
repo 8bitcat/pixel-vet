@@ -41,4 +41,6 @@ export default {
   n_4: "Il y a la queue à la clinique aujourd'hui.", n_5: "Quelqu'un s'est encore roulé dans la boue. L'heure du bain?", n_6: 'Leur docteur manque aux animaux.',
   // s1: nya arter och besvär
   a_hamster: 'hamster', a_igelkott: 'hérisson', a_papegoja: 'perroquet', a_fol: 'poulain', a_skoldpadda: 'tortue', sym_nabb: '{namn} a du mal à manger ses graines.', sym_skal: '{namn} est tombé de son rocher.', sym_taggar: '{namn} essaie de gratter quelque chose sur son dos.', dia_nabb: 'Bec trop long', dia_skal: 'Carapace fendue', dia_taggar: 'Feuille dans les piquants', fy_nabb: 'Le bec est trop long !', fy_skal1: 'Aïe ! La carapace fait mal.', fy_skal2: 'Une fente dans la carapace !', fy_taggar: 'Une feuille est coincée !', st_nabb: 'Lime le bec plus court', st_taggar: 'Attrape la feuille et retire-la', st_skal1: 'Nettoie la fente', st_skal2: 'Mets de la pommade', sk_nabb: 'Limer', sk_taggar: 'Retirer', sk_skal1: 'Nettoyer', sk_skal2: 'Pommade', v_fil: 'Lime',
+  // s2: djuralbumet
+  album: 'Album des animaux', album_ny: 'Nouvelle carte dans ton album !', album_antal: '{n} sur {m} animaux',
 };
