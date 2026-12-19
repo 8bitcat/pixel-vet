@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222">
+<canvas id="c" width="128" height="128"></canvas>
+<script type="module">
+// Appikonen i Drömgården-stilen: 128×128 bildpunkter, förstoras ×8 till 1024 utan utjämning.
+import '../js/kit.js';
+import { ritaDjur } from '../js/djur.js';
+const A = window.ARK, g = document.getElementById('c').getContext('2d');
+const art = new URLSearchParams(location.search).get('art') || 'hund';
+const P = A.Pix(128, 128);
+// bakgrund: kliniskt kakel i mint, ljus överkant
+const kri = [0xb8e8dc, 0x9ad4cc, 0x6cb8b0, 0x4f9d9a];
+for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const tx = x % 16, ty = y % 16; P.px(x, y, kri[tx === 0 || ty === 0 ? 2 : tx === 1 || ty === 1 ? 0 : 1]); }
+// rund gräddvit platta bakom djuret
+for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const d = Math.hypot(x - 64, y - 68); if (d < 58) P.px(x, y, d > 55 ? 0x56321e : d > 53 ? 0xe0c890 : (x - 64) + (y - 68) < -36 ? 0xfff8ec : 0xfff4dc); }
+const c = P.canvas(); g.drawImage(c, 0, 0);
+// markskugga och djuret
+const r = ritaDjur('dg', art, { k: 0.6, min: 'normal' });
+const bw = r.bbox.x1 - r.bbox.x0, bh = r.bbox.y1 - r.bbox.y0, fy = 124;
+g.fillStyle = 'rgba(30,26,20,0.26)'; for (let j = -2; j <= 2; j++) { const w = Math.round((bw / 2) * Math.sqrt(1 - (j * j) / 9)); g.fillRect(64 - w, fy + j, w * 2, 1); }
+g.drawImage(r.c, Math.round(64 - (r.bbox.x0 + r.bbox.x1) / 2), Math.round(fy - r.bbox.y1));
+// rött kors-märke uppe till höger (veterinären)
+const K = A.Pix(26, 26);
+for (let y = 0; y < 26; y++) for (let x = 0; x < 26; x++) { const d = Math.hypot(x - 12.5, y - 12.5); if (d < 12) K.px(x, y, d > 10.5 ? 0xc23e3a : (x + y < 18 ? 0xff9a84 : 0xe8604c)); }
+for (let y = 6; y < 20; y++) for (let x = 10; x < 16; x++) K.px(x, y, x === 10 || y === 6 ? 0xffffff : 0xfff8ec);
+for (let y = 10; y < 16; y++) for (let x = 6; x < 20; x++) K.px(x, y, x === 6 || y === 10 ? 0xffffff : 0xfff8ec);
+K.kontur(); g.drawImage(K.canvas(), 98, 4);
+window.klar = true;
+</script>

@@ -6,7 +6,7 @@
 // pixelspel brukar ritas, och det fyller en stående telefonskärm bättre än ett djur i profil.
 //   ritaDjur(stil, 'hund', { k, min, svans, sjuk, klar, smuts }) → { c, w, h, bbox, reg, klor, stygn, skel, bryt, huvud }
 import './kit.js';
-import { Form, ramp, brus } from './form.js';
+import { Form } from './form.js';
 const A = window.ARK;
 
 // ---------- arterna ----------
@@ -46,7 +46,6 @@ function dgRamp(c) {   // Drömgården: 4 platta toner, ljus → bas → skugga 
 }
 export const STIL = {
   dg: { namn: 'dg', ramp: dgRamp, flat: 0.4, dl: 0.2, tex: () => null, glimt: 1 },
-  ph: { namn: 'ph', ramp: (c) => ramp(c, 6, { shift: 13 }), flat: 0, tex: (amt, seed) => brus(amt, seed), glimt: 2 },
 };
 
 // ---------- ritaren: enheter → bildpunkter ----------
@@ -87,7 +86,6 @@ function oga(D, cx, cy, rx, ry, iris, min, sjukt) {
       let dy = min === 'glad' ? Math.round(Math.abs(t) * RY * 0.55) - Math.round(RY * 0.2) : min === 'ont' ? Math.round((1 - Math.abs(t)) * RY * 0.45) : Math.round((1 - t * t) * RY * 0.35);
       if (min === 'ont') dy = Math.round(Math.abs(t) * RY * 0.5) - 1;
       D.F.px(x0 + i, Math.round(Y) + dy, mork);
-      if (S.namn === 'ph' && RX > 3) D.F.px(x0 + i, Math.round(Y) + dy + 1, A.mix(mork, 0x6a4a5a, 0.5));
     }
     if (min === 'ont') { D.F.px(Math.round(X + RX * 0.6), Math.round(Y + RY * 0.9), 0x8ad0f0); D.F.px(Math.round(X + RX * 0.6), Math.round(Y + RY * 0.9) + 1, 0xb8e8ff); }
     return;
@@ -96,11 +94,7 @@ function oga(D, cx, cy, rx, ry, iris, min, sjukt) {
   for (let y = Math.floor(Y - RY - 1); y <= Y + RY + 1; y++) for (let x = Math.floor(X - RX - 1); x <= X + RX + 1; x++) {
     const dx = (x + 0.5 - X) / (RX + 0.3), dy = (y + 0.5 - Y) / (RY + 0.3), q = dx * dx + dy * dy; if (q > 1) continue;
     let c = mork;
-    if (S.namn === 'ph') {
-      // iris i nederkanten, ljusare längst ner, pupill i mitten
-      if (q < 0.72 && dy > -0.1) c = dy > 0.45 ? ir : ir2;
-      if (q < 0.18) c = 0x1a1016;
-    } else if (RX >= 2.5 && q < 0.6 && dy > 0.3) c = ir2;
+    if (RX >= 2.5 && q < 0.6 && dy > 0.3) c = ir2;
     if (min === 'trott' && dy < -0.15) c = -1;   // halvt öppet: övre locket täcker
     if (c >= 0) D.F.px(x, y, c);
   }
@@ -108,10 +102,10 @@ function oga(D, cx, cy, rx, ry, iris, min, sjukt) {
   if (min === 'trott') for (let x = Math.floor(X - RX); x <= X + RX; x++) D.F.px(x, Math.round(Y - RY * 0.15), 0x3a2630);
   if (min !== 'trott') {
     // glimt: stor uppe till vänster, liten nere till höger
-    const g = S.namn === 'ph' ? Math.max(1, Math.round(RX * 0.42)) : Math.max(1, Math.round(RX * 0.38));
+    const g = Math.max(1, Math.round(RX * 0.38));
     const gx = Math.round(X - RX * 0.45), gy = Math.round(Y - RY * 0.5);
     for (let j = 0; j < g; j++) for (let i = 0; i < g; i++) D.F.px(gx + i, gy + j, vit);
-    if (RX >= 2.5) D.F.px(Math.round(X + RX * 0.4), Math.round(Y + RY * 0.35), S.namn === 'ph' ? 0xe8f0ff : vit);
+    if (RX >= 2.5) D.F.px(Math.round(X + RX * 0.4), Math.round(Y + RY * 0.35), vit);
   }
   if (sjukt) {   // rött, svullet öga: rosa ring
     for (let a = 0; a < 40; a++) { const t = (a / 40) * Math.PI * 2; D.F.px(Math.round(X + Math.cos(t) * (RX + 1.2)), Math.round(Y + Math.sin(t) * (RY + 1.2)), 0xe8606a); }
@@ -427,8 +421,8 @@ export function ritaDjur(stilNamn, art, o = {}) {
   }
   const bryt = { x: (CX - fx - (brutet ? 0.5 : 0)) * k, y: (benMitt + (G - fry - 2 - (brutet ? 9 : 0) - benMitt) * 0.4) * k };
 
-  const Pp = F.bake(S.namn === 'dg' ? { outline: false } : {});
-  if (S.namn === 'dg') Pp.kontur();
+  const Pp = F.bake({ outline: false });
+  Pp.kontur();
   const c = Pp.canvas();
   // ytterkanterna av det som ritats (för att placera djuret). Golvet räknas från tassarna, så att långa klor inte lyfter djuret.
   let x0 = w, y0 = h, x1 = 0, y1 = 0;

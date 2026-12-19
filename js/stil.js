@@ -1,15 +1,12 @@
-// Gränssnittet och verktygsikonerna i de två stilarna som provas (Carl 2026-12-19: «testa med både pixel heroes stilen
-// och drömgården stilen så ser vi vilket som blir bäst»). Samma knappar och rutor, två utseenden:
-//   dg = Drömgården: pergament i träram, gröna och orange plattor med läpp, 4 platta toner, sel-out
-//   ph = Pixel Heroes: nattblå sten med guldkant, pergament med struktur, skulpterade ikoner med 6 toner
+// Gränssnittet och verktygsikonerna i Drömgården-stilen: pergament i träram, gröna och orange plattor med läpp,
+// 4 platta toner och sel-out (Carl 2026-12-19 valde Drömgården för de nya spelen).
 import './kit.js';
-import { Form, ramp, brus } from './form.js';
+import { Form } from './form.js';
 import { STIL } from './djur.js';
 import { text, textW } from './font.js';
 const A = window.ARK, hex = A.css;
 
-export let S = 'dg';
-export function satStil(s) { S = s === 'ph' ? 'ph' : 'dg'; }
+const S = 'dg';
 
 // ---------- färger ----------
 export const K = {
@@ -19,26 +16,22 @@ export const K = {
   gul0: '#fff0a0', gul1: '#f6d050', gul2: '#d8a030', gul3: '#a87020',
   rod0: '#ff9a84', rod1: '#e8604c', rod2: '#c23e3a',
   gras0: '#a8d65a', gras1: '#86c04a', gras2: '#67a63e', gras3: '#4c8a36', gras4: '#386c2e',
-  nat0: '#7a8cc0', nat1: '#55669c', nat2: '#3c4a7a', nat3: '#2a3358', nat4: '#1c2240',
   kri0: '#9ad4cc', kri1: '#6cb8b0', kri2: '#4f9d9a', kri3: '#36706e',
   vat0: '#a8e4f0', vat1: '#6cc4e4', vat2: '#3e9ad0',
 };
 // knappfärger: [ljus, bas, skugga, läpp/mörk]
 const KNAPP = {
   dg: { gron: ['#a8d65a', '#86c04a', '#67a63e', '#386c2e'], orange: ['#ffc070', '#f0943c', '#d9662b', '#9a4020'], bla: ['#b8d8ff', '#5a90dc', '#3d6cb8', '#284a88'], gra: ['#d8d0c0', '#b0a898', '#8a8278', '#645e58'], pap: ['#fff8ec', '#f2e0b8', '#e0c890', '#9c7a48'] },
-  ph: { gron: ['#7cd0a0', '#4f9d7a', '#3a7a62', '#1f4440'], orange: ['#ffb070', '#f0843c', '#d9532b', '#7a2a1a'], bla: ['#8aa0d8', '#55669c', '#3c4a7a', '#1c2240'], gra: ['#a8a4b0', '#7a7688', '#5a566a', '#2e2a3a'], pap: ['#fff8ec', '#f2e0b8', '#e0c890', '#6a4a38'] },
 };
 
 // ---------- små ritverktyg ----------
 export function rect(g, x, y, w, h, c) { if (w <= 0 || h <= 0) return; g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
-function dith(g, x, y, w, h, c, t) { g.fillStyle = c; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (A.bayer(x + i, y + j) < t) g.fillRect(x + i, y + j, 1, 1); }
 
 // ---------- paneler ----------
 // kind: 'pap' (textruta) | 'ram' (huvudram/band) | 'mork' (låst) | 'bubbla'
 export function panel(g, x, y, w, h, kind = 'pap') {
   x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
-  if (S === 'dg') {
-    if (kind === 'ram') {
+  if (kind === 'ram') {
       rect(g, x, y, w, h, K.kontur); rect(g, x + 1, y + 1, w - 2, h - 2, K.tra1);
       rect(g, x + 1, y + 1, w - 2, 1, K.tra0); rect(g, x + 1, y + h - 3, w - 2, 2, K.tra3);
       for (let i = x + 6; i < x + w - 6; i += 14) rect(g, i, y + 3, 1, h - 7, K.tra2);   // brädfogar
@@ -48,27 +41,12 @@ export function panel(g, x, y, w, h, kind = 'pap') {
     rect(g, x + 1, y, w - 2, h, K.tra4); rect(g, x, y + 1, w, h - 2, K.tra4);
     rect(g, x + 1, y + 1, w - 2, h - 2, a); rect(g, x + 1, y + 1, w - 2, 1, K.vit); rect(g, x + 1, y + h - 2, w - 2, 1, b);
     if (w > 20 && h > 14) for (const [cx, cy] of [[x + 2, y + 2], [x + w - 3, y + 2], [x + 2, y + h - 3], [x + w - 3, y + h - 3]]) rect(g, cx, cy, 1, 1, K.pap3);
-    return;
-  }
-  // Pixel Heroes
-  if (kind === 'ram' || kind === 'mork') {
-    rect(g, x, y, w, h, '#160c14'); rect(g, x + 1, y + 1, w - 2, h - 2, kind === 'mork' ? K.nat3 : K.nat2);
-    dith(g, x + 2, y + Math.floor(h * 0.55), w - 4, Math.ceil(h * 0.45) - 2, K.nat3, 0.5);
-    rect(g, x + 1, y + 1, w - 2, 1, K.nat1);
-    rect(g, x + 2, y + 2, w - 4, 1, K.gul2); rect(g, x + 2, y + h - 3, w - 4, 1, K.gul3); rect(g, x + 2, y + 2, 1, h - 4, K.gul2); rect(g, x + w - 3, y + 2, 1, h - 4, K.gul3);
-    for (const [cx, cy] of [[x + 2, y + 2], [x + w - 3, y + 2], [x + 2, y + h - 3], [x + w - 3, y + h - 3]]) rect(g, cx, cy, 1, 1, K.gul0);
-    return;
-  }
-  rect(g, x + 1, y, w - 2, h, '#3a2622'); rect(g, x, y + 1, w, h - 2, '#3a2622');
-  rect(g, x + 1, y + 1, w - 2, h - 2, K.pap0);
-  g.fillStyle = K.pap1; for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) if (A.hash(x + i, y + j, 7) < 0.12 + (j / h) * 0.25) g.fillRect(x + i, y + j, 1, 1);
-  rect(g, x + 1, y + 1, w - 2, 1, K.vit); rect(g, x + 1, y + h - 2, w - 2, 1, K.pap2); rect(g, x + w - 2, y + 1, 1, h - 2, K.pap1);
 }
 
 // pratbubbla med spets mot (tx, ty)
 export function bubbla(g, x, y, w, h, tx, ty) {
   panel(g, x, y, w, h, 'pap');
-  const kant = S === 'dg' ? K.tra4 : '#3a2622', mitt = K.pap0;
+  const kant = K.tra4, mitt = K.pap0;
   if (ty > y + h) { const bx = Math.max(x + 6, Math.min(x + w - 10, tx - 3)); for (let i = 0; i < 4; i++) { rect(g, bx + i, y + h - 1 + i, 7 - i * 2, 1, mitt); rect(g, bx + i - 1, y + h - 1 + i, 1, 1, kant); rect(g, bx + 7 - i, y + h - 1 + i, 1, 1, kant); } rect(g, bx + 3, y + h + 3, 1, 1, kant); }
   else if (ty < y) { const bx = Math.max(x + 6, Math.min(x + w - 10, tx - 3)); for (let i = 0; i < 4; i++) { rect(g, bx + i, y - i, 7 - i * 2, 1, mitt); rect(g, bx + i - 1, y - i, 1, 1, kant); rect(g, bx + 7 - i, y - i, 1, 1, kant); } rect(g, bx + 3, y - 4, 1, 1, kant); }
 }
@@ -77,39 +55,35 @@ export function bubbla(g, x, y, w, h, tx, ty) {
 export function knapp(g, x, y, w, h, label, o = {}) {
   x = Math.round(x); y = Math.round(y);
   const R = KNAPP[S][o.farg || 'gron'], tryckt = !!o.tryckt, av = !!o.av;
-  const C = av ? KNAPP[S].gra : R, lapp = S === 'dg' ? 2 : 2, dy = tryckt ? lapp : 0;
-  const kant = S === 'dg' ? K.kontur : '#160c14';
+  const C = av ? KNAPP[S].gra : R, lapp = 2, dy = tryckt ? lapp : 0;
+  const kant = K.kontur;
   // läpp
   rect(g, x + 1, y + dy, w - 2, h - dy, kant); rect(g, x, y + 1 + dy, w, h - 2 - dy, kant);
   if (!tryckt) rect(g, x + 1, y + h - lapp - 1, w - 2, lapp, C[3]);
   const ih = h - 2 - lapp;
   rect(g, x + 1, y + 1 + dy, w - 2, ih, C[1]);
-  if (S === 'dg') { rect(g, x + 1, y + 1 + dy, w - 2, 1, C[0]); rect(g, x + 1, y + dy + ih, w - 2, 1, C[2]); rect(g, x + 1, y + 1 + dy, 1, ih, C[0]); }
-  else {
-    rect(g, x + 1, y + 1 + dy, w - 2, Math.ceil(ih * 0.45), C[0]); dith(g, x + 1, y + 1 + dy + Math.ceil(ih * 0.3), w - 2, Math.ceil(ih * 0.3), C[1], 0.5);
-    rect(g, x + 1, y + dy + ih - 1, w - 2, 2, C[2]); rect(g, x + 2, y + 2 + dy, 1, 1, K.vit);
-  }
+  rect(g, x + 1, y + 1 + dy, w - 2, 1, C[0]); rect(g, x + 1, y + dy + ih, w - 2, 1, C[2]); rect(g, x + 1, y + 1 + dy, 1, ih, C[0]);
   let ix = 0;
   const lw = label ? textW(label) : 0;
   if (o.ikon) { const ik = ikon(o.ikon); const tot = ik.w + (label ? 3 + lw : 0); ix = x + Math.round((w - tot) / 2); g.drawImage(ik.c, ix, y + dy + 1 + Math.round((ih - ik.h) / 2)); ix += ik.w + 3; }
   else ix = x + Math.round((w - lw) / 2);
-  if (label) text(g, label, ix, y + dy + 1 + Math.round((ih - 7) / 2), { color: av ? '#d8d0c0' : o.farg === 'pap' ? K.ink : K.vit, shadow: o.farg === 'pap' ? null : (S === 'dg' ? C[3] : '#160c14') });
+  if (label) text(g, label, ix, y + dy + 1 + Math.round((ih - 7) / 2), { color: av ? '#d8d0c0' : o.farg === 'pap' ? K.ink : K.vit, shadow: o.farg === 'pap' ? null : C[3] });
   if (o.prick) { rect(g, x + w - 6, y - 2, 6, 6, K.kontur); rect(g, x + w - 5, y - 1, 4, 4, K.rod1); rect(g, x + w - 5, y - 1, 2, 1, K.rod0); }
 }
 
 // mätare
 export function matare(g, x, y, w, h, f, farg = 'gul') {
   const C = { gul: [K.gul0, K.gul1, K.gul2], gron: [K.gras0, K.gras1, K.gras3], bla: ['#b8d8ff', '#5a90dc', '#284a88'], rod: [K.rod0, K.rod1, K.rod2] }[farg];
-  rect(g, x, y, w, h, S === 'dg' ? K.kontur : '#160c14'); rect(g, x + 1, y + 1, w - 2, h - 2, S === 'dg' ? K.tra3 : K.nat4);
+  rect(g, x, y, w, h, K.kontur); rect(g, x + 1, y + 1, w - 2, h - 2, K.tra3);
   const fw = Math.round((w - 2) * Math.max(0, Math.min(1, f)));
   if (fw > 0) { rect(g, x + 1, y + 1, fw, h - 2, C[1]); rect(g, x + 1, y + 1, fw, 1, C[0]); rect(g, x + 1, y + h - 2, fw, 1, C[2]); }
 }
 export { text, textW };
-export const textFarg = () => (S === 'dg' ? K.ink : K.ink);
+export const textFarg = () => K.ink;
 export const ljusText = () => K.vit;
 
 // ---------- ikonerna (verktyg, mynt, maskiner) ----------
-// Ritas med Form i enheter 16×16; Drömgården k=1 (platta toner, sel-out), Pixel Heroes k=1.25 (skulpterat).
+// Ritas med Form i enheter 16×16 med platta toner och sel-out, och visas ×2 som allt annat.
 const IK = new Map();
 const IKONER = {
   hand(D) { D.part(); D.ell(8, 10, 5, 4.6, 0x7cc0e8); for (let i = 0; i < 4; i++) { D.part(); D.cap(4.6 + i * 2.3, 8, 4.4 + i * 2.5, 2.6 + Math.abs(i - 1.5) * 0.8, 1.2, 1.1, 0x7cc0e8); } D.part(); D.cap(3.5, 11, 1.6, 7.5, 1.3, 1.1, 0x7cc0e8); },
@@ -145,7 +119,7 @@ const IKONER = {
 export const IKONNAMN = Object.keys(IKONER);
 export function ikon(namn, stor = 1) {
   const key = S + namn + stor; let r = IK.get(key); if (r) return r;
-  const k = (S === 'dg' ? 1 : 1.25) * stor, w = Math.ceil(16 * k) + 2, h = w;
+  const k = stor, w = Math.ceil(16 * k) + 2, h = w;
   const F = Form(w, h), st = STIL[S];
   const D = {
     part: (o) => F.part(o),
@@ -156,6 +130,6 @@ export function ikon(namn, stor = 1) {
     px: (x, y, c) => F.px(x * k + 1, y * k + 1, c),
   };
   try { (IKONER[namn] || IKONER.stjarna)(D); } catch (e) { console.warn('ikon', namn, e); }
-  const P = F.bake(S === 'dg' ? { outline: false } : {}); if (S === 'dg') P.kontur();
+  const P = F.bake({ outline: false }); P.kontur();
   r = { c: P.canvas(), w, h }; IK.set(key, r); return r;
 }

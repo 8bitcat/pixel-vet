@@ -8,7 +8,7 @@ import { ritaDjur, ritaRontgen, ARTNAMN } from './js/djur.js';
 const q = new URLSearchParams(location.search), Z = +(q.get('z') || 3);
 const c = document.getElementById('c'), g = c.getContext('2d');
 const rader = [];
-for (const stil of ['dg', 'ph']) {
+for (const stil of ['dg']) {
   const k = +(q.get('k') || (stil === 'dg' ? 0.62 : 0.74));
   const arter = q.get('art') ? q.get('art').split(',') : ARTNAMN;
   rader.push(arter.map((a) => ritaDjur(stil, a, { k, min: q.get('min') || 'normal', sjuk: q.get('sjuk') ? Object.fromEntries(q.get('sjuk').split(',').map((s) => [s, 1])) : {} })));

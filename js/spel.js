@@ -67,6 +67,7 @@ export function nyttFall() {
   while (sjuk.length < n && sjuk.length < pool.length) { const s = slump(pool); if (!sjuk.includes(s)) sjuk.push(s); }
   if (!sjuk.length) sjuk.push('klor');
   L.nr++;
-  return { id: L.nr, art, namn: slump(NAMN), sjuk };
+  const upptagna = new Set((L.ko || []).map((f) => f.namn)), lediga = NAMN.filter((n) => !upptagna.has(n));   // aldrig två med samma namn i kön
+  return { id: L.nr, art, namn: slump(lediga.length ? lediga : NAMN), sjuk };
 }
 export function fyllKo() { L.ko ||= []; while (L.ko.length < 3) L.ko.push(nyttFall()); }

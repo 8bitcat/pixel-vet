@@ -8,7 +8,7 @@ const PORT = +(process.env.PORT || 8994);
 const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
-for (const stil of ['dg', 'ph']) {
+for (const stil of ['dg']) {
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: false });
   p.on('pageerror', (e) => fel.push(stil + ': ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') fel.push(stil + ' konsol: ' + m.text()); });
@@ -40,7 +40,7 @@ for (const stil of ['dg', 'ph']) {
   await p.waitForTimeout(100); await bild('4-kann-ont');
   // röntga (ta bilden mitt i)
   await p.evaluate(() => window.__pv.valj('rontgen'));
-  await p.mouse.move(...mus(R.framben.x, R.framben.y)); await p.mouse.down(); await p.waitForTimeout(700); await bild('5-rontgen'); await p.waitForTimeout(700); await p.mouse.up();
+  await p.mouse.move(...mus(R.framben.x, R.framben.y + 35)); await p.mouse.down(); await p.waitForTimeout(700); await bild('5-rontgen'); await p.waitForTimeout(700); await p.mouse.up();
   await p.waitForTimeout(500); await bild('6-diagnos');
   await p.waitForTimeout(2300);
   // behandla: bedöva, gipsa
@@ -56,7 +56,7 @@ for (const stil of ['dg', 'ph']) {
   await p.waitForTimeout(300); await bild('10-katt');
   R = await reg();
   await p.evaluate(() => window.__pv.valj('lupp'));
-  await p.mouse.move(...mus(R.tass_fram.x, R.tass_fram.y)); await p.mouse.down(); await p.waitForTimeout(300); await bild('11-lupp'); await p.waitForTimeout(400); await p.mouse.up();
+  await p.mouse.move(...mus(R.tass_fram.x, R.tass_fram.y + 24)); await p.mouse.down(); await p.waitForTimeout(300); await bild('11-lupp'); await p.waitForTimeout(400); await p.mouse.up();
   await p.waitForTimeout(200);
   await p.evaluate(() => window.__pv.valj('hand')); await hall(R.rygg.x, R.rygg.y, 600);
   await p.waitForTimeout(2600);
