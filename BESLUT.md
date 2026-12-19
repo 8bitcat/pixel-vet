@@ -67,3 +67,12 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - Köp i appen: startpaket och fler rum.
 - Server och notiser (`pixelvet.8bitcat.io`), stats8 och Fler spel.
 - Reservera namnet i App Store, bygg hemma, TestFlight och inskick.
+
+## 2026-12-19 – Drömgården-stilen och apprapporten
+- Pixel Heroes-varianten är borttagen. Bara Drömgården-stilen är kvar (Carl via App Store-läget: «uppdatera grafiken till Drömgården-grafiken») (db316c4).
+- Luppen och röntgenplattan visas 1:1 ovanför fingret, utan förstoring, så att pixelstorlekarna inte blandas.
+- Hjärtana är ritade punkt för punkt (976816b). Appikonen ligger i `ikon/appikon-1024.png`.
+- Likhetskollen gav exit 0, högst 25 % (form.js + font.js som delas med pixel-heroes).
+- Rättat direkt efter rapporten: Ny nivå skrev namnen med olika stor bokstav (9a1e9ce), och butiksikonerna för matta, soffa och akvarium var samma pensel (d7adbfa).
+- Apprapporten: https://kingensdator.taildec823.ts.net/rapport/pixel-vet/. 35 förslag, som byggs när Carl kryssar i dem.
+- Inskick väntar på 1.0-skalet (förslag p1).
