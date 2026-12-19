@@ -55,4 +55,7 @@ export default {
   a_uggla: 'sova', vild: 'DIVOKÉ', rub_vild: 'Divoké zvíře', slapp_rub: '{namn} je zdravý a chce zpátky do lesa!', slapp_ut: 'Vypustit oknem', vild_tack: 'Divoké zvíře zachráněno! +{n} mincí',
   // p3: djurpaketen
   k_bondgard: 'Balíček statek', k_bondgard_t: 'Prasátko, jehně a hříbě hned', k_vilda: 'Divoká zvířata', k_vilda_t: 'Liška, ježek a sova hned',
+  // s5: vårdavdelningen och operationssalen
+  sym_op: '{namn} si hrál s míčkem. Teď je míček pryč a bříško bolí.', sk_sov: 'Uspat', sk_snitt: 'Řez', sk_ut: 'Vyndat', sk_opsy: 'Šít',
+  bu_avdelning: 'Lůžkové oddělení – zvířátka spí', bu_opsal: 'Operační sál – těžké případy', avd_ger: 'Těžké případy tu odpočívají a dávají mince', avd_ny: 'Zvířátka se zlomenou nohou, ranami a bolestí bříška tu po léčbě spí. Vyzvedni je, až si odpočinou: +{n} mincí!', op_ny: 'Tady se operují zvířátka, která něco spolkla. Najdi míček ultrazvukem, uspi zvířátko a operuj!', op_tom: 'Teď nikdo operaci nepotřebuje. Do čekárny přicházejí noví pacienti.', op_ultra: 'Postav ultrazvuk a najdeš zvířátka, která potřebují operaci.', op_knapp: 'Operovat: {namn}', vard_ledig: 'Volná postel', vard_hamta: 'Vyzvednout!', vard_tom: 'Zvířátka se zlomenou nohou, ranami a bolestí bříška tu po léčbě odpočívají.', vard_vilar: '{namn} odpočívá na oddělení', dia_op: 'Spolkl míček', fy_op2: 'Ultrazvuk: míček v bříšku! Musí se operovat.', st_sov: 'Uspi zvířátko injekcí', st_snitt: 'Udělej malý řez na bříšku', st_ut: 'Vyndej míček pinzetou', st_opsy: 'Zašij řez jehlou', v_skalpell: 'Skalpel',
 };

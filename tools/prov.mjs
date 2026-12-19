@@ -9,7 +9,7 @@ const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
 for (const stil of ['dg']) {
-  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: false });
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: false, bypassCSP: true });
   p.on('pageerror', (e) => fel.push(stil + ': ' + e.message));
   p.on('console', (m) => { if (m.type() === 'error') fel.push(stil + ' konsol: ' + m.text()); });
   await p.addInitScript(() => localStorage.clear());

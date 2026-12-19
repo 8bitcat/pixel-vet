@@ -55,4 +55,7 @@ export default {
   a_uggla: 'sowa', vild: 'DZIKI', rub_vild: 'Dzikie zwierzę', slapp_rub: '{namn} jest zdrowy i tęskni za lasem!', slapp_ut: 'Wypuść przez okno', vild_tack: 'Dzikie zwierzę uratowane! +{n} monet',
   // p3: djurpaketen
   k_bondgard: 'Pakiet farma', k_bondgard_t: 'Świnka, owieczka i źrebak od razu', k_vilda: 'Dzikie zwierzęta', k_vilda_t: 'Lis, jeż i sowa od razu',
+  // s5: vårdavdelningen och operationssalen
+  sym_op: '{namn} bawił się piłką. Teraz piłki nie ma, a brzuch boli.', sk_sov: 'Uśpij', sk_snitt: 'Cięcie', sk_ut: 'Wyjmij', sk_opsy: 'Szyj',
+  bu_avdelning: 'Oddział – zwierzęta śpią', bu_opsal: 'Sala operacyjna – trudne przypadki', avd_ger: 'Trudne przypadki odpoczywają tu i dają monety', avd_ny: 'Zwierzęta ze złamaną łapką, ranami i bólem brzucha śpią tu po leczeniu. Odbierz je, gdy odpoczną: +{n} monet!', op_ny: 'Tu operuje się zwierzęta, które coś połknęły. Znajdź piłkę na USG, uśpij zwierzę i operuj!', op_tom: 'Teraz nikt nie potrzebuje operacji. Nowi pacjenci przychodzą do poczekalni.', op_ultra: 'Zbuduj USG, a znajdziesz zwierzęta, które trzeba operować.', op_knapp: 'Operuj: {namn}', vard_ledig: 'Wolne łóżko', vard_hamta: 'Odbierz!', vard_tom: 'Zwierzęta ze złamaną łapką, ranami i bólem brzucha odpoczywają tu po leczeniu.', vard_vilar: '{namn} odpoczywa na oddziale', dia_op: 'Połknął piłkę', fy_op2: 'USG: piłka w brzuchu! Trzeba operować.', st_sov: 'Uśpij zwierzę strzykawką', st_snitt: 'Zrób małe nacięcie na brzuchu', st_ut: 'Wyjmij piłkę pęsetą', st_opsy: 'Zszyj nacięcie igłą', v_skalpell: 'Skalpel',
 };

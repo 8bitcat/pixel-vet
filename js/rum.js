@@ -75,12 +75,38 @@ function tavlaTass(V, P, x, y) {
   const c = 0xe8604c; for (const [cx, cy, r] of [[11, 11, 3], [7, 7, 1.5], [10, 5.5, 1.5], [13, 5.5, 1.5], [16, 7, 1.5]]) for (let j = -2; j <= 2; j++) for (let i = -3; i <= 3; i++) if (i * i + j * j <= r * r + 0.5) P.px(x + 2 + cx + i, y + 2 + cy + j - 1, c);
 }
 
+// s5: fönstret på vårdavdelningen visar natten (djuren sover över natten)
+function nattFonster(V, P, x, y, w, h) {
+  V.lada(x - 3, y - 3, w + 6, h + 6, 0xf4f0e6);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) P.px(x + i, y + j, j < h * 0.5 ? 0x2c3468 : 0x3a4480);
+  for (const [i, j] of [[3, 3], [9, 7], [20, 4], [25, 10], [5, 14], [14, 2]]) if (i < w && j < h) P.px(x + i, y + j, 0xfff0a0);
+  const mx = x + w - 9, my = y + 7;
+  for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (i * i + j * j <= 16 && (i + 2) * (i + 2) + (j + 1) * (j + 1) > 9) P.px(mx + i, my + j, 0xfff4c0);
+  for (let i = 0; i < w; i++) { const th = Math.round(h * 0.25 + Math.sin(i * 0.5) * 2); for (let j = h - th; j < h; j++) P.px(x + i, y + j, 0x24402c); }
+  for (let j = 0; j < h; j++) P.px(x + Math.floor(w / 2), y + j, 0xf4f0e6);
+  for (let i = 0; i < w; i++) P.px(x + i, y + Math.floor(h / 2), 0xf4f0e6);
+}
+// sängarna på vårdavdelningen: tre i rad på golvet (spelet lägger djuren och täcket ovanpå)
+export function sangPlatser(W, golvY) {
+  const bw = Math.min(60, Math.floor((W - 16) / 3) - 4), gap = (W - 3 * bw) / 4, y = golvY + 58;
+  return [0, 1, 2].map((i) => ({ x: Math.round(gap + i * (bw + gap)), y, w: bw, h: 14 }));
+}
+function bordet(Vm, W, bordY, golvY, dyna) {
+  const bw = Math.round(W * 0.84), bx = Math.round((W - bw) / 2);
+  Vm.lada(bx, bordY, bw, 6, 0xc8ccd8, { tex: 0.06 });
+  Vm.lada(bx + 4, bordY - 2, bw - 8, 3, dyna);
+  Vm.lada(Math.round(W / 2) - 6, bordY + 6, 12, golvY - bordY + 4, 0x9aa0b0);
+  Vm.lada(Math.round(W / 2) - 20, golvY + 8, 40, 5, 0x8a90a0);
+}
+
 const FARG = {
   undersok: { vagg: 0xe8eedc, panel: 0x9ad4cc, golv: 0xc98e52 },
   vantrum: { vagg: 0xf6e4c4, panel: 0xa8c8e8, golv: 0xb98450 },
+  opsal: { vagg: 0xdcecdc, panel: 0x7cc4a8, golv: 0x9aa8b8 },
+  avdelning: { vagg: 0xece2f4, panel: 0xc0b0e0, golv: 0xb98450 },
 };
 
-export function ritaRum(stil, typ, W, H, o = {}) {
+export function ritaRum(stil, typ, W, H, o = {}) {   // typ: undersok | vantrum | opsal | avdelning (s5)
   const agt = o.agt || {}, key = [stil, typ, W, H, o.bordY, o.golvY, Object.keys(agt).filter((k) => agt[k]).sort().join(',')].join('|');
   let r = CACHE.get(key); if (r) return r;
   const P = A.Pix(W, H), M = A.Pix(W, H);   // M = möbler (får kontur)
@@ -118,11 +144,36 @@ export function ritaRum(stil, typ, W, H, o = {}) {
     }
     if (agt.ultraljud) { const ux = 4, uy = Math.round(H * 0.4); Vm.lada(ux, uy, 22, 18, 0x9aa4b0); Vm.lada(ux + 3, uy + 3, 16, 10, 0x1e2a3a, { bev: false }); for (let i = 0; i < 10; i++) M.px(ux + 5 + i, uy + 8 + Math.round(Math.sin(i) * 2), 0x8ad0f0); }
     // undersökningsbordet
-    const bw = Math.round(W * 0.84), bx = Math.round((W - bw) / 2);
-    Vm.lada(bx, bordY, bw, 6, 0xc8ccd8, { tex: 0.06 });
-    Vm.lada(bx + 4, bordY - 2, bw - 8, 3, 0x86c0a0);
-    Vm.lada(Math.round(W / 2) - 6, bordY + 6, 12, golvY - bordY + 4, 0x9aa0b0);
-    Vm.lada(Math.round(W / 2) - 20, golvY + 8, 40, 5, 0x8a90a0);
+    bordet(Vm, W, bordY, golvY, 0x86c0a0);
+  } else if (typ === 'opsal') {
+    // s5: operationssalen: den stora lampan, hjärtmonitorn och instrumentvagnen
+    const lx = Math.round(W / 2), ly = Math.round(H * 0.1);
+    for (let y = 0; y < ly; y++) { M.px(lx - 1, y, 0x645e58); M.px(lx, y, 0x8a8478); }
+    Vm.ellips(lx, ly + 5, 26, 7, 0xc8ccd8);
+    for (const ox of [-14, 0, 14]) Vm.ellips(lx + ox, ly + 10, 5, 2, 0xfff0a0);
+    const mx = W - 40, my = Math.round(H * 0.24);
+    Vm.lada(mx, my, 34, 26, 0x8a90a0, { tex: 0.05 }); Vm.lada(mx + 3, my + 3, 28, 17, 0x14241c, { bev: false });
+    const puls = [0, 0, 0, 0, 1, -6, 5, 0, 0, 0, 0, 0, 0, 1, -6, 5, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (let i = 0; i < puls.length; i++) M.px(mx + 5 + i, my + 12 + puls[i], 0x6ce08a);
+    M.px(mx + 6, my + 23, 0x6ce08a); M.px(mx + 10, my + 23, 0xe8604c);
+    Vm.lada(mx + 15, my + 26, 4, golvY - my - 22, 0x9aa0b0); Vm.lada(mx + 7, golvY + 2, 20, 4, 0x8a90a0);
+    const tx = 6, ty = Math.round(golvY - 40);
+    Vm.lada(tx, ty, 34, 4, 0xd8dce8); Vm.lada(tx + 2, ty + 4, 3, golvY - ty, 0x9aa0b0); Vm.lada(tx + 29, ty + 4, 3, golvY - ty, 0x9aa0b0);
+    Vm.lada(tx + 4, ty - 2, 26, 2, 0x5ab878, { bev: false });
+    for (const [i, c] of [[6, 0xc8ccd8], [12, 0xe8c8a0], [18, 0xc8ccd8], [24, 0x6cc4e4]]) M.px(tx + i, ty - 3, c);
+    bordet(Vm, W, bordY, golvY, 0x5ab878);
+  } else if (typ === 'avdelning') {
+    // s5: vårdavdelningen: nattfönstret, en tavla och tre sängar
+    nattFonster(V, P, Math.round(W * 0.5) - 17, golvY - 108, 34, 26);
+    tavlaTass(Vm, M, 12, golvY - 100);
+    Vm.ellips(W - 22, golvY - 70, 6, 4, 0xf6d050); Vm.lada(W - 23, golvY - 66, 3, 20, 0x8a5a34); Vm.lada(W - 28, golvY - 46, 13, 3, 0x8a5a34);
+    for (const sg of sangPlatser(W, golvY)) {
+      Vm.lada(sg.x, sg.y - 16, 5, 32, 0xc98e52, { tex: 0.06 });   // huvudgavel
+      Vm.lada(sg.x + sg.w - 4, sg.y - 6, 4, 22, 0xc98e52, { tex: 0.06 });   // fotgavel
+      Vm.lada(sg.x + 4, sg.y, sg.w - 8, 6, 0xfff8ec);   // madrass
+      Vm.lada(sg.x + 4, sg.y + 6, sg.w - 8, 4, 0xc98e52);
+      Vm.ellips(sg.x + 10, sg.y - 2, 5, 3, 0xfff8ec);   // kudde
+    }
   } else {
     // väntrummet: dörr, disk, bänk, växt, skylt
     const dx = 8, dy = golvY - 60;

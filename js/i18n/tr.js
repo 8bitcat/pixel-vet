@@ -55,4 +55,7 @@ export default {
   a_uggla: 'baykuş', vild: 'VAHŞİ', rub_vild: 'Vahşi hayvan', slapp_rub: '{namn} iyileşti ve ormana dönmek istiyor!', slapp_ut: 'Pencereden sal', vild_tack: 'Vahşi hayvan kurtarıldı! +{n} jeton',
   // p3: djurpaketen
   k_bondgard: 'Çiftlik paketi', k_bondgard_t: 'Domuz, kuzu ve tay hemen gelir', k_vilda: 'Vahşi hayvanlar', k_vilda_t: 'Tilki, kirpi ve baykuş hemen gelir',
+  // s5: vårdavdelningen och operationssalen
+  sym_op: '{namn} bir topla oynuyordu. Şimdi top kayıp ve karnı ağrıyor.', sk_sov: 'Uyut', sk_snitt: 'Kesi', sk_ut: 'Çıkar', sk_opsy: 'Dik',
+  bu_avdelning: 'Servis – hayvanlar uyuyor', bu_opsal: 'Ameliyathane – zor vakalar', avd_ger: 'Zor vakalar burada dinlenir ve para kazandırır', avd_ny: 'Bacağı kırılan, yarası olan ve karnı ağrıyan hayvanlar tedaviden sonra burada uyur. Dinlenince onları al: +{n} para!', op_ny: 'Bir şey yutan hayvanlar burada ameliyat edilir. Topu ultrasonla bul, hayvanı uyut ve ameliyat et!', op_tom: 'Şu anda kimsenin ameliyata ihtiyacı yok. Bekleme odasına yeni hastalar geliyor.', op_ultra: 'Ameliyat gereken hayvanları bulmak için ultrasonu kur.', op_knapp: '{namn} ameliyat et', vard_ledig: 'Boş yatak', vard_hamta: 'Al!', vard_tom: 'Bacağı kırılan, yarası olan ve karnı ağrıyan hayvanlar tedaviden sonra burada dinlenir.', vard_vilar: '{namn} serviste dinleniyor', dia_op: 'Top yutmuş', fy_op2: 'Ultrason: karında bir top! Ameliyat gerekiyor.', st_sov: 'Hayvanı şırıngayla uyut', st_snitt: 'Karına küçük bir kesi yap', st_ut: 'Topu cımbızla çıkar', st_opsy: 'Kesiyi iğneyle dik', v_skalpell: 'Neşter',
 };
