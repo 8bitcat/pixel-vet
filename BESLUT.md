@@ -76,3 +76,14 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - Rättat direkt efter rapporten: Ny nivå skrev namnen med olika stor bokstav (9a1e9ce), och butiksikonerna för matta, soffa och akvarium var samma pensel (d7adbfa).
 - Apprapporten: https://kingensdator.taildec823.ts.net/rapport/pixel-vet/. 35 förslag, som byggs när Carl kryssar i dem.
 - Inskick väntar på 1.0-skalet (förslag p1).
+
+## 2026-12-19 – Carls 35 val ur rapporten, 1.0 på väg till App Store
+- u1–u8, m1–m4 (8d82dbd): väntrummet visar besvärets bild, dagens patienter, verktyg per nivå, «Nästa»/«Nytt!», diagnoskort, stegrad, meny och butik med skrollning.
+- Rekommenderat val: under undersökningen visas bara undersökningsverktygen och under behandlingen bara behandlingens, så att namnen får plats under varje verktyg på 15 språk.
+- a1, a6, a7 (5713904): djuret går in och hoppar upp på bordet, det nybyggda glider in med ett dammoln, nya patienter går in genom dörren och kön flyttar fram. a2–a5 fanns redan med u6/m4 (studsande resultat, diagnoskortet i rubriken, huvudskakning, konfetti och ny art).
+- p1 (7afef73, 5713904): Capacitor-skalet, guiden i 5 steg som går vidare på riktiga tryck, menyn (ljud, musik, språk, guiden, återställ köp, betygsätt, Fler spel, integritet), 15 språk, stats8, betygsfrågan och Fler spel. Guide, meny och rutor är ritade nya för Pixel Vet. Likhetskollen: 7 % mot pixel-zoo, 19 % mot pixel-heroes (gräns 30 %).
+- p2 + p5: köpen starter (1,99 USD: badkar, röntgen, 300 mynt) och allt (9,99 USD), plus myntpung (0,99) och myntkista (19,99) för prisstegen G3. Föräldrafråga (enkel addition) före varje köp. Rekommenderat val: USD-priserna motsvarar rapportens 19 kr och 99 kr.
+- p4 (delvis): dagens patienter med gåva och lokala notiser kl. 16 (dag 0/1, +3, +7) och egen fråga före iOS-frågan. Servernotiser (grundregel 5, pixelvet.8bitcat.io) finns inte i 1.0, och det säger jag till Carl.
+- Ljudet är syntljud och syntmusik i kod tills AI-ljud är godkänt. Game Center är inte med i 1.0.
+- App Privacy: Product Interaction, Device ID, Other Diagnostic Data och Purchase History, Analytics, inte kopplat (privacy-statistik.rb).
+- ASC: Games → Casual + Family, 4+, gratis, alla länder utom Kina, släpps efter godkännande.

@@ -387,7 +387,12 @@ export function ritaDjur(stilNamn, art, o = {}) {
       if (o.tvattat !== true && !klar.sar) D.fyll(sar.x - 3, sar.y + 7, 2.6, 2, 0xa83038);
     }
     for (let i = 0; i < Math.min(4, sydd); i++) { const s = stygn[i]; for (const [dx, dy] of [[0, -1], [0, 0], [0, 1], [-1, 0], [1, 0]]) D.F.px(s.x + dx, s.y + dy, 0x2a2440); }
-    if (klar.sar) { D.part(); F.clip = pa; D.cap(sar.x - 14, sar.y - 1, sar.x + 14, sar.y + 3, 6, 6, 0xf6f2e8, { flat: 0.4 }); F.clip = null; }
+    // a8: förbandet är en lindning runt låret – tre snedställda varv som bara syns på låret och följer dess form
+    if (klar.sar) {
+      const ex = lar ? CX + lx : sar.x, rx = lar ? lar[0] * 0.95 : 14, ry = 9;
+      const runt = (x, y) => pa(x, y) && ((x / k - ex) ** 2) / (rx * rx) + ((y / k - sar.y) ** 2) / (ry * ry) <= 1;
+      for (let i = -1; i <= 1; i++) { D.part(); F.clip = runt; D.cap(ex - rx - 2, sar.y + i * 5.5 + 3, ex + rx + 2, sar.y + i * 5.5 - 3, 2.9, 2.9, i === 0 ? 0xfbf8f0 : 0xece4d4, { flat: 0.3 }); F.clip = null; }
+    }
   }
   // fästing i pälsen ovanför ögat
   if (sjuk.fasting && !klar.fasting) {
