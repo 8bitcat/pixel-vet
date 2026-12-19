@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
-  "title": "Vårdavdelning, operationssal och djurpaketen",
-  "zip": "app-paket/pixelvet-1.0.4.zip",
-  "sha256": "df26aadd103170bac1bbf0c53fcb4f1dc9fec59ef1112f436096d56296274c3c"
+  "version": "1.0.5",
+  "title": "Servernotis efter två veckor",
+  "zip": "app-paket/pixelvet-1.0.5.zip",
+  "sha256": "160fde05fa6c473fd3a5ae84fdb05643bc81f01d3d221242b90b36990f572316"
 }
