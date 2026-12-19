@@ -1,0 +1,25 @@
+# Pixel Vet – servern: tar emot telefonernas pushkoder och skickar en «djuren saknar dig»-push till den som inte öppnat
+# spelet på två veckor (grundregel 15; de lokala notiserna tar dag 1, 3 och 7). Tar också emot App Store Server
+# Notifications på /asn. Gratisnivån: Worker + en SQLite-Durable Object + ett larm (ingen cron, kontots fem är slut).
+# Driftsätt: bash tools/server-deploy.sh  (första gången med --secrets). Kontraktet står överst i src/index.js.
+name = "pixelvet"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+routes = [{ pattern = "pixelvet.8bitcat.io", custom_domain = true }]
+
+[vars]
+TEAM_ID = "GYTVJ3CTBJ"
+TOPIC = "io.eightbitcat.pixelvet"
+APNS_KEY_ID = "LSUKCX663J"
+
+[triggers]
+crons = []
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]

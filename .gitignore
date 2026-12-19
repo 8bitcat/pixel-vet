@@ -13,3 +13,5 @@ shots/lang-*/
 shots/anim/
 app/store/film/bilder-*/
 app/store/film/remsa*.jpg
+.wrangler/
+server/.wrangler/

@@ -3,12 +3,17 @@
 // gånger i rad. Inga notiser 21–08, högst en per dag, och lov frågas med spelets egen ruta efter andra botade
 // patienten (inte vid start). Allt schemaläggs när appen går i bakgrunden och tas bort när den öppnas.
 // Läget sparas för sig (pixelvet.notis).
-import { T } from './text.js';
+// Servernotisen (grundregel 5 och 15): när spelaren sagt ja registreras också push, och pushkoden skickas till
+// pixelvet.8bitcat.io (server/) vid start och varje gång appen kommer fram. Servern skickar en «djuren saknar dig» efter
+// två veckor utan spel. Ingen kod utan ja, och inget konto eller namn.
+import { T, LANG } from './text.js';
 import { L, dagNu, DAG_MAL } from './spel.js';
 
 const KEY = 'pixelvet.notis';
 const plug = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.LocalNotifications || null : null; } catch { return null; } };
 const IDS = { dag: 601, back3: 603, back7: 607 };
+const SERVER = 'https://pixelvet.8bitcat.io';
+const PN = () => { try { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.PushNotifications || null : null; } catch { return null; } };
 const st8 = (h) => { try { window.stats8?.h(h); } catch { /* ingen statistik */ } };
 function read() { try { return { fragad: false, pa: false, rot: 0, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return { fragad: false, pa: false, rot: 0 }; } }
 export const N = read();
@@ -23,7 +28,17 @@ export async function svar(ja) {
   const P = plug(); if (!P) { N.pa = true; persist(); st8('notis_ja'); return true; }
   try { const r = await P.requestPermissions(); N.pa = r?.display === 'granted'; } catch { N.pa = false; }
   persist(); st8(N.pa ? 'notis_ja' : 'notis_nej');
+  if (N.pa) registreraPush();
   return N.pa;
+}
+// pushkoden till servern (sedd = nu), och registreringen hos Apple (ger händelsen 'registration' med koden)
+function beratta() {
+  if (!N.token || !N.pa) return;
+  try { fetch(SERVER + '/token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: N.token, lang: LANG, tz: new Date().getTimezoneOffset(), on: true }) }).catch(() => {}); } catch { /* utan nät */ }
+}
+async function registreraPush() {
+  const pn = PN(); if (!pn || !N.pa) return;
+  try { const r = await pn.requestPermissions(); if (r?.receive === 'granted') await pn.register(); } catch (e) { console.warn('push:', e?.message || e); }
 }
 const vid = (dagar, h) => { const d = new Date(); d.setDate(d.getDate() + dagar); d.setHours(h, 0, 0, 0); return d; };
 async function schemalagg() {
@@ -44,7 +59,13 @@ async function schemalagg() {
 export function startaNotiser() {
   const P = plug(); if (!P) return;
   try { P.addListener?.('localNotificationActionPerformed', () => st8('notis_oppnad')); } catch { /* ok */ }
+  const pn = PN();
+  if (pn) {
+    try { pn.addListener?.('registration', (t) => { if (t?.value) { N.token = t.value; persist(); beratta(); } }); } catch { /* ok */ }
+    try { pn.addListener?.('pushNotificationActionPerformed', () => st8('push_oppnad')); } catch { /* ok */ }
+    registreraPush();
+  }
   try { P.cancel({ notifications: Object.values(IDS).map((id) => ({ id })) }).catch(() => {}); } catch { /* ok */ }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) schemalagg(); else { try { P.cancel({ notifications: Object.values(IDS).map((id) => ({ id })) }).catch(() => {}); } catch { /* ok */ } } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) schemalagg(); else { beratta(); try { P.cancel({ notifications: Object.values(IDS).map((id) => ({ id })) }).catch(() => {}); } catch { /* ok */ } } });
   void L;
 }
