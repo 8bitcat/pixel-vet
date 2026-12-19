@@ -75,7 +75,7 @@ export const xpTill = (n) => 30 + (n - 1) * 25;
 const NYCKEL = 'pixelvet_v1';
 // tut = guidens steg (0 = början, 99 = klar), settV = verktyg spelaren har sett (annars «Nytt!»),
 // dag = dagens patienter { k: datum, n: botade i dag, gava: gåvan tagen }, sessions/days/firstAt för betyg och statistik
-export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {}, tut: 0, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1 }, dag: { k: '', n: 0, gava: false }, sessions: 0, days: [], firstAt: 0, dra: 0, nyttT: 0, album: {} };
+export const L = { mynt: 40, xp: 0, niva: 1, agt: {}, botade: 0, ko: [], nr: 0, stil: null, sett: {}, tut: 0, settV: { hand: 1, lupp: 1, klotang: 1, pincett: 1 }, dag: { k: '', n: 0, gava: false }, sessions: 0, days: [], firstAt: 0, dra: 0, nyttT: 0, album: {}, vet: null, vetAgt: {}, vetSett: 0 };
 export let nySpelare = false;
 export function ladda() {
   let rad = null, o = {}; try { rad = localStorage.getItem(NYCKEL); o = JSON.parse(rad || '{}') || {}; } catch {}
@@ -84,7 +84,7 @@ export function ladda() {
   // spelare från före guiden (sparning utan tut) har redan spelat: ingen guide, och verktygen de har räknas som sedda
   if (rad && o.tut === undefined) L.tut = 99;
   if (rad && !o.settV) { L.settV = {}; for (const v of VERKTYG) if (verktygOk(v)) L.settV[v] = 1; }
-  L.album ||= {};
+  L.album ||= {}; L.vetAgt ||= {};
   if (nySpelare) L.ko = [guidePatient()];
   fyllKo();
 }

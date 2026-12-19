@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'Échographe', sym_mage: '{namn} ne veut pas manger et a le ventre dur.', sym_valpar: '{namn} est fatigué et mange beaucoup.', dia_mage: 'A avalé une chaussette', dia_valpar: 'Attend des bébés', fy_mage1: 'Aïe ! Le ventre fait mal.', fy_mage2: 'Une chaussette dans le ventre !', fy_valp1: 'Plusieurs petits coeurs battent !', fy_valp2: 'Il y a des bébés dans le ventre !', st_mage1: 'Donne un remède pour faire sortir la chaussette', st_mage2: 'Donne à boire avec la seringue', st_valp: 'Donne des vitamines à la maman', sk_mage1: 'Remède', sk_mage2: 'Boire', sk_valp: 'Vitamines',
   // s6: skötsel efter behandlingen
   v_borste: 'Brosse', v_godis: 'Friandise', v_boll: 'Balle', rub_vard: 'Câlins', vard_rub: '{namn} est guéri ! Brosse, donne une friandise et joue.', vard_klar: 'Fini', vard_tack: '+{n} pièces pour les câlins',
+  // s7: garderoben
+  g_titel: 'Garde-robe', g_body: 'Corps', g_skin: 'Peau', g_hair: 'Coiffure', g_hcol: 'Cheveux', g_rock: 'Blouse', g_mossa: 'Bonnet', g_glas: 'Lunettes', klad_mig: 'Habille-moi !', g_mynt_saknas: 'Pas assez de pièces',
 };

@@ -3,6 +3,7 @@
 import './kit.js';
 import { ritaDjur, ritaRontgen, ARTER } from './djur.js';
 import { ritaRum } from './rum.js';
+import './figur.js';   // s7: veterinären (Drömgårdens figur)
 import * as U from './stil.js';
 import { L, ladda, spara, SJUK, VERKTYG, HALL, BUTIK, xpTill, fyllKo, ART_NIVA, verktygOk, UNDERSOK, VERKTYG_NIVA, dagNu, DAG_MAL, DAG_GAVA, guidePatient, nySpelare } from './spel.js';
 import { T, LANGS, LANG, setLang } from './text.js';
@@ -151,6 +152,7 @@ SC.vantrum = {
     const sw = Math.min(W - 70, 120), sx = Math.round((W - sw) / 2), sy = V.top + 26;
     U.panel(g, sx, sy, sw, 20, 'ram'); text(g, 'PIXEL VET', W / 2, sy + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
     dagensRad(sy + 24);
+    ritaVet(W / 2, golvY + 8);
     // patienterna: den första står stor framme, de andra väntar längre bak
     const btnY = H - V.bot - 34;
     const plats = [{ cx: W / 2, fy: btnY - 24, k: 0.5 }, { cx: W * 0.2, fy: golvY + 26, k: 0.28 }, { cx: W * 0.8, fy: golvY + 26, k: 0.28 }];
@@ -439,6 +441,48 @@ SC.undersok = {
     if (E.fas === 'skotsel' && E.sk.allaT && E.t - E.sk.allaT > 1.3 && !modal) oppnaResultat();
   },
 };
+// ---------- s7: veterinären och garderoben. Rock, mössa och glasögon köps med mynt; kropp, hud och hår är gratis ----------
+const ROCKAR = [[0, 0], [4, 60], [2, 60], [7, 60], [5, 80], [9, 80], [10, 200]];   // [färg, pris]
+const MOSSOR = [[3, 0, 0], [5, 0, 40], [9, 4, 50], [18, 7, 60], [19, 3, 60], [10, 1, 90], [25, 8, 80], [11, 2, 250]];   // [hatt, färg, pris]
+const GLAS = [[3, 0], [2, 40], [5, 60], [11, 100]];   // [sak, pris]
+const VET_START = { body: 1, skin: 1, hair: 4, hcol: 2, rock: 0, mossa: 0, glas: 0 };
+const KLAD = [['body', 2], ['skin', 5], ['hair', 22], ['hcol', 12], ['rock', ROCKAR.length, (i) => ROCKAR[i][1]], ['mossa', MOSSOR.length, (i) => MOSSOR[i][2]], ['glas', GLAS.length, (i) => GLAS[i][1]]];
+const vetNu = () => ({ ...VET_START, ...(L.vet || {}) });
+const vetLook = (v) => ({ body: v.body, skin: v.skin, hair: v.hair, hcol: v.hcol, hat: MOSSOR[v.mossa][0], hatc: MOSSOR[v.mossa][1], top: 17, tcol: ROCKAR[v.rock][0], bot: 4, bcol: 10, acc: GLAS[v.glas][0] });
+function agtKlad(rad, i) { const r = KLAD.find((k) => k[0] === rad); return !r[2] || !r[2](i) || !!L.vetAgt[rad + i]; }
+// figuren ritas i dubbel storlek; varannan punkt tas, i takt med figurens egna 2×2-block, så att 1 bildpunkt = 1 spelpunkt
+const VETC = new Map();
+function vetBild(v, anim = 'idle', fi = 0) {
+  const k = JSON.stringify(v) + anim + fi; let r = VETC.get(k); if (r) return r;
+  if (VETC.size > 80) VETC.clear();
+  const B = 128, big = document.createElement('canvas'); big.width = B; big.height = B; const bg = big.getContext('2d', { willReadFrequently: true });
+  window.FIGUR.rita(bg, vetLook(v), anim, 0, fi, 64, 116, 0);
+  const d = bg.getImageData(0, 0, B, B).data; let x0 = B, y0 = B;
+  for (let y = 0; y < B; y++) for (let x = 0; x < B; x++) if (d[(y * B + x) * 4 + 3] > 0) { if (x < x0) x0 = x; if (y < y0) y0 = y; }
+  const ox = x0 & 1, oy = y0 & 1, n = B >> 1, c = document.createElement('canvas'); c.width = n; c.height = n;
+  const cg = c.getContext('2d'), ut = cg.createImageData(n, n);
+  for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) { const s2 = ((y * 2 + oy) * B + x * 2 + ox) * 4, t = (y * n + x) * 4; for (let q = 0; q < 4; q++) ut.data[t + q] = d[s2 + q]; }
+  cg.putImageData(ut, 0, 0);
+  r = { c, fx: Math.round((64 - ox) / 2), fy: Math.round((116 - oy) / 2) }; VETC.set(k, r); return r;
+}
+function ritaVet(cx, fy) {
+  const vink = tid % 7 < 1.1, vb = vetBild(vetNu(), vink ? 'wave' : 'idle', Math.floor(tid * (vink ? 7 : 4)));
+  cx = Math.round(cx); fy = Math.round(fy);
+  g.fillStyle = 'rgba(30,26,20,0.26)'; for (let j = -1; j <= 1; j++) { const sw = j ? 6 : 8; g.fillRect(cx - sw, fy + j, sw * 2, 1); }
+  g.drawImage(vb.c, cx - vb.fx, fy - vb.fy);
+  // «Klä mig!» tills garderoben har öppnats en gång (från nivå 2, så att guiden får vara i fred)
+  if (!L.vetSett && L.tut >= 99) { const s2 = T('klad_mig'), bw = textW(s2) + 8, bx = Math.round(cx - bw / 2), by = fy - 50 - (Math.sin(tid * 4) > 0.6 ? 1 : 0); U.bubbla(g, bx, by, bw, 13, cx, by + 18); text(g, s2, bx + 4, by + 3, { color: K.ink }); }
+  hit(cx - 11, fy - 34, 22, 36, oppnaGarderob, 'vet'); RK.vet = { x: cx - 11, y: fy - 34, w: 22, h: 36 };
+}
+function oppnaGarderob() { modal = { typ: 'garderob', prov: vetNu(), t: 0 }; if (!L.vetSett) { L.vetSett = 1; spara(); } S.handelse('garderob_oppnad'); }
+function bytKlad(rad, d, n) { const M = modal; M.prov[rad] = (M.prov[rad] + d + n) % n; if (agtKlad(rad, M.prov[rad])) { L.vet = { ...vetNu(), [rad]: M.prov[rad] }; spara(); } }
+function kopKlad(rad, i, kost) {
+  if (L.mynt < kost) { partikel(V.W / 2, V.H / 2, 'text', 1, { text: T('g_mynt_saknas'), liv: 1.6, upp: 10 }); ljud.fel(); return; }
+  L.mynt -= kost; L.vetAgt[rad + i] = 1; L.vet = { ...vetNu(), [rad]: i }; spara();
+  ljud.klar(); konfetti(30); S.handelse('klad_kopt');
+}
+// det som bara provades tas av när garderoben stängs
+function stangGarderob() { modal = null; }
 // ---------- s6: skötsel efter behandlingen: borsta, ge godis och kasta bollen. Varje sak ger ett hjärta och 3 mynt ----------
 const SKOTSEL = ['borste', 'godis', 'boll'];
 function borjaSkotsel() { E.fas = 'skotsel'; E.verktyg = null; E.sk = { n: 0, bp: 0 }; E.idle = 0; S.handelse('skotsel_start'); }
@@ -502,6 +546,7 @@ function skotselLada(lay) {
 }
 // en pil åt vänster
 function pil(g2, x, y) { for (let i = 0; i < 4; i++) U.rect(g2, x - 3 + i, y - i, 1, i * 2 + 1, K.ink); U.rect(g2, x + 1, y - 1, 5, 3, K.ink); }
+function pilH(g2, x, y) { for (let i = 0; i < 4; i++) U.rect(g2, x + 3 - i, y - i, 1, i * 2 + 1, K.ink); U.rect(g2, x - 5, y - 1, 5, 3, K.ink); }
 function ring(x, y, f) {
   const n = 16; x = Math.round(x); y = Math.round(y);
   for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, px = Math.round(x + Math.cos(a) * 6), py = Math.round(y + Math.sin(a) * 6); U.rect(g, px - 1, py - 1, 3, 3, K.kontur); U.rect(g, px, py, 1, 1, i / n < f ? K.gul1 : K.pap3); }
@@ -790,6 +835,7 @@ const MOD = {
     rita() {
       const { W } = V, rader = [
         ['album', () => (modal = { typ: 'album' })],
+        ['g_titel', () => oppnaGarderob()],
         ['ljud', () => { INST.ljud = !INST.ljud; sparaInst(); }, INST.ljud ? T('pa') : T('av')],
         ['musik', () => { INST.musik = !INST.musik; sparaInst(); if (INST.musik) musikStart(); else musikStopp(); }, INST.musik ? T('pa') : T('av')],
         ['sprak', () => (modal = { typ: 'sprak' }), (LANGS.find((l) => l[0] === LANG) || LANGS[0])[1]],
@@ -807,6 +853,29 @@ const MOD = {
         text(g, varde ? varde + '  >' : '>', x + w - 12, ry + 8, { align: 'r', color: K.ink2 });
       });
       knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), () => (modal = null), { farg: 'orange' });
+    },
+  },
+  garderob: {
+    rita(dt) {
+      const { W } = V, M = modal; M.t = (M.t || 0) + dt;
+      const w = Math.min(W - 8, 188), rh = 24, h = 18 + 62 + KLAD.length * rh + 34, { x, y } = lamnaRuta(null, T('g_titel'), w, h);
+      // spegeln: veterinären i det som provas, och mynten
+      U.panel(g, x + 5, y + 18, w - 10, 58, 'pap');
+      const vink = M.t % 4 < 1.1, vb = vetBild(M.prov, vink ? 'wave' : 'idle', Math.floor(M.t * (vink ? 7 : 4)));
+      g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -1; j <= 1; j++) { const sw = j ? 6 : 8; g.fillRect(Math.round(W / 2 - sw), y + 70 + j, sw * 2, 1); }
+      g.drawImage(vb.c, Math.round(W / 2 - vb.fx), Math.round(y + 70 - vb.fy));
+      const mi = U.ikon('mynt'); g.drawImage(mi.c, x + 9, y + 22); text(g, String(L.mynt), x + 11 + mi.w, y + 26, { color: K.ink });
+      KLAD.forEach(([rad, n, pris], i) => {
+        const ry = y + 80 + i * rh, v = M.prov[rad], kost = pris ? pris(v) : 0, har = agtKlad(rad, v), ax = x + w - 73;
+        U.panel(g, x + 5, ry, w - 10, rh - 2, 'pap');
+        bryt(T('g_' + rad), ax - x - (har ? 14 : 58)).slice(0, 2).forEach((r, j, all) => text(g, r, x + 9, ry + (all.length > 1 ? 3 : 7) + j * 8, { color: K.ink }));
+        knapp(ax, ry + 1, 20, 20, '', () => bytKlad(rad, -1, n), { farg: 'pap', id: 'g_' + rad + '_v' }); pil(g, ax + 10, ry + 11);
+        text(g, (v + 1) + '/' + n, ax + 34, ry + 7, { align: 'c', color: K.ink2 });
+        knapp(ax + 48, ry + 1, 20, 20, '', () => bytKlad(rad, 1, n), { farg: 'pap', id: 'g_' + rad + '_h' }); pilH(g, ax + 58, ry + 11);
+        if (!har) knapp(ax - 46, ry + 1, 44, 20, String(kost), () => kopKlad(rad, v, kost), { farg: L.mynt >= kost ? 'gron' : 'pap', ikon: 'mynt', id: 'g_kop_' + rad });
+        else if (kost) text(g, '✓', ax - 9, ry + 7, { color: K.gras4 });
+      });
+      knapp(x + 10, y + h - 30, w - 20, 24, T('stang'), stangGarderob, { farg: 'orange', id: 'g_stang' });
     },
   },
   album: {

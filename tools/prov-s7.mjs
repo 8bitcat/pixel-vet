@@ -1,0 +1,22 @@
+// s7: veterinären i väntrummet och garderoben → shots/s7/*.png
+import { chromium } from 'file:///D:/GamesProjects/pixel-heroes/node_modules/playwright/index.mjs';
+import { startServer } from './serve.mjs';
+import fs from 'node:fs';
+const PORT = +(process.env.PORT || 8974), LANG = process.env.LANG2 || 'sv'; const srv = await startServer(PORT);
+fs.mkdirSync('shots/s7', { recursive: true });
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, bypassCSP: true });
+const fel = []; p.on('pageerror', (e) => fel.push(String(e))); p.on('console', (m) => m.type() === 'error' && fel.push(m.text()));
+await p.addInitScript(() => { localStorage.setItem('pixelvet_v1', JSON.stringify({ mynt: 150, xp: 0, niva: 3, agt: { matta: 1 }, botade: 5, ko: [], nr: 9, tut: 99, settV: {}, sessions: 3 })); localStorage.setItem('pixelvet.notis', '{"fragad":true}'); });
+await p.goto(`http://127.0.0.1:${PORT}/index.html?lang=${LANG}&notch`); await p.waitForTimeout(1200);
+const V = await p.evaluate(() => ({ ...window.__pv.V })), f = 390 / V.W;
+const tryck = async (id) => { const r = (await p.evaluate(() => window.__pv.RK()))[id]; if (!r) throw new Error('saknas ' + id); await p.mouse.click((r.x + r.w / 2) * f, (r.y + r.h / 2) * f); await p.waitForTimeout(150); };
+await p.screenshot({ path: `shots/s7/1-vantrum-${LANG}.png` });
+await tryck('vet'); await p.waitForTimeout(500); await p.screenshot({ path: `shots/s7/2-garderob-${LANG}.png` });
+await tryck('g_mossa_h'); await tryck('g_mossa_h'); await tryck('g_mossa_h'); await tryck('g_glas_h'); await p.waitForTimeout(300);
+await p.screenshot({ path: `shots/s7/3-prova-${LANG}.png` });
+await tryck('g_kop_mossa'); await tryck('g_rock_h'); await tryck('g_kop_rock'); await tryck('g_body_h'); await tryck('g_skin_h'); await tryck('g_skin_h');
+await p.waitForTimeout(400); await p.screenshot({ path: `shots/s7/4-kopt-${LANG}.png` });
+console.log('läge', JSON.stringify(await p.evaluate(() => ({ mynt: window.__pv.L.mynt, vet: window.__pv.L.vet, agt: window.__pv.L.vetAgt }))));
+await tryck('g_stang'); await p.waitForTimeout(400); await p.screenshot({ path: `shots/s7/5-efter-${LANG}.png` });
+console.log('fel:', fel.length ? fel : 'inga');
+await b.close(); srv.close();

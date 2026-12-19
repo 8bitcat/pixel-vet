@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'Echo', sym_mage: '{namn} wil niet eten en de buik is hard.', sym_valpar: '{namn} is moe en eet extra veel.', dia_mage: 'Heeft een sok ingeslikt', dia_valpar: 'Krijgt jongen', fy_mage1: 'Au! De buik doet pijn.', fy_mage2: 'Er zit een sok in de buik!', fy_valp1: 'Er kloppen kleine hartjes!', fy_valp2: 'Er zitten jongen in de buik!', st_mage1: 'Geef medicijn zodat de sok eruit komt', st_mage2: 'Geef vocht met de spuit', st_valp: 'Geef de moeder vitamines', sk_mage1: 'Medicijn', sk_mage2: 'Vocht', sk_valp: 'Vitamine',
   // s6: skötsel efter behandlingen
   v_borste: 'Borstel', v_godis: 'Snoepje', v_boll: 'Bal', rub_vard: 'Knuffelen', vard_rub: '{namn} is beter! Borstel, geef een snoepje en speel.', vard_klar: 'Klaar', vard_tack: '+{n} munten voor de liefde',
+  // s7: garderoben
+  g_titel: 'Kledingkast', g_body: 'Lichaam', g_skin: 'Huid', g_hair: 'Kapsel', g_hcol: 'Haarkleur', g_rock: 'Jas', g_mossa: 'Muts', g_glas: 'Bril', klad_mig: 'Kleed me aan!', g_mynt_saknas: 'Te weinig munten',
 };

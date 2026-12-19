@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'Ultralyd', sym_mage: '{namn} vil ikke spise og magen er hard.', sym_valpar: '{namn} er sliten og spiser ekstra mye.', dia_mage: 'Har spist en sokk', dia_valpar: 'Venter unger', fy_mage1: 'Au! Det gjør vondt i magen.', fy_mage2: 'Den har spist en sokk!', fy_valp1: 'Flere små hjerter slår!', fy_valp2: 'Det er unger i magen!', st_mage1: 'Gi medisin så sokken kommer ut', st_mage2: 'Gi væske med sprøyten', st_valp: 'Gi vitaminer til mammaen', sk_mage1: 'Medisin', sk_mage2: 'Væske', sk_valp: 'Vitamin',
   // s6: skötsel efter behandlingen
   v_borste: 'Børste', v_godis: 'Godbit', v_boll: 'Ball', rub_vard: 'Gi kos', vard_rub: '{namn} er frisk! Børst, gi en godbit og lek.', vard_klar: 'Ferdig', vard_tack: '+{n} mynter for kosen',
+  // s7: garderoben
+  g_titel: 'Garderobe', g_body: 'Kropp', g_skin: 'Hud', g_hair: 'Frisyre', g_hcol: 'Hårfarge', g_rock: 'Frakk', g_mossa: 'Lue', g_glas: 'Briller', klad_mig: 'Kle på meg!', g_mynt_saknas: 'For få mynter',
 };

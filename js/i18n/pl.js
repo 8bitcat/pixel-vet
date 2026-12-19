@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'USG', sym_mage: '{namn} nie chce jeść i ma twardy brzuch.', sym_valpar: '{namn} jest zmęczony i dużo je.', dia_mage: 'Połknął skarpetkę', dia_valpar: 'Spodziewa się młodych', fy_mage1: 'Au! Brzuch boli.', fy_mage2: 'Połknął skarpetkę!', fy_valp1: 'Bije kilka małych serduszek!', fy_valp2: 'W brzuchu są maluchy!', st_mage1: 'Podaj lek, żeby skarpetka wyszła', st_mage2: 'Podaj płyn strzykawką', st_valp: 'Podaj mamie witaminy', sk_mage1: 'Lek', sk_mage2: 'Płyn', sk_valp: 'Witaminy',
   // s6: skötsel efter behandlingen
   v_borste: 'Szczotka', v_godis: 'Smakołyk', v_boll: 'Piłka', rub_vard: 'Daj miłość', vard_rub: '{namn} jest zdrowy! Wyczesz, daj smakołyk i pobaw się.', vard_klar: 'Gotowe', vard_tack: '+{n} monet za miłość',
+  // s7: garderoben
+  g_titel: 'Szafa', g_body: 'Ciało', g_skin: 'Skóra', g_hair: 'Fryzura', g_hcol: 'Kolor włosów', g_rock: 'Fartuch', g_mossa: 'Czapka', g_glas: 'Okulary', klad_mig: 'Ubierz mnie!', g_mynt_saknas: 'Za mało monet',
 };

@@ -30,6 +30,7 @@ const SV = {
   bu_badkar: 'Badkar – tvätta leriga djur', bu_rontgen: 'Röntgen – hitta brutna ben', bu_matta: 'Mjuk matta', bu_soffa: 'Soffa för ägarna', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultraljud – se in i magen',
   // arter
   a_hund: 'hund', a_katt: 'katt', a_kanin: 'kanin', a_marsvin: 'marsvin', a_gris: 'minigris', a_lamm: 'lamm', a_rav: 'räv',
+  g_titel: 'Garderob', g_body: 'Kropp', g_skin: 'Hud', g_hair: 'Frisyr', g_hcol: 'Hårfärg', g_rock: 'Rock', g_mossa: 'Mössa', g_glas: 'Glasögon', klad_mig: 'Klä mig!', g_mynt_saknas: 'För få mynt',
   v_borste: 'Borste', v_godis: 'Godis', v_boll: 'Boll', rub_vard: 'Ge kärlek', vard_rub: '{namn} är frisk! Borsta, ge godis och lek.', vard_klar: 'Klar', vard_tack: '+{n} mynt för kärleken',
   v_ultraljud: 'Ultraljud', sym_mage: '{namn} vill inte äta och magen är hård.', sym_valpar: '{namn} är trött och äter extra mycket.', dia_mage: 'Har ätit en strumpa', dia_valpar: 'Väntar valpar', fy_mage1: 'Aj! Det gör ont i magen.', fy_mage2: 'Den har ätit en strumpa!', fy_valp1: 'Flera små hjärtan slår!', fy_valp2: 'Det är valpar i magen!', st_mage1: 'Ge medicin så strumpan kommer ut', st_mage2: 'Ge vätska med sprutan', st_valp: 'Ge vitaminer till mamman', sk_mage1: 'Medicin', sk_mage2: 'Vätska', sk_valp: 'Vitamin',
   album: 'Djuralbum', album_ny: 'Nytt kort i albumet!', album_antal: '{n} av {m} djur',
@@ -78,6 +79,7 @@ const EN = {
   v_forband: 'Bandage', v_gips: 'Cast', v_schampo: 'Shampoo', v_dusch: 'Shower', v_handduk: 'Towel',
   bu_badkar: 'Bathtub – wash muddy pets', bu_rontgen: 'X-ray – find broken bones', bu_matta: 'Soft rug', bu_soffa: 'Sofa for owners', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultrasound – look inside the tummy',
   a_hund: 'dog', a_katt: 'cat', a_kanin: 'bunny', a_marsvin: 'guinea pig', a_gris: 'mini pig', a_lamm: 'lamb', a_rav: 'fox',
+  g_titel: 'Wardrobe', g_body: 'Body', g_skin: 'Skin', g_hair: 'Hair', g_hcol: 'Hair colour', g_rock: 'Coat', g_mossa: 'Hat', g_glas: 'Glasses', klad_mig: 'Dress me!', g_mynt_saknas: 'Not enough coins',
   v_borste: 'Brush', v_godis: 'Treat', v_boll: 'Ball', rub_vard: 'Give love', vard_rub: '{namn} is healthy! Brush, give a treat and play.', vard_klar: 'Done', vard_tack: '+{n} coins for the love',
   v_ultraljud: 'Ultrasound', sym_mage: '{namn} will not eat and the tummy is hard.', sym_valpar: '{namn} is tired and eats extra much.', dia_mage: 'Swallowed a sock', dia_valpar: 'Expecting babies', fy_mage1: 'Ouch! The tummy hurts.', fy_mage2: 'It swallowed a sock!', fy_valp1: 'Several tiny hearts are beating!', fy_valp2: 'There are babies in the tummy!', st_mage1: 'Give medicine so the sock comes out', st_mage2: 'Give fluids with the syringe', st_valp: 'Give vitamins to the mom', sk_mage1: 'Medicine', sk_mage2: 'Fluids', sk_valp: 'Vitamins',
   album: 'Animal album', album_ny: 'New card in your album!', album_antal: '{n} of {m} animals',

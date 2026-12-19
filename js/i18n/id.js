@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'USG', sym_mage: '{namn} tidak mau makan dan perutnya keras.', sym_valpar: '{namn} lelah dan makan banyak sekali.', dia_mage: 'Menelan kaus kaki', dia_valpar: 'Hamil', fy_mage1: 'Aduh! Perutnya sakit.', fy_mage2: 'Dia menelan kaus kaki!', fy_valp1: 'Ada beberapa jantung kecil berdetak!', fy_valp2: 'Ada bayi di dalam perut!', st_mage1: 'Beri obat agar kaus kakinya keluar', st_mage2: 'Beri cairan dengan suntikan', st_valp: 'Beri vitamin untuk induknya', sk_mage1: 'Obat', sk_mage2: 'Cairan', sk_valp: 'Vitamin',
   // s6: skötsel efter behandlingen
   v_borste: 'Sikat', v_godis: 'Camilan', v_boll: 'Bola', rub_vard: 'Beri kasih', vard_rub: '{namn} sudah sehat! Sikat, beri camilan, lalu main.', vard_klar: 'Selesai', vard_tack: '+{n} koin untuk kasih sayang',
+  // s7: garderoben
+  g_titel: 'Lemari', g_body: 'Tubuh', g_skin: 'Kulit', g_hair: 'Rambut', g_hcol: 'Warna rambut', g_rock: 'Jas', g_mossa: 'Topi', g_glas: 'Kacamata', klad_mig: 'Dandani aku!', g_mynt_saknas: 'Koin kurang',
 };

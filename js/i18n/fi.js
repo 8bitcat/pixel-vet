@@ -47,4 +47,6 @@ export default {
   v_ultraljud: 'Ultraääni', sym_mage: '{namn} ei syö ja vatsa on kova.', sym_valpar: '{namn} on väsynyt ja syö tosi paljon.', dia_mage: 'Nielaissut sukan', dia_valpar: 'Odottaa poikasia', fy_mage1: 'Auts! Vatsaan sattuu.', fy_mage2: 'Se on nielaissut sukan!', fy_valp1: 'Monta pientä sydäntä lyö!', fy_valp2: 'Vatsassa on poikasia!', st_mage1: 'Anna lääkettä, niin sukka tulee ulos', st_mage2: 'Anna nestettä ruiskulla', st_valp: 'Anna emolle vitamiineja', sk_mage1: 'Lääke', sk_mage2: 'Neste', sk_valp: 'Vitamiini',
   // s6: skötsel efter behandlingen
   v_borste: 'Harja', v_godis: 'Herkku', v_boll: 'Pallo', rub_vard: 'Hellittele', vard_rub: '{namn} on terve! Harjaa, anna herkku ja leiki.', vard_klar: 'Valmis', vard_tack: '+{n} kolikkoa hellyydestä',
+  // s7: garderoben
+  g_titel: 'Vaatekaappi', g_body: 'Vartalo', g_skin: 'Iho', g_hair: 'Kampaus', g_hcol: 'Hiusväri', g_rock: 'Takki', g_mossa: 'Pipo', g_glas: 'Lasit', klad_mig: 'Pue minut!', g_mynt_saknas: 'Liian vähän kolikoita',
 };
