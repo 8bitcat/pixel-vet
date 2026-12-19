@@ -39,4 +39,6 @@ export default {
   n_fraga: 'Quer um lembrete quando novos pacientes estiverem esperando?', n_ja: 'Sim, quero', n_nej: 'Agora não',
   n_1: 'Novos pacientes esperam na sala de espera!', n_2: 'Um filhote está com a pata dolorida. Pode ajudar?', n_3: 'Os pacientes de hoje chegaram. Cure cinco e ganhe um presente!',
   n_4: 'Tem fila na clínica hoje.', n_5: 'Alguém rolou na lama de novo. Hora do banho?', n_6: 'Os animais estão com saudade do doutor.',
+  // s1: nya arter och besvär
+  a_hamster: 'hamster', a_igelkott: 'ouriço', a_papegoja: 'papagaio', a_fol: 'potro', a_skoldpadda: 'tartaruga', sym_nabb: '{namn} não consegue comer as sementes direito.', sym_skal: '{namn} caiu de uma pedra.', sym_taggar: '{namn} tenta alcançar algo nas costas.', dia_nabb: 'Bico comprido demais', dia_skal: 'Casco rachado', dia_taggar: 'Folha nos espinhos', fy_nabb: 'O bico cresceu demais!', fy_skal1: 'Ai! O casco está doendo.', fy_skal2: 'Uma rachadura no casco!', fy_taggar: 'Uma folha ficou presa!', st_nabb: 'Lixe o bico', st_taggar: 'Pegue a folha e puxe', st_skal1: 'Limpe a rachadura', st_skal2: 'Passe pomada na rachadura', sk_nabb: 'Lixar', sk_taggar: 'Puxar', sk_skal1: 'Limpar', sk_skal2: 'Pomada', v_fil: 'Lixa',
 };

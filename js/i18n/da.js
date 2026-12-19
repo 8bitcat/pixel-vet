@@ -39,4 +39,6 @@ export default {
   n_fraga: 'Vil du have en påmindelse, når nye patienter venter?', n_ja: 'Ja tak', n_nej: 'Ikke nu',
   n_1: 'Nye patienter venter i venteværelset!', n_2: 'En hvalp har ondt i poten. Kan du hjælpe?', n_3: 'Dagens patienter er kommet. Helbred fem og få en gave!',
   n_4: 'Der er kø i klinikken i dag.', n_5: 'Nogen har rullet sig i mudderet igen. Tid til et bad?', n_6: 'Dyrene savner deres doktor.',
+  // s1: nya arter och besvär
+  a_hamster: 'hamster', a_igelkott: 'pindsvin', a_papegoja: 'papegøje', a_fol: 'føl', a_skoldpadda: 'skildpadde', sym_nabb: '{namn} kan ikke spise frøene ordentligt.', sym_skal: '{namn} faldt ned fra en sten.', sym_taggar: '{namn} prøver at nå noget på ryggen.', dia_nabb: 'For langt næb', dia_skal: 'Revne i skjoldet', dia_taggar: 'Blad i piggene', fy_nabb: 'Næbbet er vokset for langt!', fy_skal1: 'Av! Det gør ondt i skjoldet.', fy_skal2: 'En revne i skjoldet!', fy_taggar: 'Et blad sidder fast!', st_nabb: 'Fil næbbet kortere', st_taggar: 'Tag fat i bladet og træk det ud', st_skal1: 'Vask revnen', st_skal2: 'Smør revnen ind', sk_nabb: 'Fil', sk_taggar: 'Træk ud', sk_skal1: 'Vask', sk_skal2: 'Smør', v_fil: 'Fil',
 };

@@ -39,4 +39,6 @@ export default {
   n_fraga: 'Chcesz przypomnienie, gdy czekają nowi pacjenci?', n_ja: 'Tak, chętnie', n_nej: 'Nie teraz',
   n_1: 'Nowi pacjenci czekają w poczekalni!', n_2: 'Szczeniak ma obolałą łapę. Pomożesz?', n_3: 'Dzisiejsi pacjenci już są. Wylecz pięciu i zdobądź prezent!',
   n_4: 'Dziś w klinice jest kolejka.', n_5: 'Ktoś znowu wytarzał się w błocie. Czas na kąpiel?', n_6: 'Zwierzaki tęsknią za swoim doktorem.',
+  // s1: nya arter och besvär
+  a_hamster: 'chomik', a_igelkott: 'jeż', a_papegoja: 'papuga', a_fol: 'źrebak', a_skoldpadda: 'żółw', sym_nabb: '{namn} nie może dobrze jeść ziaren.', sym_skal: '{namn} spadł z kamienia.', sym_taggar: '{namn} próbuje sięgnąć czegoś na plecach.', dia_nabb: 'Za długi dziób', dia_skal: 'Pęknięta skorupa', dia_taggar: 'Liść w kolcach', fy_nabb: 'Dziób za bardzo urósł!', fy_skal1: 'Au! Skorupa boli.', fy_skal2: 'Pęknięcie w skorupie!', fy_taggar: 'Liść utknął!', st_nabb: 'Spiłuj dziób', st_taggar: 'Chwyć liść i wyciągnij go', st_skal1: 'Umyj pęknięcie', st_skal2: 'Posmaruj pęknięcie maścią', sk_nabb: 'Piłuj', sk_taggar: 'Wyciągnij', sk_skal1: 'Umyj', sk_skal2: 'Maść', v_fil: 'Pilnik',
 };

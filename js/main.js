@@ -391,7 +391,7 @@ SC.undersok = {
       const x = Math.round(P.x), y = Math.round(P.y), dx = P.x - E.greppat.x, dy = P.y - E.greppat.y, f = Math.min(1, Math.hypot(dx, dy) / 24);
       for (let i = 1; i < 5; i++) U.rect(g, Math.round(E.greppat.x + (dx * i) / 5), Math.round(E.greppat.y + (dy * i) / 5), 1, 1, f > 0.7 ? K.gras1 : K.gul0);
       const gung = Math.round(Math.sin(E.t * 30) * (1 - f));
-      if (st.sjuk === 'tagg') { U.rect(g, x - 1 + gung, y + 2, 2, 6, '#7a5a2c'); U.rect(g, x - 1 + gung, y + 2, 1, 6, '#a07c48'); } else { U.rect(g, x - 2 + gung, y + 2, 5, 4, '#5a4a50'); U.rect(g, x - 1 + gung, y + 2, 2, 1, '#8a7a80'); }
+      if (st.sjuk === 'taggar') { U.rect(g, x - 3 + gung, y + 2, 6, 3, '#7ab840'); U.rect(g, x - 2 + gung, y + 1, 4, 1, '#a8d870'); U.rect(g, x - 2 + gung, y + 5, 4, 1, '#4a7a28'); } else if (st.sjuk === 'tagg') { U.rect(g, x - 1 + gung, y + 2, 2, 6, '#7a5a2c'); U.rect(g, x - 1 + gung, y + 2, 1, 6, '#a07c48'); } else { U.rect(g, x - 2 + gung, y + 2, 5, 4, '#5a4a50'); U.rect(g, x - 1 + gung, y + 2, 2, 1, '#8a7a80'); }
     }
     // verktyget vid fingret
     if (P.ned && !nedTraff && E.verktyg && E.verktyg !== 'rontgen' && E.verktyg !== 'lupp' && iDjurytan(P.x, P.y)) { const ik = U.ikon(E.verktyg); g.drawImage(ik.c, Math.round(P.x - ik.w / 2), Math.round(P.y - ik.h - 4)); }

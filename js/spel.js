@@ -23,15 +23,22 @@ export const SJUK = {
     steg: [{ v: 'schampo', typ: 'gnid', del: 'kropp', mangd: 1.4, text: 'st_schampo' }, { v: 'dusch', typ: 'gnid', del: 'kropp', mangd: 1.1, text: 'st_dusch' }, { v: 'handduk', typ: 'gnid', del: 'kropp', mangd: 0.9, text: 'st_handduk' }] },
   benbrott: { niva: 2, maskin: 'rontgen', pris: 55, ledtradar: [{ v: 'hand', del: ['framben', 'tass_fram'], fynd: 'fy_ben1', ont: 1 }, { v: 'rontgen', del: ['framben'], fynd: 'fy_ben2', hall: 1.1 }],
     steg: [{ v: 'spruta', typ: 'hall', del: 'framben', tid: 1, text: 'st_bedov' }, { v: 'gips', typ: 'gnid', del: 'framben', mangd: 1, text: 'st_gips' }] },
+  // s1: besvär som bara en art får (art)
+  nabb: { niva: 6, art: 'papegoja', pris: 44, ledtradar: [{ v: 'lupp', del: ['mun', 'huvud'], fynd: 'fy_nabb' }],
+    steg: [{ v: 'fil', typ: 'gnid', del: 'mun', mangd: 0.7, text: 'st_nabb' }] },
+  taggar: { niva: 6, art: 'igelkott', pris: 40, ledtradar: [{ v: 'lupp', del: ['rygg', 'kropp', 'nacke'], fynd: 'fy_taggar' }],
+    steg: [{ v: 'pincett', typ: 'dra', del: 'rygg', text: 'st_taggar' }, { v: 'salva', typ: 'gnid', del: 'rygg', mangd: 0.4, text: 'st_salva' }] },
+  skal: { niva: 7, art: 'skoldpadda', pris: 48, ledtradar: [{ v: 'hand', del: ['rygg', 'kropp', 'sida'], fynd: 'fy_skal1', ont: 1 }, { v: 'lupp', del: ['rygg', 'sida'], fynd: 'fy_skal2' }],
+    steg: [{ v: 'sprit', typ: 'gnid', del: 'rygg', mangd: 0.5, text: 'st_skal1' }, { v: 'salva', typ: 'gnid', del: 'rygg', mangd: 0.8, text: 'st_skal2' }] },
 };
 
 // verktygslådan i den ordning den visas
-export const VERKTYG = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'klotang', 'pincett', 'fastingtang', 'salva', 'sprit', 'bomull', 'droppar', 'medicin', 'spruta', 'nal', 'forband', 'gips', 'schampo', 'dusch', 'handduk'];
+export const VERKTYG = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'klotang', 'pincett', 'fastingtang', 'salva', 'sprit', 'bomull', 'droppar', 'medicin', 'spruta', 'nal', 'forband', 'fil', 'gips', 'schampo', 'dusch', 'handduk'];
 // verktyg som kräver en maskin
 export const VERKTYG_KRAV = { rontgen: 'rontgen', gips: 'rontgen', schampo: 'badkar', dusch: 'badkar', handduk: 'badkar' };
 // verktygen öppnas per nivå (apprapporten u2: första patienten har fyra verktyg, sedan kommer ett nytt i taget).
 // Salvan kommer efter första botade patienten, så att «Nytt!» syns redan andra gången.
-export const VERKTYG_NIVA = { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1, fastingtang: 2, sprit: 2, spruta: 2, otoskop: 3, bomull: 3, droppar: 3, stetoskop: 4, termometer: 4, medicin: 4, nal: 5, forband: 5 };
+export const VERKTYG_NIVA = { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1, fastingtang: 2, sprit: 2, spruta: 2, otoskop: 3, bomull: 3, droppar: 3, stetoskop: 4, termometer: 4, medicin: 4, nal: 5, forband: 5, fil: 6 };
 // verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
 export const UNDERSOK = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen'];
 export function verktygOk(v) {
@@ -44,7 +51,7 @@ export const sjukVerktyg = (k) => [...SJUK[k].ledtradar.map((l) => l.v), ...SJUK
 // hålltid vid undersökning
 export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0 };
 
-export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, lamm: 4, rav: 5 };
+export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, hamster: 3, lamm: 4, rav: 5, igelkott: 6, papegoja: 6, fol: 7, skoldpadda: 7 };
 export const NAMN = ['Bella', 'Sigge', 'Molly', 'Lufsen', 'Nala', 'Pricken', 'Doris', 'Kexet', 'Milo', 'Tussan', 'Bamse', 'Luna', 'Ozzy', 'Fia', 'Morris', 'Elsa', 'Pelle', 'Smulan', 'Rocky', 'Ville', 'Saga', 'Nisse', 'Ronja', 'Bosse', 'Kanel', 'Muffin', 'Toffee', 'Pippi', 'Leo', 'Majken'];
 
 // butiken: maskiner öppnar nya fall, inredning gör väntrummet finare och ger fler stjärnor
@@ -87,15 +94,19 @@ const slump = (a) => a[Math.floor(Math.random() * a.length)];
 export function tillgangligaSjuk() { return Object.entries(SJUK).filter(([k, s]) => s.niva <= L.niva && (!s.maskin || L.agt[s.maskin]) && sjukVerktyg(k).every(verktygOk)).map(([k]) => k); }
 export function nyttFall() {
   const arter = Object.keys(ARTER).filter((a) => (ART_NIVA[a] || 1) <= L.niva);
-  const art = slump(arter), pool = tillgangligaSjuk();
+  const art = slump(arter), utan = ARTER[art].utan || [];
+  const pool = tillgangligaSjuk().filter((s) => (!SJUK[s].art || SJUK[s].art === art) && !utan.includes(s));
   // svårare fall ju högre nivå: fler sjukdomar på samma djur
   let n = 1; if (L.niva >= 4 && Math.random() < 0.35) n = 2; if (L.niva >= 7 && Math.random() < 0.3) n = 3;
   // nya saker först: en sjukdom som aldrig setts kommer gärna direkt
   const nya = pool.filter((s) => !L.sett[s]);
   const sjuk = [];
-  if (nya.length) sjuk.push(nya[0]);
+  // arter med ett eget besvär (s1) kommer oftast med just det
+  const egen = pool.filter((s) => SJUK[s].art === art);
+  if (egen.length && (Math.random() < 0.6 || !L.sett[egen[0]])) sjuk.push(egen[0]);
+  else if (nya.length) sjuk.push(nya[0]);
   while (sjuk.length < n && sjuk.length < pool.length) { const s = slump(pool); if (!sjuk.includes(s)) sjuk.push(s); }
-  if (!sjuk.length) sjuk.push('klor');
+  if (!sjuk.length) sjuk.push(utan.includes('klor') ? 'tagg' : 'klor');
   L.nr++;
   const upptagna = new Set((L.ko || []).map((f) => f.namn)), lediga = NAMN.filter((n) => !upptagna.has(n));   // aldrig två med samma namn i kön
   return { id: L.nr, art, namn: slump(lediga.length ? lediga : NAMN), sjuk };

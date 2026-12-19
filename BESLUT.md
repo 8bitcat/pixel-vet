@@ -87,3 +87,6 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - Ljudet är syntljud och syntmusik i kod tills AI-ljud är godkänt. Game Center är inte med i 1.0.
 - App Privacy: Product Interaction, Device ID, Other Diagnostic Data och Purchase History, Analytics, inte kopplat (privacy-statistik.rb).
 - ASC: Games → Casual + Family, 4+, gratis, alla länder utom Kina, släpps efter godkännande.
+- a8: förbandet är tre snedställda varv som bara syns på låret (provbild shots/a8.png).
+- s1: fem nya arter i samma sittande stil: hamster (nivå 3), igelkott och papegoja (6), föl och sköldpadda (7). Egna besvär: papegojans för långa näbb (nytt verktyg Fil, nivå 6), igelkottens löv i taggarna (pincett + salva) och sköldpaddans spricka i skalet (sprit + salva). En art med eget besvär får det i 60 % av fallen; föl får inga klor-fall (hovar), papegoja och sköldpadda inga öron-, fästing- eller lerfall. Texter på 15 språk. Provspelat: tools/prov-s1.mjs, shots/arter.png.
+- s3: dagens patienter med gåva och notisen kl. 16 fanns redan (u1/p4), så punkten räknas som klar.

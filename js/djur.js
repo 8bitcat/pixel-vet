@@ -34,6 +34,22 @@ export const ARTER = {
   rav: { fur: 0xe8803a, ljus: 0xfff6ec, inre: 0xfff0e4, iris: 0xb07a20, nosfarg: 0x2e2226, morkt: 0x4a2c24,
     huvud: [46, 38], kropp: [29, 42], lar: [22, 23], ben: [6.5, 6], fot: [9, 5],
     oron: 'rav', svans: 'rav', nos: 'rav', bringa: true, vitaKinder: true, strumpor: true, tofsar: true },
+  // s1: fem nya arter (apprapporten 19 dec)
+  hamster: { fur: 0xe0a050, ljus: 0xfff6ea, inre: 0xf0a8a0, iris: 0x2a1c1e, nosfarg: 0xe88a98,
+    huvud: [40, 35], kropp: [44, 36], lar: null, ben: [4, 4], fot: [6, 4], hals: 14,
+    oron: 'rund', svans: null, nos: 'katt', morrhar: true, kindpasar: true, bringa: true },
+  igelkott: { fur: 0xe8c8a0, ljus: 0xfff0dc, inre: 0xe8a0a0, iris: 0x2a1c1e, nosfarg: 0x2e2226,
+    huvud: [36, 32], kropp: [42, 36], lar: null, ben: [4, 4], fot: [7, 4], hals: 12,
+    oron: 'rund', svans: null, nos: 'rav', taggar: 0x6a4a3a, bringa: true, utan: ['fasting'] },
+  papegoja: { fur: 0x4cb848, ljus: 0xf6d050, inre: 0xe8a0a0, iris: 0x2a1c1e, nosfarg: 0x3a3a3a,
+    huvud: [36, 34], kropp: [32, 44], lar: null, ben: [3, 3], fot: [7, 3.5], hals: 6, tassfarg: 0x9a8a90,
+    oron: null, svans: 'fagel', nos: 'nabb', vingar: 0x3a8ad8, topp: 0xe84a4a, bringa: true, utan: ['ora', 'fasting', 'smuts', 'benbrott'] },
+  fol: { fur: 0xa86a3a, ljus: 0xfff0dc, inre: 0xe8a090, iris: 0x3a2218, nosfarg: 0x3a2828, morkt: 0x4a2c24,
+    huvud: [38, 44], kropp: [30, 44], lar: [22, 24], ben: [7, 6.5], fot: [8, 5],
+    oron: 'spets', svans: 'hast', nos: 'hast', man: true, bles: true, klovar: true, utan: ['klor'] },
+  skoldpadda: { fur: 0x8cc06a, ljus: 0xe8d890, inre: 0xe8a0a0, iris: 0x2a1c1e, nosfarg: 0x4a6a3a,
+    huvud: [33, 29], kropp: [54, 36], lar: null, ben: [6, 6], fot: [12, 6], hals: 18,
+    oron: null, svans: null, nos: 'katt', skal: 0x9a7038, utan: ['ora', 'fasting', 'smuts'] },
 };
 export const ARTNAMN = Object.keys(ARTER);
 
@@ -129,7 +145,7 @@ export function ritaDjur(stilNamn, art, o = {}) {
   const fotX = lx + (a.fotUt ?? 7);                                 // baktassarna
   const brutet = sjuk.benbrott && !klar.benbrott;
   const benFarg = a.ull ? a.ansikte : fur;
-  const tassFarg = a.klovar ? (a.ull ? 0x3a2c2c : 0xb07a74) : a.strumpor ? mork : a.vitaTassar ? a.ljus : fur;
+  const tassFarg = a.tassfarg ?? (a.klovar ? (a.ull ? 0x3a2c2c : 0xb07a74) : a.strumpor ? mork : a.vitaTassar ? a.ljus : fur);
   const strak = (x0, y0, x1, y1, d) => F.addLine(x0 * k, y0 * k, x1 * k, y1 * k, d);
   const pa = (x, y) => D.on(x, y);
   const huvudFarg = a.ansikte || fur;
@@ -172,6 +188,8 @@ export function ritaDjur(stilNamn, art, o = {}) {
     D.part({ line: false, shadow: false }); F.clip = pa; D.ell(sv[4][0] + 1, sv[4][1] + 6, 12, 11, a.ljus, { tex: 0.05 }); F.clip = null;
     for (const s of [-1, 1]) tofs(sv[4][0] + s * 4, sv[4][1] - 4, -Math.PI / 2 + s * 0.5, 9, 3.5, a.ljus);
   }
+  if (a.svans === 'fagel') { sv = vrid([[CX + krx * 0.4, G - 30, 5], [CX + krx + 14, G - 16, 6], [CX + krx + 30, G - 6, 4.5]]); D.kedja(sv, a.vingar, { tex: 0.05, seed: 5 }); D.part(); D.kedja(sv.map(([x, y, r]) => [x + 3, y - 4, r * 0.6]), fur, { tex: 0.05 }); }
+  if (a.svans === 'hast') { sv = vrid([[CX + lx * 0.6, G - 30, 5], [CX + lx + 16, G - 34, 7], [CX + lx + 28, G - 20, 7.5], [CX + lx + 32, G - 4, 5.5]]); D.kedja(sv, a.morkt, { tex, seed: 5 }); }
   if (a.svans === 'boll') { sv = [[CX + lx + 14, G - 18, 9]]; D.ell(CX + lx + 14, G - 18, 10, 9, a.ljus, { tex: 0.1, seed: 5 }); }
   if (a.svans === 'ring') { sv = vrid([[CX + lx + 6, G - 26, 3.2], [CX + lx + 17, G - 30, 3], [CX + lx + 20, G - 41, 2.8], [CX + lx + 12, G - 44, 2.6], [CX + lx + 11, G - 36, 2.4]]); D.kedja(sv, fur); }
   if (a.svans === 'kort') { sv = [[CX + lx + 14, G - 26, 9]]; ull(CX + lx + 14, G - 26, 10, 9, 3); }
@@ -186,8 +204,21 @@ export function ritaDjur(stilNamn, art, o = {}) {
   for (const s of s2) tass(CX + s * fotX, G - fry - (lar ? 1.5 : 0), frx, fry, tassFarg);
 
   // ---- kroppen ----
+  if (a.taggar) {   // igelkotten: en mörk taggmantel bakom kroppen, taggarna sticker ut runt om
+    D.part(); D.ell(CX, ky - kry * 0.12, krx * 1.12, kry * 0.98, a.taggar, { tex: 0.12, seed: 2 });
+    for (let i = 0; i <= 18; i++) { const v = Math.PI - 0.15 + (i / 18) * (Math.PI + 0.3); tofs(CX + Math.cos(v) * krx * 1.05, ky - kry * 0.12 + Math.sin(v) * kry * 0.92, v + (i % 2 ? 0.12 : -0.12), 13, 4.6, i % 3 ? a.taggar : A.mix(a.taggar, 0xfff0dc, 0.25)); }
+  }
   D.part();
-  if (a.ull) ull(CX, ky, krx, kry, 1); else D.ell(CX, ky, krx, kry, fur, { tex, seed: 1 });
+  if (a.ull) ull(CX, ky, krx, kry, 1); else D.ell(CX, ky, krx, kry, a.skal || fur, { tex, seed: 1 });
+  if (a.skal) {   // sköldpaddan: plåtar på skalet och en ljus buksköld framtill
+    for (const [dx, dy, r] of [[-0.5, -0.42, 0.3], [0, -0.55, 0.32], [0.5, -0.42, 0.3], [-0.72, 0.05, 0.22], [0.72, 0.05, 0.22]]) { D.part(); F.clip = pa; D.ell(CX + dx * krx, ky + dy * kry, krx * r, kry * r * 0.8, A.mix(a.skal, 0xfff0c0, 0.22), { flat: 0.5 }); F.clip = null; }
+    D.part(); F.clip = pa; D.ell(CX, ky + kry * 0.4, krx * 0.56, kry * 0.6, a.ljus, { flat: 0.4 }); F.clip = null;
+    D.part({ line: false, shadow: false }); F.clip = pa; for (const t of [0.18, 0.46, 0.74]) D.cap(CX - krx * 0.5, ky + kry * t, CX + krx * 0.5, ky + kry * t, 0.6, 0.6, A.mul(a.ljus, 0.7)); D.cap(CX, ky - kry * 0.15, CX, ky + kry, 0.6, 0.6, A.mul(a.ljus, 0.7)); F.clip = null;
+  }
+  if (a.vingar) for (const s of s2) {   // papegojan: vingar längs sidorna med fjäderränder
+    D.part(); D.ell(CX + s * krx * 0.86, ky + kry * 0.08, krx * 0.4, kry * 0.74, a.vingar, { rot: s * 0.16, tex: 0.04 });
+    D.part({ line: false, shadow: false }); F.clip = pa; for (const t of [0.35, 0.6]) D.cap(CX + s * krx * 0.6, ky + kry * t, CX + s * krx * 1.12, ky + kry * (t + 0.1), 0.7, 0.7, A.mul(a.vingar, 0.7)); F.clip = null;
+  }
   if (a.flackar) { D.part({ line: false, shadow: false }); F.clip = pa; D.ell(CX - krx * 0.62, ky + kry * 0.1, krx * 0.36, kry * 0.7, a.ljus, { tex: 0.05 }); D.ell(CX + krx * 0.75, ky - kry * 0.35, krx * 0.22, kry * 0.4, 0x5a3a2a, { tex: 0.05 }); F.clip = null; }
   if (a.bringa && !lar) {
     D.part({ line: false, shadow: false }); F.clip = pa;
@@ -270,10 +301,15 @@ export function ritaDjur(stilNamn, art, o = {}) {
     D.part({ line: false, shadow: false }); D.poly([[hx + s * hrx * 0.5, hy - hry * 0.82], [hx + s * hrx * 0.92, hy - hry * 1.1], [hx + s * hrx * 0.86, hy - hry * 0.58]], inreF, { l: 0.2, bev: 0.15 });
   }
 
+  if (a.topp) for (const t of [-0.4, 0, 0.4]) { D.part(); tofs(hx + t * hrx * 0.4, hy - hry * 0.82, -Math.PI / 2 + t * 0.9, 17 - Math.abs(t) * 6, 4, a.topp); }
+  if (a.taggar) { D.part(); D.ell(hx, hy - hry * 0.3, hrx * 1.08, hry * 0.9, a.taggar, { tex: 0.12, seed: 3 }); for (let i = 0; i <= 12; i++) { const v = -Math.PI + 0.05 + (i / 12) * (Math.PI - 0.1); tofs(hx + Math.cos(v) * hrx * 1.02, hy - hry * 0.3 + Math.sin(v) * hry * 0.86, v + (i % 2 ? 0.12 : -0.12), 12, 4.4, i % 3 ? a.taggar : A.mix(a.taggar, 0xfff0dc, 0.25)); } }
+  if (a.man) { D.part(); for (let i = 0; i < 4; i++) tofs(hx - hrx * 0.1 + i * 6, hy - hry * 0.88 + i * 3, -Math.PI / 2 + 0.6, 12, 4, a.morkt); }
   // ---- huvudet ----
   if (a.ull) { D.part(); for (let i = -2; i <= 2; i++) D.ell(hx + i * hrx * 0.34, hy - hry * 0.8 + Math.abs(i) * 3, 9.5, 9, fur, { tex: 0.05, seed: 20 + i }); }
   D.part();
   D.ell(hx, hy, hrx, hry, huvudFarg, { tex, seed: 9 });
+  if (a.kindpasar) for (const s of s2) { D.part(); D.ell(hx + s * hrx * 0.66, hy + hry * 0.46, hrx * 0.36, hry * 0.32, huvudFarg, { tex: 0.05, seed: 40 + s }); D.part({ line: false, shadow: false }); F.clip = pa; D.ell(hx + s * hrx * 0.6, hy + hry * 0.62, hrx * 0.26, hry * 0.2, a.ljus, { flat: 0.5 }); F.clip = null; }
+  if (a.man) { D.part({ line: false }); for (const t of [-0.3, 0.1]) tofs(hx + t * hrx * 0.4, hy - hry * 0.92, Math.PI / 2 + t, 13, 3.6, a.morkt); }
   // kindtofsar
   if (a.tofsar || a.vitaKinder) for (const s of s2) {
     D.part({ line: false });
@@ -300,6 +336,12 @@ export function ritaDjur(stilNamn, art, o = {}) {
   if (a.nos === 'katt') { D.part({ line: false }); for (const s of s2) D.ell(hx + s * hrx * 0.14, hy + hry * 0.43, hrx * 0.16, hry * 0.14, a.ljus, { tex: 0.04 }); }
   if (a.nos === 'rav') { D.part({ line: false }); D.ell(hx, hy + hry * 0.48, hrx * 0.27, hry * 0.25, a.ljus, { tex: 0.04 }); }
   if (a.nos === 'gris') { D.part(); D.ell(hx, hy + hry * 0.42, hrx * 0.34, hry * 0.26, a.nosfarg, { flat: 0.3 }); }
+  if (a.nos === 'hast') { D.part({ line: false }); D.ell(hx, hy + hry * 0.5, hrx * 0.5, hry * 0.36, A.mix(fur, 0xfff0dc, 0.45), { tex: 0.04, seed: 10 }); }
+  if (a.nos === 'nabb') {   // papegojans näbb; för lång (s1) har en krok som går långt ned
+    const lang = sjuk.nabb && !klar.nabb ? 0.55 : 0;
+    D.part(); D.ell(hx, hy + hry * 0.56, hrx * 0.15, hry * 0.12, 0x5a5058, { flat: 0.5 });
+    D.part(); D.poly([[hx - hrx * 0.26, hy + hry * 0.14], [hx + hrx * 0.26, hy + hry * 0.14], [hx + hrx * 0.2, hy + hry * 0.42], [hx + hrx * 0.02, hy + hry * (0.74 + lang)], [hx - hrx * 0.08, hy + hry * (0.6 + lang * 0.8)], [hx - hrx * 0.2, hy + hry * 0.42]], 0xd8d0c8, { l: 0.4, bev: 0.3 });
+  }
   if (a.nos === 'lamm') { D.part({ line: false }); D.ell(hx, hy + hry * 0.5, hrx * 0.44, hry * 0.28, A.mix(a.ansikte, 0xffffff, 0.14)); }
   // hängöron framför huvudet
   if (a.oron === 'hang') for (const s of s2) {
@@ -331,8 +373,10 @@ export function ritaDjur(stilNamn, art, o = {}) {
   const kindBas = a.vitaKinder || a.nos === 'lamm' ? (a.nos === 'lamm' ? huvudFarg : a.ljus) : huvudFarg;
   for (const s of s2) D.fyll(hx + s * hrx * 0.64, hy + hry * 0.33, hrx * 0.12, hry * 0.075, () => A.mix(kindBas, rosa, 0.6), (x, y) => D.on(x, y));
   // nos
-  const nosY = a.nos === 'rav' ? hy + hry * 0.34 : a.nos === 'hund' ? hy + hry * 0.3 : a.nos === 'gris' ? hy + hry * 0.42 : a.nos === 'lamm' ? hy + hry * 0.4 : hy + hry * 0.3;
-  if (a.nos === 'hund' || a.nos === 'lamm' || a.nos === 'rav') {
+  const nosY = a.nos === 'hast' ? hy + hry * 0.48 : a.nos === 'rav' ? hy + hry * 0.34 : a.nos === 'hund' ? hy + hry * 0.3 : a.nos === 'gris' ? hy + hry * 0.42 : a.nos === 'lamm' ? hy + hry * 0.4 : hy + hry * 0.3;
+  if (a.nos === 'nabb') { /* näbben har inga näsborrar här */ }
+  else if (a.nos === 'hast') { for (const s of s2) D.fyll(hx + s * hrx * 0.2, nosY, hrx * 0.06, hry * 0.05, 0x5a3a30); }
+  else if (a.nos === 'hund' || a.nos === 'lamm' || a.nos === 'rav') {
     D.fyll(hx, nosY, hrx * (a.nos === 'hund' ? 0.15 : 0.11), hrx * (a.nos === 'hund' ? 0.1 : 0.075), (dx, dy) => dy < -0.25 && dx < -0.1 && dx > -0.7 ? 0x9a8484 : a.nosfarg);
   } else if (a.nos === 'gris') {
     for (const s of s2) D.fyll(hx + s * hrx * 0.12, nosY, hrx * 0.055, hry * 0.09, 0x9a4a4a);
@@ -340,9 +384,10 @@ export function ritaDjur(stilNamn, art, o = {}) {
     D.fyll(hx, nosY - hry * 0.02, hrx * 0.09, hrx * 0.06, (dx, dy) => dy > 0.2 && Math.abs(dx) > 0.5 ? -1 : a.nosfarg);
   }
   // mun
-  const mY = (a.nos === 'gris' ? hy + hry * 0.74 : a.nos === 'lamm' ? hy + hry * 0.62 : a.nos === 'rav' ? hy + hry * 0.56 : hy + hry * 0.5) * k, mX = hx * k, mw = Math.max(2, Math.round(hrx * k * 0.14));
+  const mY = (a.nos === 'nabb' ? hy + hry * 0.66 : a.nos === 'hast' ? hy + hry * 0.7 : a.nos === 'gris' ? hy + hry * 0.74 : a.nos === 'lamm' ? hy + hry * 0.62 : a.nos === 'rav' ? hy + hry * 0.56 : hy + hry * 0.5) * k, mX = hx * k, mw = Math.max(2, Math.round(hrx * k * 0.14));
   const munF = 0x4a2a30;
-  if (min === 'glad' || min === 'ont') {
+  if (a.nos === 'nabb') { /* näbben är munnen */ }
+  else if (min === 'glad' || min === 'ont') {
     const ow = Math.max(2, Math.round(hrx * k * 0.14)), oh = Math.max(2, Math.round(hrx * k * (min === 'ont' ? 0.07 : 0.13)));
     for (let y = 0; y < oh; y++) for (let x = -ow; x <= ow; x++) { if (Math.abs(x) > ow - (y === oh - 1 ? 1 : 0)) continue; F.px(Math.round(mX + x), Math.round(mY + y), y >= oh - Math.ceil(oh / 2) && min === 'glad' ? 0xe86a78 : munF); }
   } else {
@@ -351,7 +396,7 @@ export function ritaDjur(stilNamn, art, o = {}) {
     for (let i = 1; i <= mw; i++) { const dy = i === mw ? -1 : 0; F.px(Math.round(mX - i), Math.round(mY) + dy, munF); F.px(Math.round(mX + i), Math.round(mY) + dy, munF); }
   }
   if (a.tander && min !== 'ont') { for (let j = 1; j <= (k > 0.5 ? 2 : 1); j++) { F.px(Math.round(mX) - 1, Math.round(mY) + j, j > 1 ? 0xf0e4cc : 0xfff8ec); F.px(Math.round(mX), Math.round(mY) + j, j > 1 ? 0xf0e4cc : 0xfff8ec); } }
-  reg.mun = { x: mX, y: mY, r: hrx * k * 0.3 };
+  reg.mun = { x: mX, y: a.nos === 'nabb' ? (hy + hry * (sjuk.nabb && !klar.nabb ? 0.7 : 0.5)) * k : mY, r: hrx * k * 0.3 };
   // morrhår
   if (a.morrhar && k > 0.35) for (const s of s2) for (let i = 0; i < 2; i++) {
     const x0 = (hx + s * hrx * 0.34) * k, y0 = (hy + hry * (0.42 + i * 0.12)) * k, L = hrx * k * 0.5;
@@ -361,7 +406,7 @@ export function ritaDjur(stilNamn, art, o = {}) {
   // ---- kroppsdelarna spelet pekar på ----
   const sar = lar ? { x: CX + lx + 2, y: ly - 3 } : { x: CX + krx * 0.62, y: ky };
   reg.kropp = P(CX, ky + kry * 0.25, krx);
-  reg.rygg = P(CX + krx * 0.7, ky - kry * 0.15, 12);
+  reg.rygg = a.skal ? P(CX + krx * 0.8, ky - kry * 0.02, 16) : P(CX + krx * 0.7, ky - kry * 0.15, 12);
   reg.sida = P(sar.x, sar.y, lar ? lar[1] * 0.75 : 14);
   reg.brost = P(CX, ky + kry * 0.02, 12);
   reg.mage = P(CX, ky + kry * 0.55, 12);
@@ -394,6 +439,11 @@ export function ritaDjur(stilNamn, art, o = {}) {
       for (let i = -1; i <= 1; i++) { D.part(); F.clip = runt; D.cap(ex - rx - 2, sar.y + i * 5.5 + 3, ex + rx + 2, sar.y + i * 5.5 - 3, 2.9, 2.9, i === 0 ? 0xfbf8f0 : 0xece4d4, { flat: 0.3 }); F.clip = null; }
     }
   }
+  // s1: spricka i skalet (sköldpaddan) och ett löv som fastnat i taggarna (igelkotten)
+  const rx2 = CX + krx * (a.skal ? 0.8 : 0.62), ry2 = ky - kry * (a.skal ? 0.02 : 0.2);
+  if (sjuk.skal && !klar.skal) { D.part({ line: false, shadow: false }); F.clip = pa; D.kedja([[rx2 - 4, ry2 - 14, 1.9], [rx2 + 3, ry2 - 6, 1.9], [rx2 - 3, ry2 + 1, 1.8], [rx2 + 4, ry2 + 8, 1.7], [rx2 + 1, ry2 + 15, 1.5]], 0x3a2418, { flat: 0.9 }); F.clip = null; }
+  if (sjuk.skal && klar.skal) { D.part({ line: false, shadow: false }); F.clip = pa; D.ell(rx2, ry2, 8, 15, 0xc8eca8, { flat: 0.6 }); F.clip = null; }
+  if (sjuk.taggar && !klar.taggar) { D.part(); D.ell(rx2, ry2 - 4, 9, 5, 0x7ab840, { rot: -0.6 }); D.part({ line: false, shadow: false }); D.cap(rx2 - 7, ry2 + 1, rx2 + 6, ry2 - 9, 0.6, 0.5, 0x4a7a28); }
   // fästing i pälsen ovanför ögat
   if (sjuk.fasting && !klar.fasting) {
     D.part(); D.ell(fast.x, fast.y, 4.4, 3.6, 0x5a4a50, { rot: 0.4 }); D.ell(fast.x + 3, fast.y - 2, 1.8, 1.6, 0x2a2030);
