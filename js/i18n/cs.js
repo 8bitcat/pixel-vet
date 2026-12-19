@@ -19,7 +19,7 @@ export default {
   v_hand: 'Pohmat', v_lupp: 'Lupa', v_stetoskop: 'Stetoskop', v_termometer: 'Teploměr', v_otoskop: 'Otoskop', v_rontgen: 'Rentgen', v_klotang: 'Kleštičky', v_pincett: 'Pinzeta',
   v_fastingtang: 'Háček', v_salva: 'Mast', v_sprit: 'Líh', v_bomull: 'Vata', v_droppar: 'Kapky', v_medicin: 'Lék', v_spruta: 'Stříkačka', v_nal: 'Jehla',
   v_forband: 'Obvaz', v_gips: 'Sádra', v_schampo: 'Šampon', v_dusch: 'Sprcha', v_handduk: 'Ručník',
-  bu_badkar: 'Vana – umyj zablácená zvířata', bu_rontgen: 'Rentgen – najdi zlomené kosti', bu_matta: 'Měkký koberec', bu_soffa: 'Pohovka pro majitele', bu_akvarium: 'Akvárium', bu_ultraljud: 'Ultrazvuk – brzy',
+  bu_badkar: 'Vana – umyj zablácená zvířata', bu_rontgen: 'Rentgen – najdi zlomené kosti', bu_matta: 'Měkký koberec', bu_soffa: 'Pohovka pro majitele', bu_akvarium: 'Akvárium', bu_ultraljud: 'Ultrazvuk – pohled do bříška',
   a_hund: 'pes', a_katt: 'kočka', a_kanin: 'králíček', a_marsvin: 'morče', a_gris: 'miniprase', a_lamm: 'jehně', a_rav: 'liška',
   meny: 'Menu', ljud: 'Zvuk', musik: 'Hudba', sprak: 'Jazyk', sa_spelar: 'Jak hrát', aterstall: 'Obnovit nákupy', betygsatt: 'Ohodnotit hru',
   fler_spel: 'Další hry', integritet: 'Soukromí', pa: 'Zap.', av: 'Vyp.', dagens: 'Dnešní pacienti {n}/{m}', dagens_gava: 'Dárek dne: +{n} mincí!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'křeček', a_igelkott: 'ježek', a_papegoja: 'papoušek', a_fol: 'hříbě', a_skoldpadda: 'želva', sym_nabb: '{namn} nemůže pořádně jíst semínka.', sym_skal: '{namn} spadl z kamene.', sym_taggar: '{namn} se snaží dosáhnout na něco na zádech.', dia_nabb: 'Moc dlouhý zobák', dia_skal: 'Prasklý krunýř', dia_taggar: 'List v bodlinách', fy_nabb: 'Zobák moc přerostl!', fy_skal1: 'Au! Krunýř bolí.', fy_skal2: 'Prasklina v krunýři!', fy_taggar: 'Zasekl se tam list!', st_nabb: 'Zapiluj zobák', st_taggar: 'Chyť list a vytáhni ho', st_skal1: 'Umyj prasklinu', st_skal2: 'Namaž prasklinu mastí', sk_nabb: 'Pilovat', sk_taggar: 'Vytáhnout', sk_skal1: 'Umýt', sk_skal2: 'Mast', v_fil: 'Pilník',
   // s2: djuralbumet
   album: 'Album zvířat', album_ny: 'Nová karta v albu!', album_antal: '{n} z {m} zvířat',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultrazvuk', sym_mage: '{namn} nechce jíst a bříško je tvrdé.', sym_valpar: '{namn} je unavený a jí hodně.', dia_mage: 'Spolkl ponožku', dia_valpar: 'Čeká mláďata', fy_mage1: 'Au! Bříško bolí.', fy_mage2: 'Spolkl ponožku!', fy_valp1: 'Tluče několik malých srdíček!', fy_valp2: 'V bříšku jsou mláďata!', st_mage1: 'Dej lék, aby ponožka vyšla ven', st_mage2: 'Dej tekutiny stříkačkou', st_valp: 'Dej mamince vitamíny', sk_mage1: 'Lék', sk_mage2: 'Tekutiny', sk_valp: 'Vitamíny',
 };

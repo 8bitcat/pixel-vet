@@ -19,7 +19,7 @@ export default {
   v_hand: 'Voelen', v_lupp: 'Loep', v_stetoskop: 'Stethoscoop', v_termometer: 'Thermometer', v_otoskop: 'Oorlampje', v_rontgen: 'Röntgen', v_klotang: 'Nageltang', v_pincett: 'Pincet',
   v_fastingtang: 'Tekenhaak', v_salva: 'Zalf', v_sprit: 'Alcohol', v_bomull: 'Watten', v_droppar: 'Druppels', v_medicin: 'Medicijn', v_spruta: 'Spuit', v_nal: 'Naald',
   v_forband: 'Verband', v_gips: 'Gips', v_schampo: 'Shampoo', v_dusch: 'Douche', v_handduk: 'Handdoek',
-  bu_badkar: 'Bad – was modderige dieren', bu_rontgen: 'Röntgen – vind gebroken botten', bu_matta: 'Zacht kleed', bu_soffa: 'Bank voor de baasjes', bu_akvarium: 'Aquarium', bu_ultraljud: 'Echo – binnenkort',
+  bu_badkar: 'Bad – was modderige dieren', bu_rontgen: 'Röntgen – vind gebroken botten', bu_matta: 'Zacht kleed', bu_soffa: 'Bank voor de baasjes', bu_akvarium: 'Aquarium', bu_ultraljud: 'Echo – kijk in de buik',
   a_hund: 'hond', a_katt: 'kat', a_kanin: 'konijn', a_marsvin: 'cavia', a_gris: 'minivarken', a_lamm: 'lammetje', a_rav: 'vos',
   meny: 'Menu', ljud: 'Geluid', musik: 'Muziek', sprak: 'Taal', sa_spelar: 'Zo speel je', aterstall: 'Aankopen herstellen', betygsatt: 'Beoordeel de game',
   fler_spel: 'Meer games', integritet: 'Privacy', pa: 'Aan', av: 'Uit', dagens: 'Patiënten van vandaag {n}/{m}', dagens_gava: 'Cadeau van vandaag: +{n} munten!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'egel', a_papegoja: 'papegaai', a_fol: 'veulen', a_skoldpadda: 'schildpad', sym_nabb: '{namn} kan de zaadjes niet goed eten.', sym_skal: '{namn} is van een steen gevallen.', sym_taggar: '{namn} probeert iets op de rug te pakken.', dia_nabb: 'Te lange snavel', dia_skal: 'Barst in het schild', dia_taggar: 'Blad tussen de stekels', fy_nabb: 'De snavel is te lang gegroeid!', fy_skal1: 'Au! Het schild doet pijn.', fy_skal2: 'Een barst in het schild!', fy_taggar: 'Er zit een blad vast!', st_nabb: 'Vijl de snavel korter', st_taggar: 'Pak het blad en trek het eruit', st_skal1: 'Was de barst', st_skal2: 'Smeer zalf op de barst', sk_nabb: 'Vijlen', sk_taggar: 'Trekken', sk_skal1: 'Wassen', sk_skal2: 'Zalf', v_fil: 'Vijl',
   // s2: djuralbumet
   album: 'Dierenalbum', album_ny: 'Nieuwe kaart in je album!', album_antal: '{n} van {m} dieren',
+  // s4: ultraljudet
+  v_ultraljud: 'Echo', sym_mage: '{namn} wil niet eten en de buik is hard.', sym_valpar: '{namn} is moe en eet extra veel.', dia_mage: 'Heeft een sok ingeslikt', dia_valpar: 'Krijgt jongen', fy_mage1: 'Au! De buik doet pijn.', fy_mage2: 'Er zit een sok in de buik!', fy_valp1: 'Er kloppen kleine hartjes!', fy_valp2: 'Er zitten jongen in de buik!', st_mage1: 'Geef medicijn zodat de sok eruit komt', st_mage2: 'Geef vocht met de spuit', st_valp: 'Geef de moeder vitamines', sk_mage1: 'Medicijn', sk_mage2: 'Vocht', sk_valp: 'Vitamine',
 };

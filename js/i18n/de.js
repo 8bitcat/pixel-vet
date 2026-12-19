@@ -19,7 +19,7 @@ export default {
   v_hand: 'Fühlen', v_lupp: 'Lupe', v_stetoskop: 'Stethoskop', v_termometer: 'Thermometer', v_otoskop: 'Ohrlampe', v_rontgen: 'Röntgen', v_klotang: 'Krallzange', v_pincett: 'Pinzette',
   v_fastingtang: 'Zeckenhaken', v_salva: 'Salbe', v_sprit: 'Alkohol', v_bomull: 'Watte', v_droppar: 'Tropfen', v_medicin: 'Medizin', v_spruta: 'Spritze', v_nal: 'Nadel',
   v_forband: 'Verband', v_gips: 'Gips', v_schampo: 'Shampoo', v_dusch: 'Dusche', v_handduk: 'Handtuch',
-  bu_badkar: 'Badewanne – wasch matschige Tiere', bu_rontgen: 'Röntgen – finde Knochenbrüche', bu_matta: 'Weicher Teppich', bu_soffa: 'Sofa für Besitzer', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultraschall – bald',
+  bu_badkar: 'Badewanne – wasch matschige Tiere', bu_rontgen: 'Röntgen – finde Knochenbrüche', bu_matta: 'Weicher Teppich', bu_soffa: 'Sofa für Besitzer', bu_akvarium: 'Aquarium', bu_ultraljud: 'Ultraschall – in den Bauch sehen',
   a_hund: 'Hund', a_katt: 'Katze', a_kanin: 'Kaninchen', a_marsvin: 'Meerschweinchen', a_gris: 'Minischwein', a_lamm: 'Lamm', a_rav: 'Fuchs',
   meny: 'Menü', ljud: 'Ton', musik: 'Musik', sprak: 'Sprache', sa_spelar: 'So wird gespielt', aterstall: 'Käufe wiederherstellen', betygsatt: 'Spiel bewerten',
   fler_spel: 'Mehr Spiele', integritet: 'Datenschutz', pa: 'An', av: 'Aus', dagens: 'Patienten heute {n}/{m}', dagens_gava: 'Geschenk des Tages: +{n} Münzen!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'Hamster', a_igelkott: 'Igel', a_papegoja: 'Papagei', a_fol: 'Fohlen', a_skoldpadda: 'Schildkröte', sym_nabb: '{namn} kann die Körner nicht richtig fressen.', sym_skal: '{namn} ist von einem Stein gefallen.', sym_taggar: '{namn} will an etwas auf dem Rücken.', dia_nabb: 'Zu langer Schnabel', dia_skal: 'Riss im Panzer', dia_taggar: 'Blatt in den Stacheln', fy_nabb: 'Der Schnabel ist zu lang!', fy_skal1: 'Au! Der Panzer tut weh.', fy_skal2: 'Ein Riss im Panzer!', fy_taggar: 'Ein Blatt steckt fest!', st_nabb: 'Feile den Schnabel kürzer', st_taggar: 'Pack das Blatt und zieh es heraus', st_skal1: 'Wasche den Riss', st_skal2: 'Creme den Riss ein', sk_nabb: 'Feilen', sk_taggar: 'Ziehen', sk_skal1: 'Waschen', sk_skal2: 'Salbe', v_fil: 'Feile',
   // s2: djuralbumet
   album: 'Tieralbum', album_ny: 'Neue Karte im Album!', album_antal: '{n} von {m} Tieren',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultraschall', sym_mage: '{namn} will nicht fressen und der Bauch ist hart.', sym_valpar: '{namn} ist müde und frisst extra viel.', dia_mage: 'Hat eine Socke gefressen', dia_valpar: 'Bekommt Babys', fy_mage1: 'Au! Der Bauch tut weh.', fy_mage2: 'Es hat eine Socke gefressen!', fy_valp1: 'Mehrere kleine Herzen schlagen!', fy_valp2: 'Da sind Babys im Bauch!', st_mage1: 'Gib Medizin, damit die Socke rauskommt', st_mage2: 'Gib Flüssigkeit mit der Spritze', st_valp: 'Gib der Mama Vitamine', sk_mage1: 'Medizin', sk_mage2: 'Flüssig', sk_valp: 'Vitamine',
 };

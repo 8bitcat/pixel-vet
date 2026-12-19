@@ -19,7 +19,7 @@ export default {
   v_hand: 'Dotyk', v_lupp: 'Lupa', v_stetoskop: 'Stetoskop', v_termometer: 'Termometr', v_otoskop: 'Otoskop', v_rontgen: 'Rentgen', v_klotang: 'Obcinacz', v_pincett: 'Pęseta',
   v_fastingtang: 'Haczyk', v_salva: 'Maść', v_sprit: 'Spirytus', v_bomull: 'Wata', v_droppar: 'Krople', v_medicin: 'Lek', v_spruta: 'Strzykawka', v_nal: 'Igła',
   v_forband: 'Bandaż', v_gips: 'Gips', v_schampo: 'Szampon', v_dusch: 'Prysznic', v_handduk: 'Ręcznik',
-  bu_badkar: 'Wanna – myj ubłocone zwierzaki', bu_rontgen: 'Rentgen – znajdź złamania', bu_matta: 'Miękki dywan', bu_soffa: 'Kanapa dla właścicieli', bu_akvarium: 'Akwarium', bu_ultraljud: 'USG – wkrótce',
+  bu_badkar: 'Wanna – myj ubłocone zwierzaki', bu_rontgen: 'Rentgen – znajdź złamania', bu_matta: 'Miękki dywan', bu_soffa: 'Kanapa dla właścicieli', bu_akvarium: 'Akwarium', bu_ultraljud: 'USG – zajrzyj do brzucha',
   a_hund: 'pies', a_katt: 'kot', a_kanin: 'królik', a_marsvin: 'świnka morska', a_gris: 'miniświnka', a_lamm: 'jagnię', a_rav: 'lis',
   meny: 'Menu', ljud: 'Dźwięk', musik: 'Muzyka', sprak: 'Język', sa_spelar: 'Jak grać', aterstall: 'Przywróć zakupy', betygsatt: 'Oceń grę',
   fler_spel: 'Więcej gier', integritet: 'Prywatność', pa: 'Wł.', av: 'Wył.', dagens: 'Dzisiejsi pacjenci {n}/{m}', dagens_gava: 'Prezent dnia: +{n} monet!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'chomik', a_igelkott: 'jeż', a_papegoja: 'papuga', a_fol: 'źrebak', a_skoldpadda: 'żółw', sym_nabb: '{namn} nie może dobrze jeść ziaren.', sym_skal: '{namn} spadł z kamienia.', sym_taggar: '{namn} próbuje sięgnąć czegoś na plecach.', dia_nabb: 'Za długi dziób', dia_skal: 'Pęknięta skorupa', dia_taggar: 'Liść w kolcach', fy_nabb: 'Dziób za bardzo urósł!', fy_skal1: 'Au! Skorupa boli.', fy_skal2: 'Pęknięcie w skorupie!', fy_taggar: 'Liść utknął!', st_nabb: 'Spiłuj dziób', st_taggar: 'Chwyć liść i wyciągnij go', st_skal1: 'Umyj pęknięcie', st_skal2: 'Posmaruj pęknięcie maścią', sk_nabb: 'Piłuj', sk_taggar: 'Wyciągnij', sk_skal1: 'Umyj', sk_skal2: 'Maść', v_fil: 'Pilnik',
   // s2: djuralbumet
   album: 'Album zwierząt', album_ny: 'Nowa karta w albumie!', album_antal: '{n} z {m} zwierząt',
+  // s4: ultraljudet
+  v_ultraljud: 'USG', sym_mage: '{namn} nie chce jeść i ma twardy brzuch.', sym_valpar: '{namn} jest zmęczony i dużo je.', dia_mage: 'Połknął skarpetkę', dia_valpar: 'Spodziewa się młodych', fy_mage1: 'Au! Brzuch boli.', fy_mage2: 'Połknął skarpetkę!', fy_valp1: 'Bije kilka małych serduszek!', fy_valp2: 'W brzuchu są maluchy!', st_mage1: 'Podaj lek, żeby skarpetka wyszła', st_mage2: 'Podaj płyn strzykawką', st_valp: 'Podaj mamie witaminy', sk_mage1: 'Lek', sk_mage2: 'Płyn', sk_valp: 'Witaminy',
 };

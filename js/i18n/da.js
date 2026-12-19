@@ -19,7 +19,7 @@ export default {
   v_hand: 'Føl', v_lupp: 'Lup', v_stetoskop: 'Stetoskop', v_termometer: 'Termometer', v_otoskop: 'Ørelampe', v_rontgen: 'Røntgen', v_klotang: 'Kloklipper', v_pincett: 'Pincet',
   v_fastingtang: 'Flåttang', v_salva: 'Salve', v_sprit: 'Sprit', v_bomull: 'Vat', v_droppar: 'Dråber', v_medicin: 'Medicin', v_spruta: 'Sprøjte', v_nal: 'Nål',
   v_forband: 'Forbinding', v_gips: 'Gips', v_schampo: 'Shampoo', v_dusch: 'Bruser', v_handduk: 'Håndklæde',
-  bu_badkar: 'Badekar – vask mudrede dyr', bu_rontgen: 'Røntgen – find brækkede knogler', bu_matta: 'Blødt tæppe', bu_soffa: 'Sofa til ejerne', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultralyd – snart',
+  bu_badkar: 'Badekar – vask mudrede dyr', bu_rontgen: 'Røntgen – find brækkede knogler', bu_matta: 'Blødt tæppe', bu_soffa: 'Sofa til ejerne', bu_akvarium: 'Akvarium', bu_ultraljud: 'Ultralyd – se ind i maven',
   a_hund: 'hund', a_katt: 'kat', a_kanin: 'kanin', a_marsvin: 'marsvin', a_gris: 'minigris', a_lamm: 'lam', a_rav: 'ræv',
   meny: 'Menu', ljud: 'Lyd', musik: 'Musik', sprak: 'Sprog', sa_spelar: 'Sådan spiller du', aterstall: 'Gendan køb', betygsatt: 'Bedøm spillet',
   fler_spel: 'Flere spil', integritet: 'Privatliv', pa: 'Til', av: 'Fra', dagens: 'Dagens patienter {n}/{m}', dagens_gava: 'Dagens gave: +{n} mønter!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'pindsvin', a_papegoja: 'papegøje', a_fol: 'føl', a_skoldpadda: 'skildpadde', sym_nabb: '{namn} kan ikke spise frøene ordentligt.', sym_skal: '{namn} faldt ned fra en sten.', sym_taggar: '{namn} prøver at nå noget på ryggen.', dia_nabb: 'For langt næb', dia_skal: 'Revne i skjoldet', dia_taggar: 'Blad i piggene', fy_nabb: 'Næbbet er vokset for langt!', fy_skal1: 'Av! Det gør ondt i skjoldet.', fy_skal2: 'En revne i skjoldet!', fy_taggar: 'Et blad sidder fast!', st_nabb: 'Fil næbbet kortere', st_taggar: 'Tag fat i bladet og træk det ud', st_skal1: 'Vask revnen', st_skal2: 'Smør revnen ind', sk_nabb: 'Fil', sk_taggar: 'Træk ud', sk_skal1: 'Vask', sk_skal2: 'Smør', v_fil: 'Fil',
   // s2: djuralbumet
   album: 'Dyrealbum', album_ny: 'Nyt kort i albummet!', album_antal: '{n} af {m} dyr',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultralyd', sym_mage: '{namn} vil ikke spise og maven er hård.', sym_valpar: '{namn} er træt og spiser ekstra meget.', dia_mage: 'Har spist en sok', dia_valpar: 'Venter unger', fy_mage1: 'Av! Det gør ondt i maven.', fy_mage2: 'Den har spist en sok!', fy_valp1: 'Flere små hjerter slår!', fy_valp2: 'Der er unger i maven!', st_mage1: 'Giv medicin så sokken kommer ud', st_mage2: 'Giv væske med sprøjten', st_valp: 'Giv vitaminer til moren', sk_mage1: 'Medicin', sk_mage2: 'Væske', sk_valp: 'Vitamin',
 };

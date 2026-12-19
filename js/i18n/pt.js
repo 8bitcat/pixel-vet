@@ -19,7 +19,7 @@ export default {
   v_hand: 'Apalpar', v_lupp: 'Lupa', v_stetoskop: 'Estetoscópio', v_termometer: 'Termômetro', v_otoskop: 'Otoscópio', v_rontgen: 'Raio-X', v_klotang: 'Cortador', v_pincett: 'Pinça',
   v_fastingtang: 'Gancho', v_salva: 'Pomada', v_sprit: 'Álcool', v_bomull: 'Algodão', v_droppar: 'Gotas', v_medicin: 'Remédio', v_spruta: 'Seringa', v_nal: 'Agulha',
   v_forband: 'Curativo', v_gips: 'Gesso', v_schampo: 'Xampu', v_dusch: 'Chuveiro', v_handduk: 'Toalha',
-  bu_badkar: 'Banheira – lave bichos enlameados', bu_rontgen: 'Raio-X – ache ossos quebrados', bu_matta: 'Tapete macio', bu_soffa: 'Sofá para os donos', bu_akvarium: 'Aquário', bu_ultraljud: 'Ultrassom – em breve',
+  bu_badkar: 'Banheira – lave bichos enlameados', bu_rontgen: 'Raio-X – ache ossos quebrados', bu_matta: 'Tapete macio', bu_soffa: 'Sofá para os donos', bu_akvarium: 'Aquário', bu_ultraljud: 'Ultrassom – veja dentro da barriga',
   a_hund: 'cachorro', a_katt: 'gato', a_kanin: 'coelhinho', a_marsvin: 'porquinho-da-índia', a_gris: 'miniporco', a_lamm: 'cordeiro', a_rav: 'raposa',
   meny: 'Menu', ljud: 'Som', musik: 'Música', sprak: 'Idioma', sa_spelar: 'Como jogar', aterstall: 'Restaurar compras', betygsatt: 'Avaliar o jogo',
   fler_spel: 'Mais jogos', integritet: 'Privacidade', pa: 'Ligado', av: 'Desligado', dagens: 'Pacientes de hoje {n}/{m}', dagens_gava: 'Presente do dia: +{n} moedas!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'ouriço', a_papegoja: 'papagaio', a_fol: 'potro', a_skoldpadda: 'tartaruga', sym_nabb: '{namn} não consegue comer as sementes direito.', sym_skal: '{namn} caiu de uma pedra.', sym_taggar: '{namn} tenta alcançar algo nas costas.', dia_nabb: 'Bico comprido demais', dia_skal: 'Casco rachado', dia_taggar: 'Folha nos espinhos', fy_nabb: 'O bico cresceu demais!', fy_skal1: 'Ai! O casco está doendo.', fy_skal2: 'Uma rachadura no casco!', fy_taggar: 'Uma folha ficou presa!', st_nabb: 'Lixe o bico', st_taggar: 'Pegue a folha e puxe', st_skal1: 'Limpe a rachadura', st_skal2: 'Passe pomada na rachadura', sk_nabb: 'Lixar', sk_taggar: 'Puxar', sk_skal1: 'Limpar', sk_skal2: 'Pomada', v_fil: 'Lixa',
   // s2: djuralbumet
   album: 'Álbum de animais', album_ny: 'Nova carta no seu álbum!', album_antal: '{n} de {m} animais',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultrassom', sym_mage: '{namn} não quer comer e a barriga está dura.', sym_valpar: '{namn} está cansado e come muito.', dia_mage: 'Engoliu uma meia', dia_valpar: 'Espera filhotes', fy_mage1: 'Ai! A barriga dói.', fy_mage2: 'Engoliu uma meia!', fy_valp1: 'Vários coraçõezinhos batendo!', fy_valp2: 'Tem filhotes na barriga!', st_mage1: 'Dê remédio para a meia sair', st_mage2: 'Dê líquido com a seringa', st_valp: 'Dê vitaminas para a mamãe', sk_mage1: 'Remédio', sk_mage2: 'Líquido', sk_valp: 'Vitamina',
 };

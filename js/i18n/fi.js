@@ -19,7 +19,7 @@ export default {
   v_hand: 'Kosketa', v_lupp: 'Luuppi', v_stetoskop: 'Stetoskooppi', v_termometer: 'Lämpömittari', v_otoskop: 'Korvalamppu', v_rontgen: 'Röntgen', v_klotang: 'Sakset', v_pincett: 'Pinsetit',
   v_fastingtang: 'Koukku', v_salva: 'Voide', v_sprit: 'Alkoholi', v_bomull: 'Vanu', v_droppar: 'Tipat', v_medicin: 'Lääke', v_spruta: 'Ruisku', v_nal: 'Neula',
   v_forband: 'Side', v_gips: 'Kipsi', v_schampo: 'Shampoo', v_dusch: 'Suihku', v_handduk: 'Pyyhe',
-  bu_badkar: 'Kylpyamme – pese mutaiset eläimet', bu_rontgen: 'Röntgen – löydä murtumat', bu_matta: 'Pehmeä matto', bu_soffa: 'Sohva omistajille', bu_akvarium: 'Akvaario', bu_ultraljud: 'Ultraääni – pian',
+  bu_badkar: 'Kylpyamme – pese mutaiset eläimet', bu_rontgen: 'Röntgen – löydä murtumat', bu_matta: 'Pehmeä matto', bu_soffa: 'Sohva omistajille', bu_akvarium: 'Akvaario', bu_ultraljud: 'Ultraääni – katso vatsaan',
   a_hund: 'koira', a_katt: 'kissa', a_kanin: 'pupu', a_marsvin: 'marsu', a_gris: 'minipossu', a_lamm: 'karitsa', a_rav: 'kettu',
   meny: 'Valikko', ljud: 'Äänet', musik: 'Musiikki', sprak: 'Kieli', sa_spelar: 'Näin pelaat', aterstall: 'Palauta ostot', betygsatt: 'Arvostele peli',
   fler_spel: 'Lisää pelejä', integritet: 'Tietosuoja', pa: 'Päällä', av: 'Pois', dagens: 'Päivän potilaat {n}/{m}', dagens_gava: 'Päivän lahja: +{n} kolikkoa!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamsteri', a_igelkott: 'siili', a_papegoja: 'papukaija', a_fol: 'varsa', a_skoldpadda: 'kilpikonna', sym_nabb: '{namn} ei pysty syömään siemeniä kunnolla.', sym_skal: '{namn} putosi kiveltä.', sym_taggar: '{namn} yrittää yltää johonkin selässään.', dia_nabb: 'Liian pitkä nokka', dia_skal: 'Halkeama kuoressa', dia_taggar: 'Lehti piikeissä', fy_nabb: 'Nokka on kasvanut liian pitkäksi!', fy_skal1: 'Auts! Kuoreen sattuu.', fy_skal2: 'Halkeama kuoressa!', fy_taggar: 'Lehti on juuttunut!', st_nabb: 'Viilaa nokka lyhyemmäksi', st_taggar: 'Tartu lehteen ja vedä se pois', st_skal1: 'Puhdista halkeama', st_skal2: 'Levitä voidetta halkeamaan', sk_nabb: 'Viilaa', sk_taggar: 'Vedä', sk_skal1: 'Puhdista', sk_skal2: 'Voide', v_fil: 'Viila',
   // s2: djuralbumet
   album: 'Eläinalbumi', album_ny: 'Uusi kortti albumissa!', album_antal: '{n}/{m} eläintä',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultraääni', sym_mage: '{namn} ei syö ja vatsa on kova.', sym_valpar: '{namn} on väsynyt ja syö tosi paljon.', dia_mage: 'Nielaissut sukan', dia_valpar: 'Odottaa poikasia', fy_mage1: 'Auts! Vatsaan sattuu.', fy_mage2: 'Se on nielaissut sukan!', fy_valp1: 'Monta pientä sydäntä lyö!', fy_valp2: 'Vatsassa on poikasia!', st_mage1: 'Anna lääkettä, niin sukka tulee ulos', st_mage2: 'Anna nestettä ruiskulla', st_valp: 'Anna emolle vitamiineja', sk_mage1: 'Lääke', sk_mage2: 'Neste', sk_valp: 'Vitamiini',
 };

@@ -397,6 +397,7 @@ SC.undersok = {
     // lupp och röntgen visar vad som finns under fingret
     if (P.ned && !nedTraff && E.verktyg === 'lupp' && iDjurytan(...sikte(P.x, P.y))) lupp(P.x, P.y);
     if (P.ned && !nedTraff && E.verktyg === 'rontgen' && iDjurytan(...sikte(P.x, P.y))) rontgenFonster(P.x, P.y);
+    if (P.ned && !nedTraff && E.verktyg === 'ultraljud' && iDjurytan(...sikte(P.x, P.y))) ultraljudFonster(P.x, P.y);
     // föremålet följer pincetten och gungar medan man drar (m1)
     if (E.greppat && st) {
       const x = Math.round(P.x), y = Math.round(P.y), dx = P.x - E.greppat.x, dy = P.y - E.greppat.y, f = Math.min(1, Math.hypot(dx, dy) / 24);
@@ -405,7 +406,7 @@ SC.undersok = {
       if (st.sjuk === 'taggar') { U.rect(g, x - 3 + gung, y + 2, 6, 3, '#7ab840'); U.rect(g, x - 2 + gung, y + 1, 4, 1, '#a8d870'); U.rect(g, x - 2 + gung, y + 5, 4, 1, '#4a7a28'); } else if (st.sjuk === 'tagg') { U.rect(g, x - 1 + gung, y + 2, 2, 6, '#7a5a2c'); U.rect(g, x - 1 + gung, y + 2, 1, 6, '#a07c48'); } else { U.rect(g, x - 2 + gung, y + 2, 5, 4, '#5a4a50'); U.rect(g, x - 1 + gung, y + 2, 2, 1, '#8a7a80'); }
     }
     // verktyget vid fingret
-    if (P.ned && !nedTraff && E.verktyg && E.verktyg !== 'rontgen' && E.verktyg !== 'lupp' && iDjurytan(P.x, P.y)) { const ik = U.ikon(E.verktyg); g.drawImage(ik.c, Math.round(P.x - ik.w / 2), Math.round(P.y - ik.h - 4)); }
+    if (P.ned && !nedTraff && E.verktyg && E.verktyg !== 'rontgen' && E.verktyg !== 'ultraljud' && E.verktyg !== 'lupp' && iDjurytan(P.x, P.y)) { const ik = U.ikon(E.verktyg); g.drawImage(ik.c, Math.round(P.x - ik.w / 2), Math.round(P.y - ik.h - 4)); }
     // dra ut: första gångerna visar en hand hur man drar (m1)
     if (E.fas === 'behandling' && st?.typ === 'dra' && E.verktyg === st.v && !E.greppat && !P.ned && (L.dra | 0) < 2) {
       const d = E.r.reg[st.del]; if (d) { const ox = E.ax + d.x, oy = E.ay + d.y, ut = Math.min(1, (tid % 1.6) / 1.1), rikt = ox < E.ax + (r.bbox.x0 + r.bbox.x1) / 2 ? -1 : 1; pekare(ox + rikt * ut * 26, oy - ut * 14 + 10); if (ut > 0.4) text(g, T('dra_hit'), ox + rikt * 30, oy - 26, { align: 'c', color: K.vit, outline: K.kontur }); }
@@ -446,7 +447,7 @@ function pekare(x, y) {
 }
 // Luppen och röntgenplattan förstorar inte (Drömgården: 1 bildpunkt = 2×2 överallt, aldrig blandade storlekar).
 // De ligger ovanför fingret och visar det som finns just där, i samma skala.
-function sikte(x, y) { return E && E.verktyg === 'rontgen' ? [x, Math.max(28, y - 35)] : E && E.verktyg === 'lupp' ? [x, y - 24] : [x, y]; }
+function sikte(x, y) { return E && (E.verktyg === 'rontgen' || E.verktyg === 'ultraljud') ? [x, Math.max(28, y - 35)] : E && E.verktyg === 'lupp' ? [x, y - 24] : [x, y]; }
 function lupp(px, py) {
   const cx = Math.round(px), cy = Math.round(py) - 24, R = 13;
   for (let y = -R - 2; y <= R + 2; y++) for (let x = -R - 2; x <= R + 2; x++) {
@@ -457,6 +458,32 @@ function lupp(px, py) {
     else if (x + y < -R * 0.9 && d > R - 3) { g.fillStyle = 'rgba(255,248,236,0.35)'; g.fillRect(cx + x, cy + y, 1, 1); }
   }
   for (let i = 0; i < 9; i++) { U.rect(g, cx + 9 + i, cy + 9 + i, 3, 3, K.kontur); U.rect(g, cx + 10 + i, cy + 10 + i, 1, 1, K.tra1); }
+}
+// s4: ultraljudets skärm – en solfjäder med brus, och i magen en strumpa eller valpar
+function ultraljudFonster(px, py) {
+  const w = 64, h = 50, x = Math.round(Math.max(3, Math.min(V.W - w - 3, px - w / 2))), y = Math.round(Math.max(3, py - h - 10));
+  U.rect(g, x - 3, y - 3, w + 6, h + 6, K.kontur); U.rect(g, x - 2, y - 2, w + 4, h + 4, '#6a7080'); U.rect(g, x - 2, y - 2, w + 4, 1, '#b0b8c8');
+  U.rect(g, x, y, w, h, '#0c1014');
+  const ax = x + w / 2, f = Math.floor(tid * 6);
+  for (let yy = 2; yy < h - 1; yy++) for (let xx = 0; xx < w; xx++) {
+    const dx = xx + x - ax, vinkel = Math.atan2(dx, yy), r = Math.hypot(dx, yy);
+    if (Math.abs(vinkel) > 0.62 || r > h - 2) continue;
+    const n = ((xx * 73 + yy * 151 + f * 37) % 97) / 97;
+    if (n > 0.72) U.rect(g, x + xx, y + yy, 1, 1, n > 0.92 ? '#8a96a4' : '#3a4450');
+  }
+  const [qx, qy] = sikte(px, py), del = delVid(qx, qy);
+  if (del === 'mage' || del === 'kropp') {
+    const cx = Math.round(ax), cy = y + 28;
+    if (E.fall.sjuk.includes('mage') && !E.ute.mage) {   // en randig strumpa
+      for (let i = 0; i < 9; i++) U.rect(g, cx - 4, cy - 10 + i, 4, 1, i % 3 === 2 ? '#8a96a4' : '#e8f0f8');
+      for (let i = 0; i < 4; i++) U.rect(g, cx - 4 + i * 2, cy - 1, 2, 4, i % 2 ? '#8a96a4' : '#e8f0f8');
+    }
+    if (E.fall.sjuk.includes('valpar') && !E.ute.valpar) for (const [ox, oy] of [[-9, -6], [3, -2]]) {   // två valpar som ligger hoprullade
+      U.rect(g, cx + ox, cy + oy, 8, 5, '#c8d0dc'); U.rect(g, cx + ox + 1, cy + oy - 1, 6, 1, '#c8d0dc'); U.rect(g, cx + ox + 6, cy + oy - 3, 3, 3, '#e8f0f8');
+      if (Math.sin(tid * 9 + ox) > 0) U.rect(g, cx + ox + 3, cy + oy + 1, 2, 2, '#e85060');
+    }
+  }
+  U.rect(g, Math.round(px) - 4, y + h + 3, 9, 5, K.kontur); U.rect(g, Math.round(px) - 3, y + h + 3, 7, 3, '#c8ccd8');
 }
 function rontgenFonster(px, py) {
   const w = 64, h = 50, x = Math.round(Math.max(3, Math.min(V.W - w - 3, px - w / 2))), y = Math.round(Math.max(3, py - h - 10));

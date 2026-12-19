@@ -23,6 +23,11 @@ export const SJUK = {
     steg: [{ v: 'schampo', typ: 'gnid', del: 'kropp', mangd: 1.4, text: 'st_schampo' }, { v: 'dusch', typ: 'gnid', del: 'kropp', mangd: 1.1, text: 'st_dusch' }, { v: 'handduk', typ: 'gnid', del: 'kropp', mangd: 0.9, text: 'st_handduk' }] },
   benbrott: { niva: 2, maskin: 'rontgen', pris: 55, ledtradar: [{ v: 'hand', del: ['framben', 'tass_fram'], fynd: 'fy_ben1', ont: 1 }, { v: 'rontgen', del: ['framben'], fynd: 'fy_ben2', hall: 1.1 }],
     steg: [{ v: 'spruta', typ: 'hall', del: 'framben', tid: 1, text: 'st_bedov' }, { v: 'gips', typ: 'gnid', del: 'framben', mangd: 1, text: 'st_gips' }] },
+  // s4: ultraljudet ser in i magen (arter = vilka djur som kan få det)
+  mage: { niva: 6, maskin: 'ultraljud', pris: 46, arter: ['hund', 'katt', 'kanin', 'marsvin', 'hamster', 'gris', 'lamm', 'rav', 'fol'], ledtradar: [{ v: 'hand', del: ['mage', 'kropp'], fynd: 'fy_mage1', ont: 1 }, { v: 'ultraljud', del: ['mage', 'kropp'], fynd: 'fy_mage2' }],
+    steg: [{ v: 'medicin', typ: 'hall', del: 'mun', tid: 0.8, text: 'st_mage1' }, { v: 'spruta', typ: 'hall', del: 'nacke', tid: 0.8, text: 'st_mage2' }] },
+  valpar: { niva: 6, maskin: 'ultraljud', pris: 50, arter: ['hund', 'katt', 'kanin', 'gris', 'lamm'], ledtradar: [{ v: 'stetoskop', del: ['mage', 'kropp', 'brost'], fynd: 'fy_valp1' }, { v: 'ultraljud', del: ['mage', 'kropp'], fynd: 'fy_valp2' }],
+    steg: [{ v: 'medicin', typ: 'hall', del: 'mun', tid: 0.8, text: 'st_valp' }] },
   // s1: besvär som bara en art får (art)
   nabb: { niva: 6, art: 'papegoja', pris: 44, ledtradar: [{ v: 'lupp', del: ['mun', 'huvud'], fynd: 'fy_nabb' }],
     steg: [{ v: 'fil', typ: 'gnid', del: 'mun', mangd: 0.7, text: 'st_nabb' }] },
@@ -33,14 +38,14 @@ export const SJUK = {
 };
 
 // verktygslådan i den ordning den visas
-export const VERKTYG = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'klotang', 'pincett', 'fastingtang', 'salva', 'sprit', 'bomull', 'droppar', 'medicin', 'spruta', 'nal', 'forband', 'fil', 'gips', 'schampo', 'dusch', 'handduk'];
+export const VERKTYG = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'ultraljud', 'klotang', 'pincett', 'fastingtang', 'salva', 'sprit', 'bomull', 'droppar', 'medicin', 'spruta', 'nal', 'forband', 'fil', 'gips', 'schampo', 'dusch', 'handduk'];
 // verktyg som kräver en maskin
-export const VERKTYG_KRAV = { rontgen: 'rontgen', gips: 'rontgen', schampo: 'badkar', dusch: 'badkar', handduk: 'badkar' };
+export const VERKTYG_KRAV = { ultraljud: 'ultraljud', rontgen: 'rontgen', gips: 'rontgen', schampo: 'badkar', dusch: 'badkar', handduk: 'badkar' };
 // verktygen öppnas per nivå (apprapporten u2: första patienten har fyra verktyg, sedan kommer ett nytt i taget).
 // Salvan kommer efter första botade patienten, så att «Nytt!» syns redan andra gången.
-export const VERKTYG_NIVA = { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1, fastingtang: 2, sprit: 2, spruta: 2, otoskop: 3, bomull: 3, droppar: 3, stetoskop: 4, termometer: 4, medicin: 4, nal: 5, forband: 5, fil: 6 };
+export const VERKTYG_NIVA = { hand: 1, lupp: 1, klotang: 1, pincett: 1, salva: 1, rontgen: 1, gips: 1, schampo: 1, dusch: 1, handduk: 1, fastingtang: 2, sprit: 2, spruta: 2, otoskop: 3, bomull: 3, droppar: 3, stetoskop: 4, termometer: 4, medicin: 4, nal: 5, forband: 5, fil: 6, ultraljud: 6 };
 // verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
-export const UNDERSOK = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen'];
+export const UNDERSOK = ['hand', 'lupp', 'stetoskop', 'termometer', 'otoskop', 'rontgen', 'ultraljud'];
 export function verktygOk(v) {
   if (VERKTYG_KRAV[v] && !L.agt[VERKTYG_KRAV[v]]) return false;
   if (v === 'salva' && L.botade < 1 && L.niva < 2) return false;
@@ -49,7 +54,7 @@ export function verktygOk(v) {
 // alla verktyg ett fall behöver
 export const sjukVerktyg = (k) => [...SJUK[k].ledtradar.map((l) => l.v), ...SJUK[k].steg.map((s) => s.v)];
 // hålltid vid undersökning
-export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0 };
+export const HALL = { hand: 0.45, lupp: 0.5, stetoskop: 0.9, termometer: 1.1, otoskop: 0.7, rontgen: 1.0, ultraljud: 1.0 };
 
 export const ART_NIVA = { hund: 1, katt: 1, kanin: 1, marsvin: 2, gris: 3, hamster: 3, lamm: 4, rav: 5, igelkott: 6, papegoja: 6, fol: 7, skoldpadda: 7 };
 export const NAMN = ['Bella', 'Sigge', 'Molly', 'Lufsen', 'Nala', 'Pricken', 'Doris', 'Kexet', 'Milo', 'Tussan', 'Bamse', 'Luna', 'Ozzy', 'Fia', 'Morris', 'Elsa', 'Pelle', 'Smulan', 'Rocky', 'Ville', 'Saga', 'Nisse', 'Ronja', 'Bosse', 'Kanel', 'Muffin', 'Toffee', 'Pippi', 'Leo', 'Majken'];
@@ -61,7 +66,7 @@ export const BUTIK = [
   { id: 'matta', typ: 'dekor', ikon: 'matta', pris: 60, niva: 1, rum: 'vantrum', text: 'bu_matta' },
   { id: 'soffa', typ: 'dekor', ikon: 'soffa', pris: 110, niva: 2, rum: 'vantrum', text: 'bu_soffa' },
   { id: 'akvarium', typ: 'dekor', ikon: 'akvarium', pris: 160, niva: 3, rum: 'vantrum', text: 'bu_akvarium' },
-  // Ultraljudet visas inte förrän maskinen finns i spelet (apprapporten u7)
+  { id: 'ultraljud', typ: 'maskin', ikon: 'ultraljud', pris: 260, niva: 6, rum: 'undersok', text: 'bu_ultraljud' },   // s4
 ];
 
 export const xpTill = (n) => 30 + (n - 1) * 25;
@@ -96,7 +101,7 @@ export function tillgangligaSjuk() { return Object.entries(SJUK).filter(([k, s])
 export function nyttFall() {
   const arter = Object.keys(ARTER).filter((a) => (ART_NIVA[a] || 1) <= L.niva);
   const art = slump(arter), utan = ARTER[art].utan || [];
-  const pool = tillgangligaSjuk().filter((s) => (!SJUK[s].art || SJUK[s].art === art) && !utan.includes(s));
+  const pool = tillgangligaSjuk().filter((s) => (!SJUK[s].art || SJUK[s].art === art) && (!SJUK[s].arter || SJUK[s].arter.includes(art)) && !utan.includes(s));
   // svårare fall ju högre nivå: fler sjukdomar på samma djur
   let n = 1; if (L.niva >= 4 && Math.random() < 0.35) n = 2; if (L.niva >= 7 && Math.random() < 0.3) n = 3;
   // nya saker först: en sjukdom som aldrig setts kommer gärna direkt

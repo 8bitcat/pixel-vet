@@ -19,7 +19,7 @@ export default {
   v_hand: 'Raba', v_lupp: 'Lup', v_stetoskop: 'Stetoskop', v_termometer: 'Termometer', v_otoskop: 'Otoskop', v_rontgen: 'Rontgen', v_klotang: 'Gunting', v_pincett: 'Pinset',
   v_fastingtang: 'Pengait', v_salva: 'Salep', v_sprit: 'Alkohol', v_bomull: 'Kapas', v_droppar: 'Tetes', v_medicin: 'Obat', v_spruta: 'Suntikan', v_nal: 'Jarum',
   v_forband: 'Perban', v_gips: 'Gips', v_schampo: 'Sampo', v_dusch: 'Pancuran', v_handduk: 'Handuk',
-  bu_badkar: 'Bak mandi – cuci hewan berlumpur', bu_rontgen: 'Rontgen – temukan tulang patah', bu_matta: 'Karpet empuk', bu_soffa: 'Sofa untuk pemilik', bu_akvarium: 'Akuarium', bu_ultraljud: 'USG – segera',
+  bu_badkar: 'Bak mandi – cuci hewan berlumpur', bu_rontgen: 'Rontgen – temukan tulang patah', bu_matta: 'Karpet empuk', bu_soffa: 'Sofa untuk pemilik', bu_akvarium: 'Akuarium', bu_ultraljud: 'USG – lihat ke dalam perut',
   a_hund: 'anjing', a_katt: 'kucing', a_kanin: 'kelinci', a_marsvin: 'marmut', a_gris: 'babi mini', a_lamm: 'anak domba', a_rav: 'rubah',
   meny: 'Menu', ljud: 'Suara', musik: 'Musik', sprak: 'Bahasa', sa_spelar: 'Cara bermain', aterstall: 'Pulihkan pembelian', betygsatt: 'Beri nilai',
   fler_spel: 'Game lainnya', integritet: 'Privasi', pa: 'Nyala', av: 'Mati', dagens: 'Pasien hari ini {n}/{m}', dagens_gava: 'Hadiah hari ini: +{n} koin!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'landak', a_papegoja: 'burung beo', a_fol: 'anak kuda', a_skoldpadda: 'kura-kura', sym_nabb: '{namn} susah makan biji-bijian.', sym_skal: '{namn} jatuh dari batu.', sym_taggar: '{namn} mencoba meraih sesuatu di punggungnya.', dia_nabb: 'Paruh terlalu panjang', dia_skal: 'Cangkang retak', dia_taggar: 'Daun di duri', fy_nabb: 'Paruhnya tumbuh terlalu panjang!', fy_skal1: 'Aduh! Cangkangnya sakit.', fy_skal2: 'Ada retakan di cangkang!', fy_taggar: 'Ada daun yang tersangkut!', st_nabb: 'Kikir paruhnya', st_taggar: 'Pegang daunnya lalu tarik', st_skal1: 'Bersihkan retakannya', st_skal2: 'Oleskan salep di retakan', sk_nabb: 'Kikir', sk_taggar: 'Cabut', sk_skal1: 'Bersihkan', sk_skal2: 'Salep', v_fil: 'Kikir',
   // s2: djuralbumet
   album: 'Album hewan', album_ny: 'Kartu baru di album!', album_antal: '{n} dari {m} hewan',
+  // s4: ultraljudet
+  v_ultraljud: 'USG', sym_mage: '{namn} tidak mau makan dan perutnya keras.', sym_valpar: '{namn} lelah dan makan banyak sekali.', dia_mage: 'Menelan kaus kaki', dia_valpar: 'Hamil', fy_mage1: 'Aduh! Perutnya sakit.', fy_mage2: 'Dia menelan kaus kaki!', fy_valp1: 'Ada beberapa jantung kecil berdetak!', fy_valp2: 'Ada bayi di dalam perut!', st_mage1: 'Beri obat agar kaus kakinya keluar', st_mage2: 'Beri cairan dengan suntikan', st_valp: 'Beri vitamin untuk induknya', sk_mage1: 'Obat', sk_mage2: 'Cairan', sk_valp: 'Vitamin',
 };

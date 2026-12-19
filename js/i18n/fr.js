@@ -19,7 +19,7 @@ export default {
   v_hand: 'Toucher', v_lupp: 'Loupe', v_stetoskop: 'Stéthoscope', v_termometer: 'Thermomètre', v_otoskop: 'Otoscope', v_rontgen: 'Radio', v_klotang: 'Pince', v_pincett: 'Pincette',
   v_fastingtang: 'Tire-tique', v_salva: 'Pommade', v_sprit: 'Alcool', v_bomull: 'Coton', v_droppar: 'Gouttes', v_medicin: 'Médicament', v_spruta: 'Seringue', v_nal: 'Aiguille',
   v_forband: 'Bandage', v_gips: 'Plâtre', v_schampo: 'Shampooing', v_dusch: 'Douche', v_handduk: 'Serviette',
-  bu_badkar: 'Baignoire – lave les animaux boueux', bu_rontgen: 'Radio – trouve les os cassés', bu_matta: 'Tapis doux', bu_soffa: 'Canapé pour les maîtres', bu_akvarium: 'Aquarium', bu_ultraljud: 'Échographe – bientôt',
+  bu_badkar: 'Baignoire – lave les animaux boueux', bu_rontgen: 'Radio – trouve les os cassés', bu_matta: 'Tapis doux', bu_soffa: 'Canapé pour les maîtres', bu_akvarium: 'Aquarium', bu_ultraljud: 'Échographie – voir dans le ventre',
   a_hund: 'chien', a_katt: 'chat', a_kanin: 'lapin', a_marsvin: "cochon d'Inde", a_gris: 'mini-cochon', a_lamm: 'agneau', a_rav: 'renard',
   meny: 'Menu', ljud: 'Son', musik: 'Musique', sprak: 'Langue', sa_spelar: 'Comment jouer', aterstall: 'Restaurer les achats', betygsatt: 'Noter le jeu',
   fler_spel: 'Plus de jeux', integritet: 'Confidentialité', pa: 'Activé', av: 'Désactivé', dagens: 'Patients du jour {n}/{m}', dagens_gava: 'Cadeau du jour : +{n} pièces!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'hérisson', a_papegoja: 'perroquet', a_fol: 'poulain', a_skoldpadda: 'tortue', sym_nabb: '{namn} a du mal à manger ses graines.', sym_skal: '{namn} est tombé de son rocher.', sym_taggar: '{namn} essaie de gratter quelque chose sur son dos.', dia_nabb: 'Bec trop long', dia_skal: 'Carapace fendue', dia_taggar: 'Feuille dans les piquants', fy_nabb: 'Le bec est trop long !', fy_skal1: 'Aïe ! La carapace fait mal.', fy_skal2: 'Une fente dans la carapace !', fy_taggar: 'Une feuille est coincée !', st_nabb: 'Lime le bec plus court', st_taggar: 'Attrape la feuille et retire-la', st_skal1: 'Nettoie la fente', st_skal2: 'Mets de la pommade', sk_nabb: 'Limer', sk_taggar: 'Retirer', sk_skal1: 'Nettoyer', sk_skal2: 'Pommade', v_fil: 'Lime',
   // s2: djuralbumet
   album: 'Album des animaux', album_ny: 'Nouvelle carte dans ton album !', album_antal: '{n} sur {m} animaux',
+  // s4: ultraljudet
+  v_ultraljud: 'Échographe', sym_mage: '{namn} ne veut pas manger et a le ventre dur.', sym_valpar: '{namn} est fatigué et mange beaucoup.', dia_mage: 'A avalé une chaussette', dia_valpar: 'Attend des bébés', fy_mage1: 'Aïe ! Le ventre fait mal.', fy_mage2: 'Une chaussette dans le ventre !', fy_valp1: 'Plusieurs petits coeurs battent !', fy_valp2: 'Il y a des bébés dans le ventre !', st_mage1: 'Donne un remède pour faire sortir la chaussette', st_mage2: 'Donne à boire avec la seringue', st_valp: 'Donne des vitamines à la maman', sk_mage1: 'Remède', sk_mage2: 'Boire', sk_valp: 'Vitamines',
 };

@@ -19,7 +19,7 @@ export default {
   v_hand: 'Dokun', v_lupp: 'Büyüteç', v_stetoskop: 'Stetoskop', v_termometer: 'Termometre', v_otoskop: 'Otoskop', v_rontgen: 'Röntgen', v_klotang: 'Makas', v_pincett: 'Cımbız',
   v_fastingtang: 'Kanca', v_salva: 'Merhem', v_sprit: 'Alkol', v_bomull: 'Pamuk', v_droppar: 'Damla', v_medicin: 'İlaç', v_spruta: 'Şırınga', v_nal: 'İğne',
   v_forband: 'Bandaj', v_gips: 'Alçı', v_schampo: 'Şampuan', v_dusch: 'Duş', v_handduk: 'Havlu',
-  bu_badkar: 'Küvet – çamurlu hayvanları yıka', bu_rontgen: 'Röntgen – kırık kemikleri bul', bu_matta: 'Yumuşak halı', bu_soffa: 'Sahipler için kanepe', bu_akvarium: 'Akvaryum', bu_ultraljud: 'Ultrason – yakında',
+  bu_badkar: 'Küvet – çamurlu hayvanları yıka', bu_rontgen: 'Röntgen – kırık kemikleri bul', bu_matta: 'Yumuşak halı', bu_soffa: 'Sahipler için kanepe', bu_akvarium: 'Akvaryum', bu_ultraljud: 'Ultrason – karnın içine bak',
   a_hund: 'köpek', a_katt: 'kedi', a_kanin: 'tavşan', a_marsvin: 'kobay', a_gris: 'mini domuz', a_lamm: 'kuzu', a_rav: 'tilki',
   meny: 'Menü', ljud: 'Ses', musik: 'Müzik', sprak: 'Dil', sa_spelar: 'Nasıl oynanır', aterstall: 'Satın alımları geri yükle', betygsatt: 'Oyunu puanla',
   fler_spel: 'Daha fazla oyun', integritet: 'Gizlilik', pa: 'Açık', av: 'Kapalı', dagens: 'Bugünün hastaları {n}/{m}', dagens_gava: 'Günün hediyesi: +{n} altın!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'hamster', a_igelkott: 'kirpi', a_papegoja: 'papağan', a_fol: 'tay', a_skoldpadda: 'kaplumbağa', sym_nabb: '{namn} tohumları düzgün yiyemiyor.', sym_skal: '{namn} bir taştan düştü.', sym_taggar: '{namn} sırtındaki bir şeye uzanmaya çalışıyor.', dia_nabb: 'Çok uzun gaga', dia_skal: 'Çatlak kabuk', dia_taggar: 'Dikenlerde yaprak', fy_nabb: 'Gaga çok uzamış!', fy_skal1: 'Ay! Kabuğu acıyor.', fy_skal2: 'Kabukta bir çatlak!', fy_taggar: 'Bir yaprak takılmış!', st_nabb: 'Gagayı törpüle', st_taggar: 'Yaprağı tut ve çek', st_skal1: 'Çatlağı temizle', st_skal2: 'Çatlağa merhem sür', sk_nabb: 'Törpüle', sk_taggar: 'Çek', sk_skal1: 'Temizle', sk_skal2: 'Merhem', v_fil: 'Törpü',
   // s2: djuralbumet
   album: 'Hayvan albümü', album_ny: 'Albümde yeni kart!', album_antal: '{n}/{m} hayvan',
+  // s4: ultraljudet
+  v_ultraljud: 'Ultrason', sym_mage: '{namn} yemek yemiyor ve karnı sert.', sym_valpar: '{namn} yorgun ve çok yiyor.', dia_mage: 'Çorap yutmuş', dia_valpar: 'Yavru bekliyor', fy_mage1: 'Ay! Karnı ağrıyor.', fy_mage2: 'Bir çorap yutmuş!', fy_valp1: 'Birkaç minik kalp atıyor!', fy_valp2: 'Karnında yavrular var!', st_mage1: 'Çorap çıksın diye ilaç ver', st_mage2: 'Şırıngayla sıvı ver', st_valp: 'Anneye vitamin ver', sk_mage1: 'İlaç', sk_mage2: 'Sıvı', sk_valp: 'Vitamin',
 };

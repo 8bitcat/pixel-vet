@@ -19,7 +19,7 @@ export default {
   v_hand: 'Mano', v_lupp: 'Lente', v_stetoskop: 'Stetoscopio', v_termometer: 'Termometro', v_otoskop: 'Otoscopio', v_rontgen: 'Raggi X', v_klotang: 'Forbicine', v_pincett: 'Pinzetta',
   v_fastingtang: 'Toglizecche', v_salva: 'Pomata', v_sprit: 'Alcol', v_bomull: 'Cotone', v_droppar: 'Gocce', v_medicin: 'Medicina', v_spruta: 'Siringa', v_nal: 'Ago',
   v_forband: 'Benda', v_gips: 'Gesso', v_schampo: 'Shampoo', v_dusch: 'Doccia', v_handduk: 'Telo',
-  bu_badkar: 'Vasca – lava gli animali infangati', bu_rontgen: 'Raggi X – trova le ossa rotte', bu_matta: 'Tappeto morbido', bu_soffa: 'Divano per i padroni', bu_akvarium: 'Acquario', bu_ultraljud: 'Ecografo – presto',
+  bu_badkar: 'Vasca – lava gli animali infangati', bu_rontgen: 'Raggi X – trova le ossa rotte', bu_matta: 'Tappeto morbido', bu_soffa: 'Divano per i padroni', bu_akvarium: 'Acquario', bu_ultraljud: 'Ecografo – guarda nella pancia',
   a_hund: 'cane', a_katt: 'gatto', a_kanin: 'coniglio', a_marsvin: 'cavia', a_gris: 'maialino', a_lamm: 'agnello', a_rav: 'volpe',
   meny: 'Menu', ljud: 'Suoni', musik: 'Musica', sprak: 'Lingua', sa_spelar: 'Come si gioca', aterstall: 'Ripristina acquisti', betygsatt: 'Vota il gioco',
   fler_spel: 'Altri giochi', integritet: 'Privacy', pa: 'Attivo', av: 'Spento', dagens: 'Pazienti di oggi {n}/{m}', dagens_gava: 'Regalo di oggi: +{n} monete!',
@@ -43,4 +43,6 @@ export default {
   a_hamster: 'criceto', a_igelkott: 'riccio', a_papegoja: 'pappagallo', a_fol: 'puledro', a_skoldpadda: 'tartaruga', sym_nabb: '{namn} fatica a mangiare i semi.', sym_skal: '{namn} è caduto da un sasso.', sym_taggar: '{namn} cerca di raggiungere qualcosa sulla schiena.', dia_nabb: 'Becco troppo lungo', dia_skal: 'Guscio incrinato', dia_taggar: 'Foglia tra gli aculei', fy_nabb: 'Il becco è cresciuto troppo!', fy_skal1: 'Ahi! Il guscio fa male.', fy_skal2: 'Una crepa nel guscio!', fy_taggar: 'Una foglia è incastrata!', st_nabb: 'Lima il becco', st_taggar: 'Afferra la foglia e tirala via', st_skal1: 'Pulisci la crepa', st_skal2: 'Spalma la pomata', sk_nabb: 'Limare', sk_taggar: 'Estrai', sk_skal1: 'Pulire', sk_skal2: 'Pomata', v_fil: 'Lima',
   // s2: djuralbumet
   album: 'Album degli animali', album_ny: 'Nuova carta nel tuo album!', album_antal: '{n} di {m} animali',
+  // s4: ultraljudet
+  v_ultraljud: 'Ecografo', sym_mage: '{namn} non vuole mangiare e ha la pancia dura.', sym_valpar: '{namn} è stanco e mangia tantissimo.', dia_mage: 'Ha mangiato un calzino', dia_valpar: 'Aspetta cuccioli', fy_mage1: 'Ahi! La pancia fa male.', fy_mage2: 'Ha mangiato un calzino!', fy_valp1: 'Battono tanti piccoli cuori!', fy_valp2: 'Ci sono cuccioli nella pancia!', st_mage1: 'Dai la medicina per far uscire il calzino', st_mage2: 'Dai liquidi con la siringa', st_valp: 'Dai vitamine alla mamma', sk_mage1: 'Medicina', sk_mage2: 'Liquidi', sk_valp: 'Vitamine',
 };
