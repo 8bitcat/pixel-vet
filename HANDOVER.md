@@ -1,6 +1,6 @@
 # Pixel Vet – överlämning (22 dec 2026)
 
-Omritningen med Opus 5.6 är klar och ute som 1.0.6 (självuppdatering). Före och efter:
+Omritningen med Opus 5.6 är klar och ute som självuppdatering (1.0.6, rättning 1.0.7). Appversion 1.1 (bygge 2) väntar på granskning sedan 22 dec. Före och efter:
 https://kingensdator.taildec823.ts.net/rapport/pixel-vet-omritning/
 
 Rapportvalen från tornet (35 st: u1–u8, m1–m4, a1–a8, s1–s9, p1–p6) är byggda och rapporterade (35/35).
@@ -10,12 +10,12 @@ Detaljer per del står i [BESLUT.md](BESLUT.md).
 
 | Vad | Läge |
 |---|---|
-| Spelet (självuppdatering) | 1.0.6 på https://8bitcat.github.io/pixel-vet/ (version.json + zip) |
-| iOS-bygge | 1.0 (1), ute i App Store (READY_FOR_SALE). Har push-rätten och pluginet. |
+| Spelet (självuppdatering) | 1.0.7 på https://8bitcat.github.io/pixel-vet/ (version.json + zip) |
+| iOS-bygge | 1.0 (1) ute i App Store. 1.1 (2) WAITING_FOR_REVIEW, inskick 34b60607, även i TestFlight. Har push-rätten och pluginet. |
 | Server | https://pixelvet.8bitcat.io (Cloudflare Worker, gratisnivån): pushkoder, kom-tillbaka-push dag 13–17, /asn |
 | App Privacy | DEVICE_ID (statistik + push), produktinteraktion, diagnostik, köphistorik – inte kopplat, ingen spårning |
 | Köp | starter, allt, mynt1, mynt3 (READY_TO_SUBMIT) + bondgard, vilda (29 kr / 2,99 USD) skapas med `asc-iap.mjs allt` |
-| Produktsidan | 15 språk, 5 skärmbilder × 3 storlekar per språk, förhandsfilm 20 s (en-US) |
+| Produktsidan | 15 språk, 6 skärmbilder × 3 storlekar per språk, förhandsfilm 20 s (en-US) |
 
 ## Verktyg
 
@@ -28,8 +28,7 @@ Detaljer per del står i [BESLUT.md](BESLUT.md).
 
 ## Kvar / att veta
 
-- Skärmbilderna och förhandsfilmen i App Store visar grafiken före omritningen och saknar veterinären, avdelningen och
-  operationssalen. Nya bilder och ny film i nästa appversion (`storebilder.mjs` + `asc-app.mjs bilder --om`).
+- Medan 1.1 granskas går ingen självuppdatering ut. Bygg i stället ett nytt bygge till TestFlight.
 - ASC-nyckeln delas med andra sessioner och får ofta 429. Verktygen väntar själva. Pausfilen är
   `D:\GamesProjects\_lock\asc-paus.json`.
 - Bonuspunkterna (In-App Event, Game Center, PPO) görs när appen är ute.

@@ -110,3 +110,10 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - På låga skärmar (iPhone SE) visas inte ultraljudets skärm och medicinskåpet när badkaret och röntgen finns, så att inget täcker fönstret.
 - Före och efter: https://kingensdator.taildec823.ts.net/rapport/pixel-vet-omritning/ (45 vyer, `node tools/omritning.mjs fore|efter`).
 - App Store-bilderna och förhandsfilmen visar den gamla grafiken. De tas om i nästa appversion.
+- 1.0.7 (självuppdatering): pratbubblan ligger under tidsmätaren vid akutfall. Mätaren skar av texten upptill.
+
+## 2026-12-22 – Appversion 1.1 (bygge 2) till App Review
+- Inskick 34b60607-5689-4508-a9db-428eba586ac8, AFTER_APPROVAL, 174 länder (inte Kina). Bygge 2 innehåller spelversion 1.0.7.
+- Nytt: appikon och startskärm med den omritade hunden, 6 skärmbilder × 3 storlekar × 15 språk (resultatet med stjärnor och vårdavdelningen är nya motiv) och förhandsfilm (en-US).
+- Texterna nämner akutfall, vårdavdelning, operation och vilda djur. «Inga tidsgränser» är borttaget, eftersom akutfallen har 80 sekunder.
+- Kontroller: inskickskoll 0 fel, likhetskoll högst 20 %, APPLE-FEL.md, NAMNVAL.md (spelet står inte där, namnet behålls).
