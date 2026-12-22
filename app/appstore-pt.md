@@ -31,11 +31,14 @@ Com as moedas dos donos felizes, compre uma banheira para bichos enlameados, um 
 MAIS ANIMAIS CONFORME VOCÊ AVANÇA
 Primeiro cachorros, gatos e coelhos; depois porquinhos-da-índia, miniporcos, cordeiros e raposas. Novas ferramentas chegam a cada nível e, a partir do nível 4, um animal pode ter dois problemas ao mesmo tempo.
 
+EMERGÊNCIAS, ENFERMARIA E CIRURGIA
+Às vezes a ambulância traz um paciente urgente. Construa uma enfermaria onde os bichos dormem e se recuperam, e uma sala de cirurgia para os casos difíceis. Ajude também animais selvagens e depois solte-os pela janela.
+
 PACIENTES DO DIA
 Cure cinco pacientes por dia e ganhe um presente. Se quiser, um lembrete gentil avisa quando novos pacientes estão esperando.
 
 FEITO PARA JOGAR COM CALMA
-Sem anúncios, sem vidas e sem cronômetros. As estrelas mostram como você se saiu: três estrelas se escolher a ferramenta errada no máximo duas vezes. Tudo pode ser construído jogando; as compras opcionais só encurtam o caminho e ficam protegidas por uma pergunta para adultos.
+Sem anúncios e sem vidas. As estrelas mostram como você se saiu: três estrelas se escolher a ferramenta errada no máximo duas vezes. Tudo pode ser construído jogando; as compras opcionais só encurtam o caminho e ficam protegidas por uma pergunta para adultos.
 
 Não precisa de conta. Disponível em 15 idiomas.
 
@@ -44,7 +47,11 @@ Feito pela 8bitcat.
 
 **What's New**
 ```
-A primeira versão de Pixel Vet.
+Todos os gráficos foram redesenhados: todos os animais, a sala de espera, o consultório, a enfermaria e a sala de cirurgia.
+• Pelo mais macio, olhos novos e expressões mais claras
+• Novos desenhos para todas as ferramentas e botões
+• Jaleco branco e estetoscópio para o personagem veterinário
+• Novo ícone
 ```
 
 **Keywords**

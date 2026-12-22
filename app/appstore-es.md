@@ -31,11 +31,14 @@ Con las monedas de los dueños felices compras una bañera para las mascotas emb
 MÁS ANIMALES A MEDIDA QUE AVANZAS
 Primero perros, gatos y conejos; después cobayas, minicerdos, corderos y zorros. Llegan herramientas nuevas en cada nivel y, desde el nivel 4, un animal puede tener dos problemas a la vez.
 
+URGENCIAS, SALA DE REPOSO Y CIRUGÍA
+A veces la ambulancia trae un paciente urgente. Construye una sala donde los animales duermen y se recuperan, y un quirófano para los casos difíciles. Ayuda también a los animales salvajes y suéltalos después por la ventana.
+
 PACIENTES DEL DÍA
 Cura a cinco pacientes al día y gana un regalo. Si quieres, un aviso amable te dice cuándo hay nuevos pacientes esperando.
 
 PARA JUGAR CON CALMA
-Sin anuncios, sin vidas y sin cronómetros. Las estrellas muestran lo bien que lo hiciste: tres estrellas si eliges la herramienta equivocada dos veces como máximo. Todo se puede construir jugando; las compras opcionales solo acortan el camino y están protegidas por una pregunta para adultos.
+Sin anuncios y sin vidas. Las estrellas muestran lo bien que lo hiciste: tres estrellas si eliges la herramienta equivocada dos veces como máximo. Todo se puede construir jugando; las compras opcionales solo acortan el camino y están protegidas por una pregunta para adultos.
 
 No necesitas cuenta. Disponible en 15 idiomas.
 
@@ -44,7 +47,11 @@ Creado por 8bitcat.
 
 **What's New**
 ```
-La primera versión de Pixel Vet.
+Todos los gráficos se han dibujado de nuevo: todos los animales, la sala de espera, la consulta, la sala de reposo y el quirófano.
+• Pelaje más suave, ojos nuevos y expresiones más claras
+• Dibujos nuevos para cada herramienta y botón
+• Bata blanca y estetoscopio para el personaje veterinario
+• Nuevo icono
 ```
 
 **Keywords**

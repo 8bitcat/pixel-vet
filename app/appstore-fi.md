@@ -31,11 +31,14 @@ Tyytyväisten omistajien kolikoilla ostat kylpyammeen mutaisille eläimille, rö
 LISÄÄ ELÄIMIÄ, KUN KASVAT
 Ensin koiria, kissoja ja pupuja, sitten marsuja, minipossuja, karitsoja ja kettuja. Uusia työkaluja tulee taso tasolta, ja tasosta 4 alkaen eläimellä voi olla kaksi vaivaa yhtä aikaa.
 
+PÄIVYSTYS, VUODEOSASTO JA LEIKKAUKSET
+Joskus ambulanssi tuo kiireellisen potilaan. Rakenna vuodeosasto, jossa eläimet nukkuvat ja toipuvat, ja leikkaussali vaikeille tapauksille. Auta myös villieläimiä ja päästä ne sitten ulos ikkunasta.
+
 PÄIVÄN POTILAAT
 Paranna viisi potilasta päivässä ja saat lahjan. Jos haluat, lempeä muistutus kertoo, kun uusia potilaita odottaa.
 
 RAUHALLISTA PELAAMISTA
-Ei mainoksia, ei elämiä eikä ajastimia. Tähdet näyttävät, miten onnistuit: kolme tähteä, jos valitset väärän työkalun enintään kaksi kertaa. Kaiken voi rakentaa pelaamalla; vapaaehtoiset ostot vain lyhentävät matkaa, ja niitä suojaa aikuisille tarkoitettu kysymys.
+Ei mainoksia eikä elämiä. Tähdet näyttävät, miten onnistuit: kolme tähteä, jos valitset väärän työkalun enintään kaksi kertaa. Kaiken voi rakentaa pelaamalla; vapaaehtoiset ostot vain lyhentävät matkaa, ja niitä suojaa aikuisille tarkoitettu kysymys.
 
 Tiliä ei tarvita. Saatavilla 15 kielellä.
 
@@ -44,7 +47,11 @@ Tekijä: 8bitcat.
 
 **What's New**
 ```
-Pixel Vetin ensimmäinen versio.
+Kaikki grafiikka on piirretty uudelleen: kaikki eläimet, odotushuone, tutkimushuone, vuodeosasto ja leikkaussali.
+• Pehmeämpi turkki, uudet silmät ja selkeämmät ilmeet
+• Uudet kuvat kaikille työkaluille ja painikkeille
+• Eläinlääkärillä on nyt valkoinen takki ja stetoskooppi
+• Uusi sovelluskuvake
 ```
 
 **Keywords**

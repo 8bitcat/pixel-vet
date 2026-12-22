@@ -31,11 +31,14 @@ Dengan koin dari pemilik yang senang, belilah bak mandi untuk hewan berlumpur, r
 LEBIH BANYAK HEWAN SAAT KAMU NAIK LEVEL
 Pertama anjing, kucing, dan kelinci, lalu marmut, babi mini, anak domba, dan rubah. Alat baru datang di setiap level, dan mulai level 4 seekor hewan bisa punya dua masalah sekaligus.
 
+KASUS DARURAT, RUANG RAWAT, DAN OPERASI
+Kadang ambulans membawa pasien darurat. Bangun ruang rawat tempat hewan tidur dan memulihkan diri, serta ruang operasi untuk kasus sulit. Bantu juga hewan liar, lalu lepaskan mereka lewat jendela.
+
 PASIEN HARI INI
 Sembuhkan lima pasien sehari dan dapatkan hadiah. Kalau kamu mau, pengingat ramah akan memberi tahu saat ada pasien baru menunggu.
 
 DIBUAT UNTUK BERMAIN SANTAI
-Tanpa iklan, tanpa nyawa, dan tanpa batas waktu. Bintang menunjukkan hasilmu: tiga bintang jika kamu salah memilih alat paling banyak dua kali. Semuanya bisa dibangun dengan bermain; pembelian opsional hanya mempersingkat jalan dan dilindungi pertanyaan untuk orang dewasa.
+Tanpa iklan dan tanpa nyawa. Bintang menunjukkan hasilmu: tiga bintang jika kamu salah memilih alat paling banyak dua kali. Semuanya bisa dibangun dengan bermain; pembelian opsional hanya mempersingkat jalan dan dilindungi pertanyaan untuk orang dewasa.
 
 Tidak perlu akun. Tersedia dalam 15 bahasa.
 
@@ -44,7 +47,11 @@ Dibuat oleh 8bitcat.
 
 **What's New**
 ```
-Versi pertama Pixel Vet.
+Semua gambar digambar ulang: semua hewan, ruang tunggu, ruang periksa, ruang rawat, dan ruang operasi.
+• Bulu lebih lembut, mata baru, dan ekspresi lebih jelas
+• Gambar baru untuk semua alat dan tombol
+• Dokter hewan kini memakai jas putih dan stetoskop
+• Ikon aplikasi baru
 ```
 
 **Keywords**

@@ -31,11 +31,14 @@ Mutlu sahiplerden gelen altınlarla çamurlu hayvanlar için küvet, kırık bac
 BÜYÜDÜKÇE DAHA FAZLA HAYVAN
 Önce köpekler, kediler ve tavşanlar, sonra kobaylar, mini domuzlar, kuzular ve tilkiler. Yeni aletler seviye seviye gelir ve 4. seviyeden itibaren bir hayvanın aynı anda iki sorunu olabilir.
 
+ACİL VAKALAR, SERVİS VE AMELİYAT
+Bazen ambulans acil bir hasta getirir. Hayvanların uyuyup iyileştiği bir servis ve zor vakalar için bir ameliyathane kur. Yabani hayvanlara da yardım et, sonra onları pencereden doğaya bırak.
+
 GÜNÜN HASTALARI
 Günde beş hasta iyileştir, hediye kazan. İstersen nazik bir hatırlatma yeni hastalar beklediğinde sana haber verir.
 
 SAKİN OYUN İÇİN
-Reklam yok, can yok, süre yok. Yıldızlar ne kadar iyi yaptığını gösterir: yanlış aleti en fazla iki kez seçersen üç yıldız. Her şey oynayarak kurulabilir; isteğe bağlı satın alımlar sadece yolu kısaltır ve bir yetişkin sorusuyla korunur.
+Reklam yok, can yok. Yıldızlar ne kadar iyi yaptığını gösterir: yanlış aleti en fazla iki kez seçersen üç yıldız. Her şey oynayarak kurulabilir; isteğe bağlı satın alımlar sadece yolu kısaltır ve bir yetişkin sorusuyla korunur.
 
 Hesap gerekmez. 15 dilde mevcut.
 
@@ -44,7 +47,11 @@ Hesap gerekmez. 15 dilde mevcut.
 
 **What's New**
 ```
-Pixel Vet'in ilk sürümü.
+Tüm grafikler yeniden çizildi: bütün hayvanlar, bekleme odası, muayene odası, servis ve ameliyathane.
+• Daha yumuşak tüyler, yeni gözler ve daha net ifadeler
+• Tüm aletler ve düğmeler için yeni çizimler
+• Veterinerin artık beyaz önlüğü ve stetoskobu var
+• Yeni uygulama simgesi
 ```
 
 **Keywords**

@@ -31,11 +31,14 @@ Za mince od spokojených majitelů koupíš vanu pro zablácená zvířátka, re
 VÍC ZVÍŘAT, JAK ROSTEŠ
 Nejdřív psi, kočky a králíci, potom morčata, miniprasátka, jehňátka a lišky. Nové nástroje přibývají úroveň po úrovni a od úrovně 4 může mít zvířátko dva problémy najednou.
 
+NALÉHAVÉ PŘÍPADY, LŮŽKOVÉ ODDĚLENÍ A OPERACE
+Někdy sanitka přiveze naléhavého pacienta. Postav lůžkové oddělení, kde zvířátka spí a zotavují se, a operační sál pro těžké případy. Pomáhej i divokým zvířatům a pak je vypusť oknem.
+
 DNEŠNÍ PACIENTI
 Vyleč pět pacientů denně a získej dárek. Pokud chceš, jemné připomenutí ti dá vědět, když čekají noví pacienti.
 
 PRO KLIDNÉ HRANÍ
-Žádné reklamy, žádné životy a žádné časové limity. Hvězdy ukazují, jak se ti dařilo: tři hvězdy, když vybereš špatný nástroj nejvýš dvakrát. Všechno se dá postavit hraním; volitelné nákupy jen zkracují cestu a chrání je otázka pro dospělé.
+Žádné reklamy a žádné životy. Hvězdy ukazují, jak se ti dařilo: tři hvězdy, když vybereš špatný nástroj nejvýš dvakrát. Všechno se dá postavit hraním; volitelné nákupy jen zkracují cestu a chrání je otázka pro dospělé.
 
 Není potřeba účet. K dispozici v 15 jazycích.
 
@@ -44,7 +47,11 @@ Vytvořilo 8bitcat.
 
 **What's New**
 ```
-První verze hry Pixel Vet.
+Veškerá grafika je překreslená: všechna zvířata, čekárna, ordinace, lůžkové oddělení i operační sál.
+• Jemnější srst, nové oči a zřetelnější výrazy
+• Nové obrázky všech nástrojů a tlačítek
+• Bílý plášť a stetoskop pro postavu veterináře
+• Nová ikona aplikace
 ```
 
 **Keywords**

@@ -31,11 +31,14 @@ Mit den Münzen zufriedener Besitzer kaufst du eine Badewanne für matschige Tie
 MEHR TIERE, JE WEITER DU KOMMST
 Zuerst Hunde, Katzen und Kaninchen, dann Meerschweinchen, Minischweine, Lämmer und Füchse. Neue Werkzeuge kommen Level für Level, und ab Level 4 kann ein Tier zwei Probleme auf einmal haben.
 
+NOTFÄLLE, STATION UND OPERATIONEN
+Manchmal bringt der Krankenwagen einen dringenden Fall. Baue eine Station, auf der die Tiere schlafen und sich erholen, und einen Operationssaal für schwierige Fälle. Hilf auch Wildtieren und lass sie danach durchs Fenster frei.
+
 PATIENTEN DES TAGES
 Heile fünf Patienten am Tag und hol dir ein Geschenk. Wenn du möchtest, erinnert dich ein sanfter Hinweis, sobald neue Patienten warten.
 
 FÜR ENTSPANNTES SPIELEN
-Keine Werbung, keine Leben und keine Timer. Sterne zeigen, wie gut du warst: drei Sterne, wenn du höchstens zweimal das falsche Werkzeug wählst. Alles lässt sich durch Spielen bauen; optionale Käufe verkürzen nur den Weg und sind durch eine Elternfrage geschützt.
+Keine Werbung und keine Leben. Sterne zeigen, wie gut du warst: drei Sterne, wenn du höchstens zweimal das falsche Werkzeug wählst. Alles lässt sich durch Spielen bauen; optionale Käufe verkürzen nur den Weg und sind durch eine Elternfrage geschützt.
 
 Kein Konto nötig. In 15 Sprachen verfügbar.
 
@@ -44,7 +47,11 @@ Von 8bitcat.
 
 **What's New**
 ```
-Die erste Version von Pixel Vet.
+Die gesamte Grafik wurde neu gezeichnet: alle Tiere, das Wartezimmer, der Behandlungsraum, die Station und der Operationssaal.
+• Weicheres Fell, neue Augen und klarere Gesichter
+• Neue Bilder für alle Werkzeuge und Tasten
+• Weißer Kittel und Stethoskop für die Tierarztfigur
+• Neues App-Symbol
 ```
 
 **Keywords**

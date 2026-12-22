@@ -31,11 +31,14 @@ Met de munten van blije baasjes koop je een bad voor modderige dieren, een rönt
 MEER DIEREN NAARMATE JE GROEIT
 Eerst honden, katten en konijnen, daarna cavia's, minivarkens, lammetjes en vossen. Nieuwe instrumenten komen er level na level bij, en vanaf level 4 kan een dier twee problemen tegelijk hebben.
 
+SPOED, ZIEKENZAAL EN OPERATIES
+Soms brengt de ambulance een spoedpatiënt. Bouw een ziekenzaal waar de dieren slapen en herstellen, en een operatiekamer voor de moeilijke gevallen. Help ook wilde dieren en laat ze daarna vrij door het raam.
+
 PATIËNTEN VAN VANDAAG
 Genees elke dag vijf patiënten en krijg een cadeau. Als je wilt, laat een vriendelijke herinnering je weten wanneer er nieuwe patiënten wachten.
 
 GEMAAKT VOOR RUSTIG SPELEN
-Geen reclame, geen levens en geen timers. Sterren laten zien hoe goed je het deed: drie sterren als je hooguit twee keer het verkeerde instrument kiest. Alles is te bouwen door te spelen; optionele aankopen maken de weg alleen korter en zitten achter een vraag voor volwassenen.
+Geen reclame en geen levens. Sterren laten zien hoe goed je het deed: drie sterren als je hooguit twee keer het verkeerde instrument kiest. Alles is te bouwen door te spelen; optionele aankopen maken de weg alleen korter en zitten achter een vraag voor volwassenen.
 
 Geen account nodig. Beschikbaar in 15 talen.
 
@@ -44,7 +47,11 @@ Gemaakt door 8bitcat.
 
 **What's New**
 ```
-De eerste versie van Pixel Vet.
+Alle beelden zijn opnieuw getekend: alle dieren, de wachtkamer, de onderzoekskamer, de ziekenzaal en de operatiekamer.
+• Zachtere vacht, nieuwe ogen en duidelijkere gezichten
+• Nieuwe tekeningen voor elk instrument en elke knop
+• De dierenarts draagt nu een witte jas en een stethoscoop
+• Nieuw app-icoon
 ```
 
 **Keywords**

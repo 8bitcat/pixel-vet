@@ -31,11 +31,14 @@ Con le monete dei padroni felici compri una vasca per gli animali infangati, i r
 PIÙ ANIMALI MAN MANO CHE CRESCI
 Prima cani, gatti e conigli, poi cavie, maialini, agnelli e volpi. Nuovi strumenti arrivano livello dopo livello e, dal livello 4, un animale può avere due problemi insieme.
 
+EMERGENZE, REPARTO E CHIRURGIA
+A volte l'ambulanza porta un paziente urgente. Costruisci un reparto dove gli animali dormono e si riprendono, e una sala operatoria per i casi difficili. Aiuta anche gli animali selvatici e poi liberali dalla finestra.
+
 I PAZIENTI DI OGGI
 Cura cinque pazienti al giorno per ricevere un regalo. Se vuoi, un promemoria gentile ti avvisa quando ci sono nuovi pazienti in attesa.
 
 PENSATO PER GIOCARE CON CALMA
-Niente pubblicità, niente vite e niente timer. Le stelle mostrano come te la sei cavata: tre stelle se scegli lo strumento sbagliato al massimo due volte. Tutto si può costruire giocando; gli acquisti facoltativi accorciano solo la strada e sono protetti da una domanda per adulti.
+Niente pubblicità e niente vite. Le stelle mostrano come te la sei cavata: tre stelle se scegli lo strumento sbagliato al massimo due volte. Tutto si può costruire giocando; gli acquisti facoltativi accorciano solo la strada e sono protetti da una domanda per adulti.
 
 Nessun account necessario. Disponibile in 15 lingue.
 
@@ -44,7 +47,11 @@ Creato da 8bitcat.
 
 **What's New**
 ```
-La prima versione di Pixel Vet.
+Tutta la grafica è stata ridisegnata: tutti gli animali, la sala d'attesa, l'ambulatorio, il reparto e la sala operatoria.
+• Pelo più morbido, occhi nuovi ed espressioni più chiare
+• Nuovi disegni per ogni strumento e pulsante
+• Camice bianco e stetoscopio per il personaggio veterinario
+• Nuova icona
 ```
 
 **Keywords**

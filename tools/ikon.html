@@ -11,7 +11,7 @@ const P = A.Pix(128, 128);
 const kri = [0xb8e8dc, 0x9ad4cc, 0x6cb8b0, 0x4f9d9a];
 for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const tx = x % 16, ty = y % 16; P.px(x, y, kri[tx === 0 || ty === 0 ? 2 : tx === 1 || ty === 1 ? 0 : 1]); }
 // rund gräddvit platta bakom djuret
-for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const d = Math.hypot(x - 64, y - 68); if (d < 58) P.px(x, y, d > 55 ? 0x56321e : d > 53 ? 0xe0c890 : (x - 64) + (y - 68) < -36 ? 0xfff8ec : 0xfff4dc); }
+for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) { const d = Math.hypot(x - 63.5, y - 67.5); if (d < 58) P.px(x, y, d > 55 ? 0x56321e : d > 53 ? 0xe0c890 : (x - 64) + (y - 68) < -36 ? 0xfff8ec : 0xfff4dc); }
 const c = P.canvas(); g.drawImage(c, 0, 0);
 // markskugga och djuret
 const r = ritaDjur('dg', art, { k: 0.6, min: 'normal' });

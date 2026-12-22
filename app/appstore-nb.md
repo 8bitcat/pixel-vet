@@ -31,11 +31,14 @@ Myntene fra glade eiere kjøper et badekar til gjørmete dyr, røntgen for brukn
 FLERE DYR NÅR DU VOKSER
 Først hunder, katter og kaniner, deretter marsvin, minigriser, lam og rever. Nye verktøy kommer nivå for nivå, og fra nivå 4 kan et dyr ha to plager samtidig.
 
+AKUTTILFELLER, SENGEPOST OG OPERASJON
+Noen ganger kommer ambulansen med en akutt pasient. Bygg en sengepost der dyrene sover og hviler, og en operasjonssal for vanskelige tilfeller. Hjelp ville dyr også, og slipp dem ut gjennom vinduet etterpå.
+
 DAGENS PASIENTER
 Kurer fem pasienter om dagen og få en gave. En vennlig påminnelse sier fra når nye pasienter venter, hvis du vil.
 
 ROLIG SPILL
-Ingen reklame, ingen liv og ingen tidsgrenser. Stjernene viser hvordan det gikk: tre stjerner hvis du velger feil verktøy høyst to ganger. Alt kan bygges ved å spille; kjøpene gjør bare veien kortere og er beskyttet av et spørsmål til en voksen.
+Ingen reklame og ingen liv. Stjernene viser hvordan det gikk: tre stjerner hvis du velger feil verktøy høyst to ganger. Alt kan bygges ved å spille; kjøpene gjør bare veien kortere og er beskyttet av et spørsmål til en voksen.
 
 Ingen konto trengs. Finnes på 15 språk.
 
@@ -44,7 +47,11 @@ Laget av 8bitcat.
 
 **What's New**
 ```
-Første versjon av Pixel Vet.
+All grafikk er tegnet på nytt: alle dyrene, venterommet, undersøkelsesrommet, sengeposten og operasjonssalen.
+• Mykere pels, nye øyne og tydeligere uttrykk
+• Nye tegninger av alle verktøy og knapper
+• Veterinæren har fått legefrakk og stetoskop
+• Nytt appikon
 ```
 
 **Keywords**

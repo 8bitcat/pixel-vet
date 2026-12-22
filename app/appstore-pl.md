@@ -31,11 +31,14 @@ Za monety od zadowolonych właścicieli kupisz wannę dla ubłoconych zwierzakó
 WIĘCEJ ZWIERZĄT Z KAŻDYM POZIOMEM
 Najpierw psy, koty i króliki, potem świnki morskie, miniświnki, jagnięta i lisy. Nowe narzędzia pojawiają się poziom po poziomie, a od poziomu 4 zwierzak może mieć dwa problemy naraz.
 
+NAGŁE PRZYPADKI, ODDZIAŁ I OPERACJE
+Czasem karetka przywozi pilnego pacjenta. Zbuduj oddział, na którym zwierzęta śpią i zdrowieją, oraz salę operacyjną dla trudnych przypadków. Pomagaj też dzikim zwierzętom, a potem wypuszczaj je przez okno.
+
 DZISIEJSI PACJENCI
 Wylecz pięciu pacjentów dziennie i zdobądź prezent. Jeśli chcesz, delikatne przypomnienie da znać, gdy czekają nowi pacjenci.
 
 GRA W SPOKOJNYM TEMPIE
-Bez reklam, bez żyć i bez limitów czasu. Gwiazdki pokazują, jak ci poszło: trzy gwiazdki, jeśli najwyżej dwa razy wybierzesz złe narzędzie. Wszystko można zbudować, grając; opcjonalne zakupy tylko skracają drogę i są chronione pytaniem dla dorosłych.
+Bez reklam i bez żyć. Gwiazdki pokazują, jak ci poszło: trzy gwiazdki, jeśli najwyżej dwa razy wybierzesz złe narzędzie. Wszystko można zbudować, grając; opcjonalne zakupy tylko skracają drogę i są chronione pytaniem dla dorosłych.
 
 Nie trzeba zakładać konta. Dostępna w 15 językach.
 
@@ -44,7 +47,11 @@ Stworzone przez 8bitcat.
 
 **What's New**
 ```
-Pierwsza wersja Pixel Vet.
+Cała grafika została narysowana na nowo: wszystkie zwierzęta, poczekalnia, gabinet, oddział i sala operacyjna.
+• Miększe futro, nowe oczy i wyraźniejsze miny
+• Nowe rysunki wszystkich narzędzi i przycisków
+• Biały fartuch i stetoskop dla postaci weterynarza
+• Nowa ikona aplikacji
 ```
 
 **Keywords**

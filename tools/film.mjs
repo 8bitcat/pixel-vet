@@ -5,7 +5,7 @@ import { chromium } from 'file:///D:/GamesProjects/pixel-heroes/node_modules/pla
 import { startServer } from './serve.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-const LANG = process.argv[2] || 'en', PORT = 8964, UT = `app/store/film/bilder-${LANG}`;
+const LANG = process.argv[2] || 'en', PORT = +(process.env.PORT || 8964), UT = `app/store/film/bilder-${LANG}`;
 fs.rmSync(UT, { recursive: true, force: true }); fs.mkdirSync(UT, { recursive: true });
 const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });

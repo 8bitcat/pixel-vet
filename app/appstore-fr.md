@@ -31,11 +31,14 @@ Avec les pièces des maîtres ravis, achète une baignoire pour les animaux boue
 PLUS D'ANIMAUX AU FIL DES NIVEAUX
 D'abord des chiens, des chats et des lapins, puis des cochons d'Inde, des mini-cochons, des agneaux et des renards. De nouveaux outils arrivent à chaque niveau, et dès le niveau 4, un animal peut avoir deux problèmes à la fois.
 
+URGENCES, SALLE DE REPOS ET OPÉRATIONS
+Parfois, l'ambulance amène un patient urgent. Construis une salle où les animaux dorment et se reposent, et un bloc opératoire pour les cas difficiles. Aide aussi les animaux sauvages, puis relâche-les par la fenêtre.
+
 LES PATIENTS DU JOUR
 Soigne cinq patients par jour pour recevoir un cadeau. Si tu le souhaites, un petit rappel te prévient quand de nouveaux patients attendent.
 
 POUR JOUER EN TOUTE TRANQUILLITÉ
-Pas de pub, pas de vies, pas de chrono. Les étoiles montrent ta réussite : trois étoiles si tu choisis le mauvais outil deux fois au maximum. Tout se construit en jouant ; les achats facultatifs raccourcissent seulement le chemin et sont protégés par une question pour les adultes.
+Pas de pub, pas de vies. Les étoiles montrent ta réussite : trois étoiles si tu choisis le mauvais outil deux fois au maximum. Tout se construit en jouant ; les achats facultatifs raccourcissent seulement le chemin et sont protégés par une question pour les adultes.
 
 Aucun compte nécessaire. Disponible en 15 langues.
 
@@ -44,7 +47,11 @@ Créé par 8bitcat.
 
 **What's New**
 ```
-La première version de Pixel Vet.
+Tous les graphismes ont été redessinés : tous les animaux, la salle d'attente, la salle d'examen, la salle de repos et le bloc opératoire.
+• Pelage plus doux, nouveaux yeux et expressions plus claires
+• Nouveaux dessins pour tous les outils et boutons
+• Blouse blanche et stéthoscope pour le personnage vétérinaire
+• Nouvelle icône
 ```
 
 **Keywords**

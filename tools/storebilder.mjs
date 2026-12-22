@@ -1,5 +1,5 @@
 // App Store-bilder av riktigt spel (2.3.3): node tools/storebilder.mjs [--sprak en,sv] [--bara iphone69,iphone65,ipad] [--iap]
-// Fem stående bilder per språk (apprapporten p6): hunden på bordet med hjärtan, röntgen, badet, väntrummet och butiken.
+// Sex stående bilder per språk: klorna, röntgen, badet, väntrummet, resultatet med stjärnor och vårdavdelningen.
 // Hamnar i app/store/skarmbilder/<spelspråk>/<prefix>-<n>.png. --iap gör granskningsbilden av butiken (1242×2208 JPEG).
 import { chromium } from 'file:///D:/GamesProjects/pixel-heroes/node_modules/playwright/index.mjs';
 import { startServer } from './serve.mjs';
@@ -15,7 +15,7 @@ const PORT = +(process.env.PORT || 8995);
 const srv = await startServer(PORT);
 const b = await chromium.launch({ args: ['--use-angle=d3d11'] });
 const fel = [];
-const SPAR = { mynt: 186, xp: 40, niva: 5, agt: { badkar: 1, rontgen: 1, matta: 1, soffa: 1 }, botade: 30, tut: 99, settV: Object.fromEntries(['hand', 'lupp', 'klotang', 'pincett', 'salva', 'fastingtang', 'sprit', 'spruta', 'otoskop', 'bomull', 'droppar', 'stetoskop', 'termometer', 'medicin', 'nal', 'forband', 'rontgen', 'gips', 'schampo', 'dusch', 'handduk'].map((v) => [v, 1])), dag: { k: new Date().toISOString().slice(0, 10), n: 3, gava: false }, ko: [{ id: 1, art: 'hund', namn: 'Bella', sjuk: ['benbrott'] }, { id: 2, art: 'katt', namn: 'Sigge', sjuk: ['klor'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['tagg'] }] };
+const SPAR = { mynt: 186, xp: 40, niva: 5, agt: { badkar: 1, rontgen: 1, matta: 1, soffa: 1 }, botade: 30, tut: 99, vetSett: 1, settV: Object.fromEntries(['hand', 'lupp', 'klotang', 'pincett', 'salva', 'fastingtang', 'sprit', 'spruta', 'otoskop', 'bomull', 'droppar', 'stetoskop', 'termometer', 'medicin', 'nal', 'forband', 'rontgen', 'gips', 'schampo', 'dusch', 'handduk'].map((v) => [v, 1])), dag: { k: new Date().toISOString().slice(0, 10), n: 3, gava: false }, ko: [{ id: 1, art: 'hund', namn: 'Bella', sjuk: ['benbrott'] }, { id: 2, art: 'katt', namn: 'Sigge', sjuk: ['klor'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['tagg'] }] };
 
 async function sida(lang, s) {
   const p = await b.newPage({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr, bypassCSP: true });
@@ -58,8 +58,12 @@ async function serie(lang, namn, s) {
   // 5 resultatet: gipsa klart, stjärnor och mynt
   await p.waitForTimeout(2800);
   await p.evaluate(() => window.__pv.valj('spruta')); R = await reg(); await hall(R.framben.x, R.framben.y, 1250);
-  await p.evaluate(() => window.__pv.valj('gips')); await gnid(R.framben.x, R.framben.y, 6, 8);
-  await p.waitForTimeout(4500); await bild(5);
+  await p.evaluate(() => window.__pv.valj('gips')); for (let i = 0; i < 6; i++) { await gnid(R.framben.x, R.framben.y, 6, 5); await p.waitForTimeout(500); if (await p.evaluate(() => !!window.__pv.RK().vard_klar)) break; }
+  await p.waitForTimeout(4500);
+  const kl = await p.evaluate(() => window.__pv.RK().vard_klar); await p.mouse.click(...mus(kl.x + kl.w / 2, kl.y + kl.h / 2)); await p.waitForTimeout(2600); await bild(5);
+  // 6 vårdavdelningen: tre djur vilar
+  await p.evaluate(() => { const g = window.__pv; g.satModal(null); Object.assign(g.L.agt, { avdelning: 1, opsal: 1 }); g.L.vard = [{ sang: 0, art: 'katt', namn: 'Doris', till: Date.now() + 180000 }, { sang: 1, art: 'hund', namn: 'Sigge', till: Date.now() - 1000 }, { sang: 2, art: 'kanin', namn: 'Fia', till: Date.now() + 90000 }]; g.gaTill('avdelning'); });
+  await p.waitForTimeout(900); await bild(6);
   await p.close();
 }
 for (const lang of SPRAK) for (const k of BARA.filter((x) => SET[x])) { await serie(lang, k, SET[k]); console.log('✓', lang, k); }

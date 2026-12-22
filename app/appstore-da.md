@@ -31,11 +31,14 @@ For mønterne fra glade ejere køber du et badekar til mudrede dyr, røntgen til
 FLERE DYR, NÅR DU VOKSER
 Først hunde, katte og kaniner, siden marsvin, minigrise, lam og ræve. Nye værktøjer kommer niveau for niveau, og fra niveau 4 kan et dyr have to problemer på én gang.
 
+AKUTTE TILFÆLDE, SENGEAFDELING OG OPERATION
+Nogle gange kommer ambulancen med en akut patient. Byg en sengeafdeling, hvor dyrene sover og hviler, og en operationsstue til de svære tilfælde. Hjælp også vilde dyr, og slip dem så ud gennem vinduet.
+
 DAGENS PATIENTER
 Helbred fem patienter om dagen og få en gave. En venlig påmindelse siger til, når nye patienter venter, hvis du vil.
 
 ROLIGT SPIL
-Ingen reklamer, ingen liv og ingen tidsgrænser. Stjernerne viser, hvordan det gik: tre stjerner, hvis du højst vælger forkert værktøj to gange. Alt kan bygges ved at spille; køb gør kun vejen kortere og er beskyttet af et spørgsmål til en voksen.
+Ingen reklamer og ingen liv. Stjernerne viser, hvordan det gik: tre stjerner, hvis du højst vælger forkert værktøj to gange. Alt kan bygges ved at spille; køb gør kun vejen kortere og er beskyttet af et spørgsmål til en voksen.
 
 Ingen konto nødvendig. Findes på 15 sprog.
 
@@ -44,7 +47,11 @@ Lavet af 8bitcat.
 
 **What's New**
 ```
-Første version af Pixel Vet.
+Al grafik er tegnet om: alle dyrene, venteværelset, undersøgelsesrummet, sengeafdelingen og operationsstuen.
+• Blødere pels, nye øjne og tydeligere udtryk
+• Nye tegninger af alle værktøjer og knapper
+• Dyrlægen har fået kittel og stetoskop
+• Nyt appikon
 ```
 
 **Keywords**

@@ -33,11 +33,14 @@ Coins from happy owners buy a bathtub for muddy pets, an X-ray for broken legs, 
 MORE ANIMALS AS YOU GROW
 Dogs, cats and bunnies first, then guinea pigs, mini pigs, lambs and foxes. New tools arrive level by level, and from level 4 one animal can have two problems at once.
 
+EMERGENCIES, WARD AND SURGERY
+Sometimes the ambulance brings an urgent patient. Build a ward where animals sleep and recover, and an operating room for the tough cases. Help wild animals too, then release them through the window.
+
 TODAY'S PATIENTS
 Heal five patients a day for a gift. A gentle reminder lets you know when new patients are waiting, if you want it.
 
 MADE FOR CALM PLAY
-No ads, no lives and no timers. Stars show how well you did: three stars if you pick the wrong tool twice at most. Everything can be built by playing; optional purchases only make the way shorter and are behind a grown-up question.
+No ads and no lives. Stars show how well you did: three stars if you pick the wrong tool twice at most. Everything can be built by playing; optional purchases only make the way shorter and are behind a grown-up question.
 
 No account needed. Available in 15 languages.
 
@@ -46,7 +49,11 @@ Made by 8bitcat.
 
 **What's New**
 ```
-The first version of Pixel Vet.
+All the art has been redrawn: every animal, the waiting room, the exam room, the ward and the operating room.
+• Softer fur, new eyes and clearer expressions
+• New drawings for every tool and button
+• The vet now wears a white coat and a stethoscope
+• New app icon
 ```
 
 **Keywords**
@@ -77,9 +84,9 @@ https://8bitcat.github.io/pixel-vet/
 
 3) A casual animal care game for all ages (4+). Cartoon animals; no blood, violence, chat, user content or gambling. Treatments are simple and playful (clip claws, pull a thorn, bathe, a cast on a leg).
 
-4) In-app purchases, each behind a simple grown-up question (an addition): Starter Pack (non-consumable: bathtub, X-ray and 300 coins), All-in-one (non-consumable: every machine and decoration, everything added later, and 500 coins), Coin Pouch (consumable, 250 coins) and Coin Chest (consumable, 8,000 coins). Everything can be reached without buying anything. Restore purchases is in Menu.
+4) In-app purchases, each behind a simple grown-up question (an addition): Farm Pack and Wild Animals (non-consumable, three animals each), Starter Pack (non-consumable: bathtub, X-ray and 300 coins), All-in-one (non-consumable: every machine and decoration, everything added later, and 500 coins), Coin Pouch (consumable, 250 coins) and Coin Chest (consumable, 8,000 coins). Everything can be reached without buying anything. Restore purchases is in Menu.
 
-5) Notifications: asked for only after the second healed patient, with our own question first. Local reminders only ("new patients are waiting"), at most one a day and never at night.
+5) Notifications: asked for only after the second healed patient, with our own question first. Local reminders ("new patients are waiting"), at most one a day and never at night, plus one gentle reminder from our own server (pixelvet.8bitcat.io) after about two weeks away.
 
 6) Data: no tracking, no ATT, IDFA or ad SDK. Anonymous usage statistics (random install id, app version, a few game events) go to our server stats.8bitcat.io, declared in App Privacy (not linked, not tracking). Game updates (HTML/JS only) come from https://8bitcat.github.io/pixel-vet/version.json. Apple's rating prompt may appear after a happy moment, never from a button.
 

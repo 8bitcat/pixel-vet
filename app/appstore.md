@@ -33,11 +33,14 @@ Mynten från glada ägare köper ett badkar för leriga djur, röntgen för brut
 FLER DJUR NÄR DU VÄXER
 Först hundar, katter och kaniner, sedan marsvin, minigrisar, lamm och rävar. Nya verktyg kommer nivå för nivå, och från nivå 4 kan ett djur ha två besvär samtidigt.
 
+AKUTFALL, VÅRDAVDELNING OCH OPERATION
+Ibland kommer ambulansen med en akut patient. Bygg en vårdavdelning där djuren sover och vilar, och en operationssal för svåra fall. Hjälp vilda djur också och släpp sedan ut dem genom fönstret.
+
 DAGENS PATIENTER
 Bota fem patienter om dagen för en gåva. En vänlig påminnelse säger till när nya patienter väntar, om du vill.
 
 LUGNT SPEL
-Ingen reklam, inga liv och inga tidsgränser. Stjärnorna visar hur det gick: tre stjärnor om du valt fel verktyg högst två gånger. Allt går att bygga genom att spela; köpen förkortar bara vägen och skyddas av en fråga till en vuxen.
+Ingen reklam och inga liv. Stjärnorna visar hur det gick: tre stjärnor om du valt fel verktyg högst två gånger. Allt går att bygga genom att spela; köpen förkortar bara vägen och skyddas av en fråga till en vuxen.
 
 Inget konto behövs. Finns på 15 språk.
 
@@ -46,7 +49,11 @@ Gjort av 8bitcat.
 
 **What's New**
 ```
-Första versionen av Pixel Vet.
+All grafik är omritad: alla djur, väntrummet, undersökningsrummet, vårdavdelningen och operationssalen.
+• Mjukare päls, nya ögon och tydligare miner
+• Nya bilder på alla verktyg och knappar
+• Veterinären har fått läkarrock och stetoskop
+• Ny appikon
 ```
 
 **Keywords**
