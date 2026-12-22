@@ -32,3 +32,9 @@ Detaljer per del står i [BESLUT.md](BESLUT.md).
 - ASC-nyckeln delas med andra sessioner och får ofta 429. Verktygen väntar själva. Pausfilen är
   `D:\GamesProjects\_lock\asc-paus.json`.
 - Bonuspunkterna (In-App Event, Game Center, PPO) görs när appen är ute.
+
+## Nästa steg (22 dec, kväll)
+
+1. Vänta på Apples svar om 1.1 (bygge 2, inskick 34b60607). Den går ut av sig själv efter godkännande. Inget bygge eller uppladdning pågår.
+2. Avslag: läs skälet, rätta, för in det i `D:\GamesProjects\APPLE-FEL.md` och skicka in igen.
+3. Godkänd: kolla att butiken visar den nya ikonen, bilderna och filmen. Sedan får självuppdateringar gå ut igen.
