@@ -18,7 +18,7 @@ const { zip, sha256 } = JSON.parse(ut.trim().split('\n').pop());
 fs.writeFileSync(path.join(ROOT, 'version.json'), JSON.stringify({ version: V, title, zip, sha256 }, null, 2) + '\n');
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'inherit' });
 git('add', '-A');
-git('commit', '-q', '-m', `chore(release): ${V}${title ? ' – ' + title : ''}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`);
+git('commit', '-q', '-m', `chore(release): ${V}${title ? ' – ' + title : ''}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`);
 git('tag', `v${V}`);
 const push = (...a) => execFileSync('git', ['-c', 'credential.helper=', '-c', 'credential.helper=!f(){ echo username=8bitcat; echo password=$(gh auth token --user 8bitcat); }; f', 'push', '-q', ...a], { cwd: ROOT, stdio: 'inherit' });
 push(); push('origin', `v${V}`);

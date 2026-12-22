@@ -84,7 +84,7 @@ function bryt(s, maxW) {
     let j = i; while (j > 2 && !(!VOK.test(ord[j]) && VOK.test(ord[j + 1] || '') && VOK.test(ord.slice(0, j)))) j--;
     if (j > 2) i = j;
     // får resten inte plats bryts ordet längre fram, så att båda raderna ryms
-    if (textW(ord.slice(i)) > maxW) for (let q = ord.length - 2; q > 2; q--) if (textW(ord.slice(0, q) + '-') <= maxW && textW(ord.slice(q)) <= maxW) { i = q; break; }
+    if (textW(ord.slice(i)) > maxW) for (let q = ord.length - 2; q > 2; q--) if (textW(ord.slice(0, q) + '-') <= maxW + 2 && textW(ord.slice(q)) <= maxW) { i = q; break; }
     ut.push(ord.slice(0, i) + '-', ord.slice(i));
   }
   return ut;
@@ -331,7 +331,7 @@ function startaFall(f) {
 // verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
 const lada = (fas) => VERKTYG.filter((v) => verktygOk(v) && (fas === 'diagnos' ? UNDERSOK.includes(v) : !UNDERSOK.includes(v)));
 const PER = 5;
-function cellMatt() { const cs = Math.floor((V.W - 8) / PER); return { cs, namnW: cs - 3 }; }
+function cellMatt() { const cs = Math.floor((V.W - 8) / PER); return { cs, namnW: cs - 5 }; }
 function radHojder(lista) {
   const { cs, namnW } = cellMatt(), h = [];
   for (let i = 0; i < lista.length; i += PER) { const n = Math.max(1, ...lista.slice(i, i + PER).map((v) => bryt(T('v_' + v), namnW).length)); h.push(22 + n * 8 + 2); }
@@ -708,7 +708,7 @@ function skotselLada(lay) {
     if (!vald) { g.fillStyle = klar ? 'rgba(90,184,120,0.25)' : 'rgba(124,74,42,0.14)'; g.fillRect(x + 2, y + 2, cs - 4, ch - 4); }
     if (vald) { U.rect(g, x, y, cs, 1, K.gul1); U.rect(g, x, y + ch - 1, cs, 1, K.gul1); U.rect(g, x, y, 1, ch, K.gul1); U.rect(g, x + cs - 1, y, 1, ch, K.gul1); }
     const ik = U.ikon(klar ? 'hjarta' : k); g.drawImage(ik.c, x + Math.round((cs - ik.w) / 2), y + 3 + (vald ? -1 : 0));
-    bryt(T('v_' + k), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 22 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
+    bryt(T('v_' + k), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 21 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
     if (nasta === k && Math.sin(tid * 7) > -0.2) { U.rect(g, x - 1, y - 1, cs + 2, 1, K.gul0); U.rect(g, x - 1, y + ch, cs + 2, 1, K.gul0); U.rect(g, x - 1, y, 1, ch, K.gul0); U.rect(g, x + cs, y, 1, ch, K.gul0); }
     if (!klar) hit(x, y, cs, ch, () => { E.verktyg = vald ? null : k; E.idle = 0; });
   });
@@ -863,7 +863,7 @@ function verktygsla(lay) {
     const ik = U.ikon(v), dy = vald ? -1 : 0;
     g.drawImage(ik.c, x + Math.round((cs - ik.w) / 2), y + 3 + dy);
     // namnet står under varje verktyg (u2)
-    bryt(T('v_' + v), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 22 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
+    bryt(T('v_' + v), namnW).slice(0, 2).forEach((r, j) => text(g, r, x + cs / 2, y + 21 + j * 8, { align: 'c', color: vald ? K.ink : K.ink2 }));
     if (tips === v && Math.sin(tid * 7) > -0.2) { U.rect(g, x - 1, y - 1, cs + 2, 1, K.gul0); U.rect(g, x - 1, y + ch, cs + 2, 1, K.gul0); U.rect(g, x - 1, y, 1, ch, K.gul0); U.rect(g, x + cs, y, 1, ch, K.gul0); }
     // märken: «Nästa» på verktyget som behövs, «Nytt!» på verktyg man inte valt förut
     const mark = nastaV === v ? ['nasta_v', K.gul1, K.ink] : !L.settV?.[v] ? ['nytt', K.rod1, K.vit] : null;

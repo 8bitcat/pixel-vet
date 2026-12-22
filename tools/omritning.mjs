@@ -6,7 +6,7 @@ import { startServer } from './serve.mjs';
 import fs from 'node:fs';
 const [SUF = 'efter', BARA] = process.argv.slice(2), UT = 'tools/out/omritning', LANG = process.env.LANG2 || 'sv';
 fs.mkdirSync(UT, { recursive: true });
-const PORT = +(process.env.PORT || 8941), srv = await startServer(PORT), b = await chromium.launch({ args: ['--use-angle=d3d11'] }), fel = [];
+const VW = +(process.env.VW || 390), VH = +(process.env.VH || 844), PORT = +(process.env.PORT || 8941), srv = await startServer(PORT), b = await chromium.launch({ args: ['--use-angle=d3d11'] }), fel = [];
 const ALLT = { badkar: 1, rontgen: 1, ultraljud: 1, matta: 1, soffa: 1, akvarium: 1, avdelning: 1, opsal: 1 };
 const KO = [{ id: 1, art: 'hund', namn: 'Bella', sjuk: ['klor'] }, { id: 2, art: 'katt', namn: 'Sigge', sjuk: ['tagg'] }, { id: 3, art: 'kanin', namn: 'Fia', sjuk: ['fasting'] }];
 const grund = (o = {}) => ({ mynt: 340, xp: 40, niva: 7, agt: ALLT, botade: 30, tut: 99, vetSett: 1, akutSett: 1, settV: Object.fromEntries('hand lupp klotang pincett salva fastingtang sprit spruta otoskop bomull droppar stetoskop termometer medicin nal forband rontgen gips schampo dusch handduk fil ultraljud skalpell'.split(' ').map((v) => [v, 1])), album: { hund: 3, katt: 3, kanin: 2, marsvin: 3, gris: 1, hamster: 3, lamm: 2 }, ko: KO, ...o });
@@ -51,11 +51,11 @@ const SCENER = {
 };
 const namn = Object.keys(SCENER).filter((n) => !BARA || BARA.split(',').some((x) => n.startsWith(x))), kvar = [...namn];
 async function en(n) {
-  const [spar, gor] = SCENER[n], ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, bypassCSP: true }), p = await ctx.newPage();
+  const [spar, gor] = SCENER[n], ctx = await b.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 2, bypassCSP: true }), p = await ctx.newPage();
   p.on('pageerror', (e) => fel.push(n + ': ' + e.message)); p.on('console', (m) => m.type() === 'warning' && /ikon|ARK/.test(m.text()) && fel.push(n + ': ' + m.text()));
   await p.addInitScript((s) => { localStorage.setItem('pixelvet_v1', s); localStorage.setItem('pixelvet.notis', '{"fragad":true}'); }, JSON.stringify(grund(spar)));
-  await p.goto(`http://127.0.0.1:${PORT}/index.html?lang=${LANG}&testkop=1&notch`); await p.waitForFunction(() => window.KLAR); await p.waitForTimeout(500);
-  const V = await p.evaluate(() => ({ ...window.__pv.V })), f = 390 / V.W, mus = (x, y) => [x * f, y * f];
+  await p.goto(`http://127.0.0.1:${PORT}/index.html?lang=${LANG}&testkop=1${VH > 700 && VW < 700 ? '&notch' : ''}`); await p.waitForFunction(() => window.KLAR); await p.waitForTimeout(500);
+  const V = await p.evaluate(() => ({ ...window.__pv.V })), f = VW / V.W, mus = (x, y) => [x * f, y * f];
   const h = {
     reg: () => p.evaluate(() => { const E = window.__pv.E(), o = {}; for (const [k, d] of Object.entries(E.r.reg)) o[k] = { x: E.ax + d.x, y: E.ay + d.y, r: d.r }; return o; }),
     ned: async (x, y, ms) => { await p.mouse.move(...mus(x, y)); await p.mouse.down(); await p.waitForTimeout(ms); },

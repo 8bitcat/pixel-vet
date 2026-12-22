@@ -160,7 +160,9 @@ export function ritaRum(stil, typ, W, H, o = {}) {
   vagg(P, W, H, golvY, FARG[typ]);
   if (typ === 'undersok') {
     fonster(P, M, 9, topY + 9, 36, 28); gardiner(M, 9, topY + 9, 36, 28, 0xf0a860);
-    // väggskåp med flaskor till höger
+    // väggskåp med flaskor till höger (inte på låga skärmar där röntgenapparaten behöver platsen)
+    const lagt = bordY - topY < 96;
+    if (!(lagt && agt.rontgen)) {
     const sx = W - 47, sy = topY + 5;
     box(M, sx, sy, 42, 43, VIT); yta(M, sx + 3, sy + 3, 36, 37, 0xd8c8a8); for (let i = 0; i < 36; i++) M.px(sx + 3 + i, sy + 3, 0xa88e6c);
     [0xe8604c, 0x5a90dc, 0x5ab878, 0xf6d050, 0xa874d0].forEach((c, i) => flaska(M, sx + 4 + i * 7, sy + 15, c, 7 + (i % 2)));
@@ -168,6 +170,7 @@ export function ritaRum(stil, typ, W, H, o = {}) {
     box(M, sx + 5, sy + 21, 12, 7, 0x6cc4e4); kors(M, sx + 8, sy + 21, 0xfff8ec); klot(M, sx + 23, sy + 25, 3.5, 3, 0xfff8ec); flaska(M, sx + 30, sy + 28, 0xf08ac0, 7);
     box(M, sx + 2, sy + 28, 38, 2, TRA);
     box(M, sx + 5, sy + 33, 9, 7, 0xe0b878); box(M, sx + 16, sy + 34, 10, 6, 0xf2a0b0); box(M, sx + 28, sy + 32, 9, 8, 0x86c0a0); yta(M, sx + 30, sy + 35, 5, 2, 0xfff8ec);
+    }
     // arbetsbänken, och på den maskinerna som byggts
     const by = bordY - 13; bankskap(M, W, by, golvY, 0xf0e2c4, 0x9cb0b8);
     if (agt.badkar) {   // tvättbaljan med kran och skum
@@ -177,8 +180,8 @@ export function ritaRum(stil, typ, W, H, o = {}) {
       for (const [x, y, q] of [[9, -17, 4], [17, -19, 5], [25, -17, 4], [35, -17, 3]]) klot(M, 3 + x, by + y, q, q * 0.8, 0xf4fbff);
       M.px(16, by - 26, 0xc8f0ff); M.px(11, by - 24, 0xc8f0ff);
     } else { box(M, 8, by - 9, 14, 9, 0xe8604c); kors(M, 12, by - 8, 0xfff8ec); flaska(M, 28, by, 0x6cc4e4, 9); }
-    if (agt.ultraljud) {   // skärm på väggarm
-      const ux = 5, uy = bordY - 67; box(M, ux + 11, uy + 20, 3, 6, STAL); box(M, ux, uy, 28, 21, 0xa8b0bc); yta(M, ux + 3, uy + 3, 22, 14, 0x16222c);
+    if (agt.ultraljud && !(lagt && agt.badkar)) {   // skärm på väggarm, på låga skärmar direkt på bänken
+      const ux = 5, uy = lagt ? by - 26 : bordY - 67; box(M, ux + 11, uy + 20, 3, 6, STAL); box(M, ux, uy, 28, 21, 0xa8b0bc); yta(M, ux + 3, uy + 3, 22, 14, 0x16222c);
       for (let j = 0; j < 12; j++) for (let i = -j; i <= j; i++) if (Math.abs(i) < 9 && A.hash(i, j, 4) > 0.52) M.px(ux + 14 + i, uy + 4 + j, A.hash(i, j, 6) > 0.7 ? 0x9ad8e8 : 0x3c6478);
       M.px(ux + 4, uy + 18, 0x6ce08a); M.px(ux + 7, uy + 18, 0xf6d050);
     }

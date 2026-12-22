@@ -102,3 +102,11 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - 2026-12-19 Grundregel 5 och 15: egen server pixelvet.8bitcat.io (Cloudflare Worker, gratisnivån, kopia av Toy Tycoons). Spelet skickar pushkoden när spelaren sagt ja till notiser, och servern skickar en «djuren saknar dig» dag 13–17 utan spel, klockan 16–19 lokal tid, sedan inget. Bygge 1 har redan push-rätten och pluginet, så det går ut med självuppdateringen. App Privacy: DEVICE_ID med syftet appens funktion lagt till och publicerat, integritetssidan uppdaterad. /asn räknar App Store Server Notifications.
 - 2026-12-19 Inskick: 1.0 bygge 1 till App Review (AFTER_APPROVAL), inskick 75be8b72-9c9d-4a42-816d-23dd1b80b142, med köpen starter, allt, mynt1, mynt3, bondgard och vilda. Rekommenderade val: paketen 2,99 USD (= 29 kr som i spelets butik), förhandsfilmen bara på en-US, en kom-tillbaka-push från servern (dag 13–17), skärmbilderna från före s5–s9 får bytas i nästa version.
 - 2026-12-19 Likhetskoll (likhetskoll.py, efter inskicket): pixel-zoo 5 %, dino-zoo 6 %, dino-zoo-tycoon-1.1 6 %, dromgarden-app 20 % (kit.js + figur.js enligt stilregeln), museum-tycoon 0 %, petmode 1 % – alla under 30 %, inskicket står kvar. Nästa gång körs den före inskicket.
+
+## 2026-12-22 – Omritningen med Opus 5.6 (1.0.6, självuppdatering)
+- Allt är omritat inom Drömgården-stilen, 1 bildpunkt = 2×2: djuren (13 arter), väntrummet, undersökningsrummet, vårdavdelningen, operationssalen, ikonerna, besvärsbilderna, paneler, knappar och mätare.
+- Djuren: sex toner per färg, formföljande skugga, pälskanter, nya ögon. Tassarna sitter under kroppen på marsvin, hamster, igelkott och fåglar.
+- Rekommenderade val: soffan ersätter träbänken när den köps (förut hängde den över växten), badkaret och röntgen står på en arbetsbänk så att de syns under behandlingen, och veterinären har läkarrock och stetoskop.
+- På låga skärmar (iPhone SE) visas inte ultraljudets skärm och medicinskåpet när badkaret och röntgen finns, så att inget täcker fönstret.
+- Före och efter: https://kingensdator.taildec823.ts.net/rapport/pixel-vet-omritning/ (45 vyer, `node tools/omritning.mjs fore|efter`).
+- App Store-bilderna och förhandsfilmen visar den gamla grafiken. De tas om i nästa appversion.

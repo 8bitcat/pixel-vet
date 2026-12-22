@@ -15,3 +15,4 @@ app/store/film/bilder-*/
 app/store/film/remsa*.jpg
 .wrangler/
 server/.wrangler/
+tools/out/
