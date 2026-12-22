@@ -51,10 +51,10 @@ export function Form(w, h) {
     part(o = {}) { g++; flags[g] = (o.line === false ? 0 : 1) | (o.shadow === false ? 0 : 2); return F; },
     // klot/ellipsoid. rot = vridning (radianer), flat = 0…1 plattar till formen, dl = ljusare/mörkare, f(x,y,u,v) = struktur
     ell(cx, cy, rx, ry, R, o = {}) {
-      const id = idOf(R), rot = o.rot || 0, c = Math.cos(rot), s = Math.sin(rot), m = Math.ceil(Math.max(rx, ry)) + 1, dl = o.dl || 0, f = o.f, k = 1 - (o.flat || 0);
+      const id = idOf(R), rot = o.rot || 0, c = Math.cos(rot), s = Math.sin(rot), pa = o.pa || 0, pw = o.p || 2, m = Math.ceil(Math.max(rx, ry) * (1 + Math.abs(pa))) + 1, dl = o.dl || 0, f = o.f, k = 1 - (o.flat || 0);
       const rx2 = rx * rx + 0.4, ry2 = ry * ry + 0.4;
       for (let y = Math.floor(cy - m); y <= cy + m; y++) for (let x = Math.floor(cx - m); x <= cx + m; x++) {
-        const dx = x - cx, dy = y - cy, u = dx * c + dy * s, v = -dx * s + dy * c, q = (u * u) / rx2 + (v * v) / ry2; if (q > 1) continue;
+        const dx = x - cx, dy = y - cy, v = -dx * s + dy * c, u = (dx * c + dy * s) / (pa ? 1 + pa * Math.max(-1, Math.min(1, v / ry)) : 1), q = pw === 2 ? (u * u) / rx2 + (v * v) / ry2 : (Math.abs(u) / Math.sqrt(rx2)) ** pw + (Math.abs(v) / Math.sqrt(ry2)) ** pw; if (q > 1) continue;
         const nu = u / (rx + 0.5) * k, nv = v / (ry + 0.5) * k, nx = nu * c - nv * s, ny = nu * s + nv * c, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
         put(x, y, id, LV[0] * nx + LV[1] * ny + LV[2] * nz + dl + (f ? f(x, y, u, v) : 0));
       }
@@ -72,7 +72,19 @@ export function Form(w, h) {
       return F;
     },
     // en kedja av lemmar genom punkterna [x, y, r]
-    kedja(pts, R, o) { for (let i = 0; i < pts.length - 1; i++) F.cap(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], pts[i][2], pts[i + 1][2], R, o); return F; },
+    // varje bildpunkt får ljuset från den lem den ligger djupast i, så att lederna inte syns som skarvar
+    kedja(pts, R, o = {}) {
+      const id = idOf(R), dl = o.dl || 0, f = o.f, mr = Math.ceil(Math.max(...pts.map((p) => p[2]))) + 1, xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      for (let y = Math.floor(Math.min(...ys) - mr); y <= Math.max(...ys) + mr; y++) for (let x = Math.floor(Math.min(...xs) - mr); x <= Math.max(...xs) + mr; x++) {
+        let q = 1e9, nx = 0, ny = 0, tt = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [x0, y0, r0] = pts[i], [x1, y1, r1] = pts[i + 1], dx = x1 - x0, dy = y1 - y0, t = c01(((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy || 1)), r = r0 + (r1 - r0) * t, ex = x - (x0 + dx * t), ey = y - (y0 + dy * t), d2 = ex * ex + ey * ey;
+          if (d2 <= r * r + 0.3 && d2 / (r * r) < q) { q = d2 / (r * r); nx = ex / (r + 0.5); ny = ey / (r + 0.5); tt = t; }
+        }
+        if (q < 1e9) put(x, y, id, LV[0] * nx + LV[1] * ny + LV[2] * Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)) + dl + (f ? f(x, y, tt) : 0));
+      }
+      return F;
+    },
     // platt yta (kantkoordinater: (2,2)-(6,6) täcker bildpunkterna 2…5). l = ytans ljus, bev = ljus kant uppe/vänster, mörk nere/höger
     poly(pts, R, o = {}) {
       const id = idOf(R), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);

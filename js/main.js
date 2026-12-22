@@ -2,7 +2,7 @@
 // Allt ritas i en canvas i Drömgården-stilen: 1 bildpunkt = 2×2 punkter överallt (Carl 2026-12-19 valde Drömgården).
 import './kit.js';
 import { ritaDjur, ritaRontgen, ARTER } from './djur.js';
-import { ritaRum, sangPlatser } from './rum.js';
+import { ritaRum, sangPlatser, fonsterPlats, tacke } from './rum.js';
 import './figur.js';   // s7: veterinären (Drömgårdens figur)
 import * as U from './stil.js';
 import { AKUT_TID, artOppen, PAKET, VARD_SJUK, VARD_SANGAR, VILA_MS, VILA_MYNT } from './spel.js';
@@ -83,6 +83,8 @@ function bryt(s, maxW) {
     let i = ord.length - 1; while (i > 2 && textW(ord.slice(0, i) + '-') > maxW) i--;
     let j = i; while (j > 2 && !(!VOK.test(ord[j]) && VOK.test(ord[j + 1] || '') && VOK.test(ord.slice(0, j)))) j--;
     if (j > 2) i = j;
+    // får resten inte plats bryts ordet längre fram, så att båda raderna ryms
+    if (textW(ord.slice(i)) > maxW) for (let q = ord.length - 2; q > 2; q--) if (textW(ord.slice(0, q) + '-') <= maxW && textW(ord.slice(q)) <= maxW) { i = q; break; }
     ut.push(ord.slice(0, i) + '-', ord.slice(i));
   }
   return ut;
@@ -250,7 +252,7 @@ SC.avdelning = {
       if (!klar) {
         // täcket över halva djuret, och zzz
         const th = Math.round((r.bbox.y1 - r.bbox.y0) * 0.42), tx = s.x + 5, tw = s.w - 9, ty = s.y + 2 - th;
-        U.rect(g, tx - 1, ty - 1, tw + 2, th + 2, K.kontur); U.rect(g, tx, ty, tw, th, '#7a9ad0'); U.rect(g, tx, ty, tw, 2, '#a8c0e8'); U.rect(g, tx, ty + th - 1, tw, 1, '#5a7ac0');
+        g.drawImage(tacke(tw, th), tx - 1, ty - 1);
         if (Math.random() < dt * 0.9) partikel(cx + 6, topp + 2, 'text', 1, { text: 'z', liv: 1.4, upp: 14, sprid: 6 });
         const kvar = Math.max(0, v.till - nu), m = Math.floor(kvar / 60000), sek = Math.floor((kvar % 60000) / 1000);
         U.matare(g, s.x + 4, s.y + 18, s.w - 8, 5, 1 - kvar / VILA_MS, 'gron');
@@ -271,7 +273,7 @@ SC.avdelning = {
 SC.opsal = {
   rita() {
     const { W, H } = V, bordY = Math.round(H * 0.6);
-    g.drawImage(ritaRum(stil, 'opsal', W, H, { bordY, golvY: bordY + 22 }).c, 0, 0);
+    g.drawImage(ritaRum(stil, 'opsal', W, H, { bordY, golvY: bordY + 22, topY: V.top + 48 }).c, 0, 0);
     hud(); rumSkylt('opsal');
     const f = L.ko.find((k) => k.sjuk.includes('op'));
     if (f) {
@@ -329,7 +331,7 @@ function startaFall(f) {
 // verktygslådan visar undersökningens verktyg under undersökningen och behandlingens under behandlingen
 const lada = (fas) => VERKTYG.filter((v) => verktygOk(v) && (fas === 'diagnos' ? UNDERSOK.includes(v) : !UNDERSOK.includes(v)));
 const PER = 5;
-function cellMatt() { const cs = Math.floor((V.W - 8) / PER); return { cs, namnW: cs - 5 }; }
+function cellMatt() { const cs = Math.floor((V.W - 8) / PER); return { cs, namnW: cs - 3 }; }
 function radHojder(lista) {
   const { cs, namnW } = cellMatt(), h = [];
   for (let i = 0; i < lista.length; i += PER) { const n = Math.max(1, ...lista.slice(i, i + PER).map((v) => bryt(T('v_' + v), namnW).length)); h.push(22 + n * 8 + 2); }
@@ -456,7 +458,7 @@ SC.undersok = {
     E.t += dt; E.idle += dt; E.skak = Math.max(0, E.skak - dt);
     if (E.akut && !E.akut.slut && !modal && E.t > IN_T && ['diagnos', 'diagnosKlar', 'behandling'].includes(E.fas)) { E.akut.kvar -= dt; if (E.akut.kvar <= 0) { E.akut.kvar = 0; E.akut.slut = 1; ljud.fel(); bubbla(T('akut_slut'), V.W / 2, E.ay + 20, 'info'); } }
     if (!E.k) placeraDjur(lay);
-    const rum = ritaRum(stil, E.fall.sjuk.includes('op') ? 'opsal' : 'undersok', W, H, { agt: L.agt, bordY: lay.bordY, golvY: lay.bordY + 22 });
+    const rum = ritaRum(stil, E.fall.sjuk.includes('op') ? 'opsal' : 'undersok', W, H, { agt: L.agt, bordY: lay.bordY, golvY: lay.bordY + 22, topY: lay.headY + lay.headH });
     g.drawImage(rum.c, 0, 0);
     RK.djur = { x: 0, y: lay.headY + lay.headH, w: W, h: lay.trayY - lay.headY - lay.headH };
     // djuret på bordet (skakar på huvudet vid fel verktyg)
@@ -559,20 +561,22 @@ SC.undersok = {
 let AMB = null;
 function ambulans(f, golvY) {
   if (!AMB || AMB.id !== f.id) { AMB = { id: f.id, t0: f.ank ? tid - 9 : tid }; if (!f.ank) { ljud.siren(); S.handelse('akut_kommer'); } }
-  const t = tid - AMB.t0, wx = Math.round(V.W * 0.33), wy = golvY - 112, blink = Math.floor(tid * 6) % 2;
-  g.save(); g.beginPath(); g.rect(wx, wy, 30, 24); g.clip();
-  const q = Math.min(1, t / 1.6), x = Math.round(wx - 20 + (1 - (1 - q) * (1 - q)) * 26);
-  ambBil(x, wy + 12, blink); g.restore();
+  const t = tid - AMB.t0, fp = fonsterPlats(V.W, golvY), wx = fp.x, wy = fp.y, blink = Math.floor(tid * 6) % 2;
+  g.save(); g.beginPath(); g.rect(wx, wy, fp.w, fp.h); g.clip();
+  const q = Math.min(1, t / 1.6), x = Math.round(wx - 32 + (1 - (1 - q) * (1 - q)) * 41);
+  ambBil(x, wy + 11, blink); g.restore();
   // dörrens glas blinkar blått
   if (blink) { g.fillStyle = 'rgba(90,160,255,0.35)'; g.fillRect(12, golvY - 56, 22, 24); }
   if (t > 1.8 && !f.ank) { f.ank = 1; spara(); }
 }
-function ambBil(x, y, blink) {
-  U.rect(g, x, y + 2, 18, 7, K.kontur); U.rect(g, x + 1, y + 3, 16, 5, '#fff8ec'); U.rect(g, x + 1, y + 7, 16, 1, '#e0d4c0');
-  U.rect(g, x + 12, y + 3, 5, 2, '#8ad0f0'); U.rect(g, x + 1, y + 6, 16, 1, '#e85060');
-  U.rect(g, x + 5, y + 3, 1, 3, '#e85060'); U.rect(g, x + 4, y + 4, 3, 1, '#e85060');
-  U.rect(g, x + 6, y, 3, 2, K.kontur); U.rect(g, x + 7, y + 1, 1, 1, blink ? '#8ad0ff' : '#3d6cb8');
-  U.rect(g, x + 3, y + 8, 3, 2, K.kontur); U.rect(g, x + 12, y + 8, 3, 2, K.kontur);
+function ambBil(x, y, blink) {   // 28 × 17: kaross, hytt, röd rand, kors, hjul och blåljus
+  const r = (i, j, w, h, c) => U.rect(g, x + i, y + j, w, h, c);
+  r(1, 3, 20, 12, K.kontur); r(20, 6, 6, 9, K.kontur); r(26, 9, 2, 6, K.kontur);
+  r(2, 4, 18, 10, '#fff8ec'); r(2, 4, 18, 1, '#ffffff'); r(20, 7, 5, 7, '#fff8ec'); r(25, 10, 2, 4, '#f0e4cc'); r(2, 12, 25, 2, '#d8c8ac');
+  r(20, 8, 4, 3, '#6cc4e4'); r(21, 8, 1, 3, '#c8f0ff'); r(2, 10, 25, 1, '#e8504c'); r(26, 11, 1, 1, '#fff0a0');
+  r(9, 5, 1, 4, '#e8504c'); r(7, 6, 5, 1, '#e8504c'); r(8, 6, 3, 2, '#e8504c'); r(15, 6, 3, 2, '#8ad0f0');
+  r(16, 0, 5, 3, K.kontur); r(17, 1, 3, 2, blink ? '#b8e8ff' : '#3d6cb8'); if (blink) { r(14, 1, 1, 1, '#b8e8ff'); r(22, 1, 1, 1, '#b8e8ff'); }
+  for (const i of [5, 19]) { r(i, 12, 5, 5, K.kontur); r(i + 1, 13, 3, 3, '#4a4450'); r(i + 2, 14, 1, 1, '#d8dce8'); }
 }
 // en röd lapp «AKUT» (h = högerkanten vid x)
 function akutLapp(x, y, h, vild) { const s2 = T(vild ? 'vild' : 'akut'), w = textW(s2) + 5; if (h === 'r') x -= w; const on = vild || Math.floor(tid * 3) % 2; U.rect(g, x, y, w, 10, K.kontur); U.rect(g, x + 1, y + 1, w - 2, 8, vild ? '#4f9a4a' : on ? '#e8604c' : '#c23e3a'); text(g, s2, x + 3, y + 1, { color: K.vit }); }
@@ -586,7 +590,7 @@ function slappLada(lay) {
 }
 function ritaSlapp(dt, r0) {
   const S2 = E.slapp; S2.t += dt; const t = S2.t, fagel = E.fall.art === 'uggla';
-  const lay = layoutU(), wx = 27, wy = Math.max(Math.round(V.H * 0.2) + 20, lay.headY + lay.headH + 8);
+  const lay = layoutU(), wx = 27, wy = lay.headY + lay.headH + 23;
   const cx0 = E.ax + (r0.bbox.x0 + r0.bbox.x1) / 2, cy0 = E.ay + (r0.bbox.y0 + r0.bbox.y1) / 2;
   if (t < 1.3) {
     const q = t / 1.3, e = q * q * (3 - 2 * q), k = Math.max(0.06, Math.round(E.k * (1 - e * 0.86) * 50) / 50);
@@ -609,6 +613,15 @@ const vetLook = (v) => ({ body: v.body, skin: v.skin, hair: v.hair, hcol: v.hcol
 function agtKlad(rad, i) { const r = KLAD.find((k) => k[0] === rad); return !r[2] || !r[2](i) || !!L.vetAgt[rad + i]; }
 // figuren ritas i dubbel storlek; varannan punkt tas, i takt med figurens egna 2×2-block, så att 1 bildpunkt = 1 spelpunkt
 const VETC = new Map();
+// läkarrocken: tröjan fortsätter ned över bältet och låren, med stetoskop runt halsen och ett rött kors på fickan
+function lakarrock(im, n, cx, fy) {
+  const d = im.data, at = (x, y) => (y * n + x) * 4, satt = (x, y, c) => { const i = at(x, y); if (d[i + 3] < 200) return; d[i] = (c >> 16) & 255; d[i + 1] = (c >> 8) & 255; d[i + 2] = c & 255; };
+  let by = 0; for (let y = fy - 5; y > fy - 14 && !by; y--) for (let x = cx - 2; x <= cx + 1; x++) { const i = at(x, y); if (d[i] > 215 && d[i + 1] > 165 && d[i + 2] < 125 && d[i + 3]) { by = y; break; } }   // bältesspännet
+  if (!by) return;
+  const rad = []; for (let x = cx - 6; x <= cx + 4; x++) { const i = at(x, by - (d[at(x, by - 3) + 3] > 200 ? 3 : 1)); rad.push([d[i], d[i + 1], d[i + 2], d[i + 3]]); }
+  for (let y = by; y < by + 5; y++) rad.forEach((c, k) => { const x = cx - 6 + k, i = at(x, y); if (d[i + 3] < 200 || c[3] < 200) return; const m = y === by + 4 ? 0.74 : x === cx ? 0.86 : 1; for (let q = 0; q < 3; q++) d[i + q] = Math.round(c[q] * m); });
+  for (const [x, y, c] of [[-3, -6, 0x5a90dc], [-3, -5, 0x3d6cb8], [-2, -4, 0x3d6cb8], [-1, -3, 0x3d6cb8], [0, -3, 0x3d6cb8], [1, -4, 0x3d6cb8], [2, -5, 0x3d6cb8], [2, -6, 0x5a90dc], [0, -2, 0x3d6cb8], [0, -1, 0xd8dce8], [2, 0, 0xe8504c], [2, 1, 0xe8504c], [1, 1, 0xe8504c]]) satt(cx + x, by + y, c);
+}
 function vetBild(v, anim = 'idle', fi = 0) {
   const k = JSON.stringify(v) + anim + fi; let r = VETC.get(k); if (r) return r;
   if (VETC.size > 80) VETC.clear();
@@ -619,6 +632,7 @@ function vetBild(v, anim = 'idle', fi = 0) {
   const ox = x0 & 1, oy = y0 & 1, n = B >> 1, c = document.createElement('canvas'); c.width = n; c.height = n;
   const cg = c.getContext('2d'), ut = cg.createImageData(n, n);
   for (let y = 0; y < n - 1; y++) for (let x = 0; x < n - 1; x++) { const s2 = ((y * 2 + oy) * B + x * 2 + ox) * 4, t = (y * n + x) * 4; for (let q = 0; q < 4; q++) ut.data[t + q] = d[s2 + q]; }
+  lakarrock(ut, n, Math.round((64 - ox) / 2), Math.round((116 - oy) / 2));
   cg.putImageData(ut, 0, 0);
   r = { c, fx: Math.round((64 - ox) / 2), fy: Math.round((116 - oy) / 2) }; VETC.set(k, r); return r;
 }
@@ -708,10 +722,11 @@ function ring(x, y, f) {
   const n = 16; x = Math.round(x); y = Math.round(y);
   for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2, px = Math.round(x + Math.cos(a) * 6), py = Math.round(y + Math.sin(a) * 6); U.rect(g, px - 1, py - 1, 3, 3, K.kontur); U.rect(g, px, py, 1, 1, i / n < f ? K.gul1 : K.pap3); }
 }
-function pekare(x, y) {
-  const b = Math.round(Math.abs(Math.sin(tid * 5)) * 4); x = Math.round(x); y = Math.round(y) - 10 - b;
-  for (let i = 0; i < 6; i++) U.rect(g, x - i, y - i, i * 2 + 1, 1, i === 5 ? K.kontur : K.vit);
-  U.rect(g, x - 2, y - 11, 5, 6, K.vit); U.rect(g, x - 3, y - 11, 1, 6, K.kontur); U.rect(g, x + 3, y - 11, 1, 6, K.kontur); U.rect(g, x - 2, y - 12, 5, 1, K.kontur);
+const HANDSKE = ['...kkkkkk...', '..kbbbbbbk..', '..kBbbbbbk..', '..kkkkkkkk..', '.kwwwwwwwgk.', 'kwwwwwwwwwgk', 'kwwwwwwwwwgk', 'kwwkwgkwgkgk', '.kkkwgkwgkk.', '...kwgkkkk..', '...kwgk.....', '...kwgk.....', '...kwgk.....', '....kk......'];
+const HFARG = { k: K.kontur, w: '#fffaf0', g: '#d8c8b4', b: '#5a90dc', B: '#b8d8ff' };
+function pekare(x, y) {   // fingertoppen står strax ovanför (x, y)
+  const b = Math.round(Math.abs(Math.sin(tid * 5)) * 4), x0 = Math.round(x) - 5, y0 = Math.round(y) - 18 - b;
+  HANDSKE.forEach((rad, j) => { for (let i = 0; i < rad.length; i++) { const c = HFARG[rad[i]]; if (c) U.rect(g, x0 + i, y0 + j, 1, 1, c); } });
 }
 // Luppen och röntgenplattan förstorar inte (Drömgården: 1 bildpunkt = 2×2 överallt, aldrig blandade storlekar).
 // De ligger ovanför fingret och visar det som finns just där, i samma skala.
@@ -1215,7 +1230,7 @@ function ritaGuide() {
 let byggT = null;
 // a6: det nybyggda glider in på sin plats med ett dammoln. Rummet ritas med och utan saken, och bildpunkterna som
 // skiljer är saken (fungerar för maskiner i undersökningsrummet och inredning i väntrummet).
-function rumArg(typ) { if (typ === 'vantrum') return { golvY: Math.round(V.H * 0.5) }; const l = layoutU(); return { bordY: l.bordY, golvY: l.bordY + 22 }; }
+function rumArg(typ) { if (typ === 'vantrum') return { golvY: Math.round(V.H * 0.5) }; const l = layoutU(); return { bordY: l.bordY, golvY: l.bordY + 22, topY: V.top + 100 }; }
 function byggSkillnad(id) {
   const utan = { ...L.agt }; delete utan[id];
   for (const typ of ['undersok', 'vantrum']) {
