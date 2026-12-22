@@ -31,8 +31,8 @@ For mønterne fra glade ejere køber du et badekar til mudrede dyr, røntgen til
 FLERE DYR, NÅR DU VOKSER
 Først hunde, katte og kaniner, siden marsvin, minigrise, lam og ræve. Nye værktøjer kommer niveau for niveau, og fra niveau 4 kan et dyr have to problemer på én gang.
 
-AKUTTE TILFÆLDE, SENGEAFDELING OG OPERATION
-Nogle gange kommer ambulancen med en akut patient. Byg en sengeafdeling, hvor dyrene sover og hviler, og en operationsstue til de svære tilfælde. Hjælp også vilde dyr, og slip dem så ud gennem vinduet.
+AKUTTE TILFÆLDE, SENGEAFSNIT OG OPERATION
+Nogle gange kommer ambulancen med en akut patient. Byg et sengeafsnit, hvor dyrene sover og hviler, og en operationsstue til de svære tilfælde. Hjælp også vilde dyr, og slip dem så ud gennem vinduet.
 
 DAGENS PATIENTER
 Helbred fem patienter om dagen og få en gave. En venlig påmindelse siger til, når nye patienter venter, hvis du vil.
@@ -47,7 +47,7 @@ Lavet af 8bitcat.
 
 **What's New**
 ```
-Al grafik er tegnet om: alle dyrene, venteværelset, undersøgelsesrummet, sengeafdelingen og operationsstuen.
+Al grafik er tegnet om: alle dyrene, venteværelset, undersøgelsesrummet, sengeafsnittet og operationsstuen.
 • Blødere pels, nye øjne og tydeligere udtryk
 • Nye tegninger af alle værktøjer og knapper
 • Dyrlægen har fået kittel og stetoskop

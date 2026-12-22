@@ -31,8 +31,8 @@ Avec les pièces des maîtres ravis, achète une baignoire pour les animaux boue
 PLUS D'ANIMAUX AU FIL DES NIVEAUX
 D'abord des chiens, des chats et des lapins, puis des cochons d'Inde, des mini-cochons, des agneaux et des renards. De nouveaux outils arrivent à chaque niveau, et dès le niveau 4, un animal peut avoir deux problèmes à la fois.
 
-URGENCES, SALLE DE REPOS ET OPÉRATIONS
-Parfois, l'ambulance amène un patient urgent. Construis une salle où les animaux dorment et se reposent, et un bloc opératoire pour les cas difficiles. Aide aussi les animaux sauvages, puis relâche-les par la fenêtre.
+URGENCES, INFIRMERIE ET OPÉRATIONS
+Parfois, l'ambulance amène un patient urgent. Construis une infirmerie où les animaux dorment et se reposent, et un bloc opératoire pour les cas difficiles. Aide aussi les animaux sauvages, puis relâche-les par la fenêtre.
 
 LES PATIENTS DU JOUR
 Soigne cinq patients par jour pour recevoir un cadeau. Si tu le souhaites, un petit rappel te prévient quand de nouveaux patients attendent.
@@ -47,7 +47,7 @@ Créé par 8bitcat.
 
 **What's New**
 ```
-Tous les graphismes ont été redessinés : tous les animaux, la salle d'attente, la salle d'examen, la salle de repos et le bloc opératoire.
+Tous les graphismes ont été redessinés : tous les animaux, la salle d'attente, la salle d'examen, l'infirmerie et le bloc opératoire.
 • Pelage plus doux, nouveaux yeux et expressions plus claires
 • Nouveaux dessins pour tous les outils et boutons
 • Blouse blanche et stéthoscope pour le personnage vétérinaire

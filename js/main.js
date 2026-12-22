@@ -542,7 +542,7 @@ SC.undersok = {
       // bubblan står ovanför djuret så att ansiktet syns; en ring visar var fyndet är
       const rader = wrapT(b.text, Math.min(150, W - 20)), bw2 = Math.max(...rader.map((x) => textW(x))) + 10, bh = rader.length * 10 + 7;
       const topp = E.ay + r.bbox.y0 - andas, x = Math.max(3, Math.min(W - bw2 - 3, Math.round(b.x - bw2 / 2)));
-      const y = Math.max(lay.headY + lay.headH + 3, Math.min(Math.round(b.y - bh - 8), topp - bh - 6) - Math.round(Math.min(4, b.t * 16)));
+      const y = Math.max(lay.headY + lay.headH + (E.akut ? 11 : 3), Math.min(Math.round(b.y - bh - 8), topp - bh - 6) - Math.round(Math.min(4, b.t * 16)));   // akut: under tidsmätaren
       if (b.typ === 'fynd' && Math.sin(b.t * 10) > -0.3) { const rr = 7 + Math.round(b.t * 2) % 2; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; U.rect(g, Math.round(b.x + Math.cos(a) * rr), Math.round(b.y + 6 + Math.sin(a) * rr), 1, 1, K.gul0); } }
       U.bubbla(g, x, y, bw2, bh, b.x, y + bh + 6);
       rader.forEach((rr, i) => text(g, rr, x + 5, y + 4 + i * 10, { color: b.typ === 'info' ? K.ink2 : K.ink }));
