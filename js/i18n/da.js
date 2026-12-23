@@ -1,6 +1,6 @@
 // Pixel Vet – Dansk. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Venteværelset', ta_emot: 'Næste', bygg: 'Byg', stil: 'Stil', niva: 'Niveau', botade: 'helbredt',
+  fl_verktyg: 'Værktøj', forb_ger: '+{n} mønter pr. patient', titel: 'Pixel Vet', vantrum: 'Venteværelset', ta_emot: 'Næste', bygg: 'Byg', stil: 'Stil', niva: 'Niveau', botade: 'helbredt',
   hej: 'Hej! Det her er {namn}.', nasta: 'Næste patient', undersok: 'Undersøg {namn}', hitta: 'Find fejlen: vælg et værktøj og hold det på dyret',
   inget: 'Intet galt her', fel_verktyg: 'Prøv et andet værktøj', diagnos: 'Diagnose', behandla: 'Behandl',
   botad: '{namn} er rask!', tack: 'Tak, doktor!', fortsatt: 'Fortsæt', mynt: 'mønter', ny_niva: 'Nyt niveau!', oppnat: 'Nye patienter:',

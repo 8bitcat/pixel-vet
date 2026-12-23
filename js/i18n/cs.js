@@ -1,6 +1,6 @@
 // Pixel Vet – Čeština. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Čekárna', ta_emot: 'Další', bygg: 'Stavět', stil: 'Styl', niva: 'Úroveň', botade: 'vyléčeno',
+  fl_verktyg: 'Nástroje', forb_ger: '+{n} mincí za pacienta', titel: 'Pixel Vet', vantrum: 'Čekárna', ta_emot: 'Další', bygg: 'Stavět', stil: 'Styl', niva: 'Úroveň', botade: 'vyléčeno',
   hej: 'Ahoj! Tohle je {namn}.', nasta: 'Další pacient', undersok: 'Vyšetři: {namn}', hitta: 'Najdi problém: vyber nástroj a podrž ho na zvířeti',
   inget: 'Tady je vše v pořádku', fel_verktyg: 'Zkus jiný nástroj', diagnos: 'Diagnóza', behandla: 'Léčit',
   botad: '{namn} je v pořádku!', tack: 'Děkuju, doktore!', fortsatt: 'Pokračovat', mynt: 'mincí', ny_niva: 'Nová úroveň!', oppnat: 'Noví pacienti:',

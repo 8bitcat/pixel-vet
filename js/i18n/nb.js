@@ -1,6 +1,6 @@
 // Pixel Vet – Norsk bokmål. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Venterommet', ta_emot: 'Neste', bygg: 'Bygg', stil: 'Stil', niva: 'Nivå', botade: 'kurert',
+  fl_verktyg: 'Verktøy', forb_ger: '+{n} mynter per pasient', titel: 'Pixel Vet', vantrum: 'Venterommet', ta_emot: 'Neste', bygg: 'Bygg', stil: 'Stil', niva: 'Nivå', botade: 'kurert',
   hej: 'Hei! Dette er {namn}.', nasta: 'Neste pasient', undersok: 'Undersøk {namn}', hitta: 'Finn feilen: velg et verktøy og hold det på dyret',
   inget: 'Ingenting galt her', fel_verktyg: 'Prøv et annet verktøy', diagnos: 'Diagnose', behandla: 'Behandle',
   botad: '{namn} er frisk!', tack: 'Takk, doktor!', fortsatt: 'Fortsett', mynt: 'mynter', ny_niva: 'Nytt nivå!', oppnat: 'Nye pasienter:',

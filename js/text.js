@@ -2,7 +2,7 @@
 // med samma nycklar. Saknas en text visas engelskan. Språket väljs i menyn (sparas i 'pixelvet.lang'), annars enhetens språk.
 // ?lang=de tvingar ett språk (prov och butiksbilder). Byte av språk laddar om sidan.
 const SV = {
-  titel: 'Pixel Vet', vantrum: 'Väntrummet', ta_emot: 'Ta emot', bygg: 'Bygg', stil: 'Stil', niva: 'Nivå', botade: 'botade',
+  fl_verktyg: 'Verktyg', forb_ger: '+{n} mynt per patient', titel: 'Pixel Vet', vantrum: 'Väntrummet', ta_emot: 'Ta emot', bygg: 'Bygg', stil: 'Stil', niva: 'Nivå', botade: 'botade',
   hej: 'Hej! Det här är {namn}.', nasta: 'Nästa patient', undersok: 'Undersök {namn}', hitta: 'Hitta felet: välj ett verktyg och håll det på djuret',
   inget: 'Inget konstigt här', fel_verktyg: 'Prova ett annat verktyg', diagnos: 'Diagnos', behandla: 'Behandla',
   botad: '{namn} är frisk!', tack: 'Tack, doktorn!', fortsatt: 'Fortsätt', mynt: 'mynt', ny_niva: 'Ny nivå!', oppnat: 'Nu kan du ta emot:',
@@ -63,7 +63,7 @@ const SV = {
   n_4: 'Det är kö på mottagningen i dag.', n_5: 'Någon har rullat sig i leran igen. Dags för ett bad?', n_6: 'Djuren saknar sin doktor.',
 };
 const EN = {
-  titel: 'Pixel Vet', vantrum: 'Waiting room', ta_emot: 'Next', bygg: 'Build', stil: 'Style', niva: 'Level', botade: 'healed',
+  fl_verktyg: 'Tools', forb_ger: '+{n} coins per patient', titel: 'Pixel Vet', vantrum: 'Waiting room', ta_emot: 'Next', bygg: 'Build', stil: 'Style', niva: 'Level', botade: 'healed',
   hej: 'Hi! This is {namn}.', nasta: 'Next patient', undersok: 'Examine {namn}', hitta: 'Find the problem: pick a tool and hold it on the animal',
   inget: 'Nothing wrong here', fel_verktyg: 'Try another tool', diagnos: 'Diagnosis', behandla: 'Treat',
   botad: '{namn} is healthy!', tack: 'Thank you, doctor!', fortsatt: 'Continue', mynt: 'coins', ny_niva: 'Level up!', oppnat: 'New patients:',

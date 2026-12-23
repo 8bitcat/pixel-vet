@@ -38,3 +38,8 @@ Detaljer per del står i [BESLUT.md](BESLUT.md).
 1. Vänta på Apples svar om 1.1 (bygge 2, inskick 34b60607). Den går ut av sig själv efter godkännande. Inget bygge eller uppladdning pågår.
 2. Avslag: läs skälet, rätta, för in det i `D:\GamesProjects\APPLE-FEL.md` och skicka in igen.
 3. Godkänd: kolla att butiken visar den nya ikonen, bilderna och filmen. Sedan får självuppdateringar gå ut igen.
+
+## Balansen (23 dec)
+
+1.0.8 ligger klar på grenen `balans` (worktree C:/GamesProjects/_balans/pixelvet) och väntar på släpp. 1.1 är ute i App Store sedan 23 dec.
+Alla siffror för tempot står i `js/balans.js`. Mät med `node agent.mjs pixelvet --fron 3 --samtidigt 2` och `node krav.mjs pixelvet` i C:/GamesProjects/balansagenten efter varje ändring av priser, nivåer eller belöningar.
