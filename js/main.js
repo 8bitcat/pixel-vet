@@ -509,7 +509,7 @@ SC.undersok = {
     if (E.fas === 'behandling' && st?.mal === 'klor' && E.verktyg === 'klotang' && Math.sin(E.t * 6) > 0) E.r.klor.forEach((c, i) => { if (!E.klippt.includes(i)) U.rect(g, E.ax + c.x - 1, E.ay + c.y + 2, 3, 1, K.gul0); });
     // undersökning: håll verktyget
     if (E.fas === 'diagnos' && P.ned && E.hold && !E.hold.klar && E.verktyg) {
-      const [qx, qy] = sikte(P.x, P.y), del = delVid(qx, qy);
+      const [qx, qy] = sikte(P.x, P.y), del = guideTass(P.x, P.y) ? 'tass_fram' : delVid(qx, qy);
       if (del !== E.hold.del) { E.hold.del = del; E.hold.t = 0; }
       if (del) { E.hold.t += dt; const need = HALL[E.verktyg] || 0.5; ring(P.x, P.y - 26, E.hold.t / need); if (E.hold.t >= need) { E.hold.klar = true; hittaLedtrad(E.verktyg, del); } if (E.verktyg === 'stetoskop' && Math.random() < dt * 3) partikel(P.x, P.y - 10, 'text', 1, { text: '♥', liv: 0.6, upp: 20 }); }
     }
@@ -737,9 +737,15 @@ function pekare(x, y) {   // fingertoppen står strax ovanför (x, y)
 }
 // Luppen och röntgenplattan förstorar inte (Drömgården: 1 bildpunkt = 2×2 överallt, aldrig blandade storlekar).
 // De ligger ovanför fingret och visar det som finns just där, i samma skala.
-function sikte(x, y) { return E && (E.verktyg === 'rontgen' || E.verktyg === 'ultraljud') ? [x, Math.max(28, y - 35)] : E && E.verktyg === 'lupp' ? [x, y - 24] : [x, y]; }
+function sikte(x, y) { return E && (E.verktyg === 'rontgen' || E.verktyg === 'ultraljud') ? [x, Math.max(28, y - 35)] : E && E.verktyg === 'lupp' ? guideTass(x, y) || [x, y - 24] : [x, y]; }
+// guidens luppsteg säger «Håll luppen på tassarna»: ett finger mitt på en framtass räknas, och luppen lägger sig på tassen
+function guideTass(x, y) {
+  if (L.tut !== 1 || !E?.r || E.fas !== 'diagnos' || E.verktyg !== 'lupp') return null;
+  const t = E.r.reg.tass_fram, pkt = [t, ...E.r.klor.filter((c) => c.fram)].filter(Boolean).map((d) => [E.ax + d.x, E.ay + d.y]);
+  return pkt.filter((q) => Math.hypot(x - q[0], y - q[1]) < 14).sort((a, b) => Math.hypot(x - a[0], y - a[1]) - Math.hypot(x - b[0], y - b[1]))[0] || null;
+}
 function lupp(px, py) {
-  const cx = Math.round(px), cy = Math.round(py) - 24, R = 13;
+  const [sx, sy] = sikte(px, py), cx = Math.round(sx), cy = Math.round(sy), R = 13;
   for (let y = -R - 2; y <= R + 2; y++) for (let x = -R - 2; x <= R + 2; x++) {
     const d = Math.sqrt(x * x + y * y);
     if (d > R + 2.4) continue;
@@ -1231,7 +1237,7 @@ function guideSteg() {
   if (scenNamn !== 'undersok' || !E || modal) return null;
   if (L.tut === 1 && E.fas === 'diagnos') {
     if (E.verktyg !== 'lupp') return { nr: 2, hal: RK.v_lupp, text: T('g_lupp') };
-    const d = E.r?.reg.tass_fram; return { nr: 2, hal: RK.djur, text: T('g_lupp2'), pek: d && [E.ax + d.x, E.ay + d.y + 24] };
+    const d = E.r?.reg.tass_fram; return { nr: 2, hal: RK.djur, text: T('g_lupp2'), pek: d && [E.ax + d.x, E.ay + d.y + 6] };
   }
   if (L.tut === 2 && E.fas === 'diagnosKlar') return { nr: 3, hal: RK.behandla, text: T('g_behandla') };
   if (L.tut === 3 && E.fas === 'behandling') {
@@ -1252,10 +1258,10 @@ function ritaGuide() {
   if (s.hal !== RK.djur) { U.rect(g, hx - 1, hy - 1, hw + 2, 2, puls); U.rect(g, hx - 1, hy + hh - 1, hw + 2, 2, puls); U.rect(g, hx - 1, hy, 2, hh, puls); U.rect(g, hx + hw - 1, hy, 2, hh, puls); }
   G.hal = s.hal;
   if (s.pek) pekare(s.pek[0], s.pek[1]); else pekare(h.x + h.w / 2, h.y - 1);
-  // textrutan hamnar på andra sidan skärmen än hålet
+  // textrutan hamnar på andra sidan skärmen än hålet. När djuret är målet ligger den över berättelsen högst upp, så att tassarna och verktygen syns
   const tw = W - 16, rader = wrapT(s.text, tw - 12), th = rader.length * 10 + 30;
-  const uppe = h.y + h.h / 2 > H / 2 || s.hal === RK.djur && false;
-  const ty = s.hal === RK.djur ? H - V.bot - th - 6 : uppe ? Math.max(V.top + 48, Math.min(h.y - th - 24, V.top + 70)) : Math.min(H - V.bot - th - 6, h.y + h.h + 20);
+  const uppe = h.y + h.h / 2 > H / 2;
+  const lay = layoutU(), ty = s.hal === RK.djur ? Math.max(V.top + 2, lay.headY + lay.headH - th) : uppe ? Math.max(V.top + 48, Math.min(h.y - th - 24, V.top + 70)) : Math.min(H - V.bot - th - 6, h.y + h.h + 20);
   U.panel(g, 8, ty, tw, th, 'pap');
   rader.forEach((r, i) => text(g, r, 14, ty + 6 + i * 10, { color: K.ink }));
   text(g, s.nr + '/5', 14, ty + th - 14, { color: K.ink2 });
