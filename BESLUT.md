@@ -117,3 +117,13 @@ Carl: «Kolla med andra pixlade djur på nätet. Vi är inte riktigt där än.»
 - Nytt: appikon och startskärm med den omritade hunden, 6 skärmbilder × 3 storlekar × 15 språk (resultatet med stjärnor och vårdavdelningen är nya motiv) och förhandsfilm (en-US).
 - Texterna nämner akutfall, vårdavdelning, operation och vilda djur. «Inga tidsgränser» är borttaget, eftersom akutfallen har 80 sekunder.
 - Kontroller: inskickskoll 0 fel, likhetskoll högst 20 %, APPLE-FEL.md, NAMNVAL.md (spelet står inte där, namnet behålls).
+
+## 2026-12-23 – Balansen (1.0.8, självuppdatering, grenen balans)
+- Före: alla djur, besvär, maskiner och rum var öppna dag 2 (23 minuters spel) och mynten hade inget att köpas för. Nu: 14 av 14 dagar har något nytt, och allt är klart tidigast dag 21 med 20 minuter om dagen.
+- Alla siffror ligger i `js/balans.js`. Nivåerna är utspridda till nivå 20 för nya spelare. De två första nivåerna och starten är som förut.
+- Den som redan har botat ett djur behåller de gamla nivåerna, priserna och XP-kraven för alltid (REGLER 1, `L.regler` i sparfilen). Inget låses och inget blir dyrare.
+- Nytt: fliken Verktyg i butiken. Varje verktyg förbättras i sex steg (40–850 mynt), och varje steg ger +2 mynt per patient som verktyget används på.
+- Rätt diagnos ger 3 mynt direkt, en gång per patient. En ny nivå som inte öppnar något ger 50 mynt.
+- Köpen: priserna är oförändrade. Startpaketet visas högst en gång per spelpass i resultatet, märket «Populärast» är borta, och «250 mynt = pris» står i butiken och garderoben. Allt-i-ett ger dessutom halva priset på förbättringarna, eftersom köpet lovar «allt som kommer».
+- balans8.js skickar nivå och speltid i grova steg genom stats8.
+- Prov: `tools/prov-balans.mjs` (15 språk), `tools/prov-sparfiler.mjs <mapp med gamla js>` (12 sparfiler) och de äldre proven. `node krav.mjs pixelvet` svarar I BALANS: 15 av 20 mål klaras, 5 gäller väntan och köpvaluta, som spelet inte har.

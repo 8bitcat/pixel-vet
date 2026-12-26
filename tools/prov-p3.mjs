@@ -12,7 +12,7 @@ const V = await p.evaluate(() => ({ ...window.__pv.V })), f = 390 / V.W;
 const klick = async (x, y) => { await p.mouse.click(x * f, y * f); await p.waitForTimeout(250); };
 await p.evaluate(() => window.__pv.satModal({ typ: 'butik', sy: 0 })); await p.waitForTimeout(300);
 // rulla tills paketraden syns
-for (let i = 0; i < 12; i++) { const rk = await p.evaluate(() => window.__pv.RK().kop_bondgard); if (rk && rk.y > 40 && rk.y < V.H - 80) break; await p.evaluate(() => { const m = window.__pv.modal(); m.sy = (m.sy || 0) + 30; }); await p.waitForTimeout(120); }
+for (let i = 0; i < 12; i++) { const rk = await p.evaluate(() => window.__pv.RK().kop_bondgard); if (rk && rk.y > 40 && rk.y < V.H - 100) break; await p.evaluate(() => { const m = window.__pv.modal(); m.sy = (m.sy || 0) + 30; }); await p.waitForTimeout(120); }
 await p.screenshot({ path: `shots/p3/1-butik-${LANG}.png` });
 const rk = await p.evaluate(() => window.__pv.RK().kop_bondgard); await klick(rk.x + rk.w / 2, rk.y + rk.h / 2);
 await p.waitForTimeout(200); await p.screenshot({ path: `shots/p3/2-foralder-${LANG}.png` });

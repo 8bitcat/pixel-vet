@@ -1,6 +1,6 @@
 // Pixel Vet – Bahasa Indonesia. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Ruang tunggu', ta_emot: 'Berikutnya', bygg: 'Bangun', stil: 'Gaya', niva: 'Level', botade: 'sembuh',
+  fl_verktyg: 'Alat', forb_ger: '+{n} koin per pasien', titel: 'Pixel Vet', vantrum: 'Ruang tunggu', ta_emot: 'Berikutnya', bygg: 'Bangun', stil: 'Gaya', niva: 'Level', botade: 'sembuh',
   hej: 'Hai! Ini {namn}.', nasta: 'Pasien berikutnya', undersok: 'Periksa {namn}', hitta: 'Cari masalahnya: pilih alat dan tahan di atas hewan',
   inget: 'Tidak ada masalah di sini', fel_verktyg: 'Coba alat lain', diagnos: 'Diagnosis', behandla: 'Rawat',
   botad: '{namn} sudah sehat!', tack: 'Terima kasih, dokter!', fortsatt: 'Lanjut', mynt: 'koin', ny_niva: 'Naik level!', oppnat: 'Pasien baru:',

@@ -1,6 +1,6 @@
 // Pixel Vet – Português. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Sala de espera', ta_emot: 'Próximo', bygg: 'Construir', stil: 'Estilo', niva: 'Nível', botade: 'curados',
+  fl_verktyg: 'Ferramentas', forb_ger: '+{n} moedas/paciente', titel: 'Pixel Vet', vantrum: 'Sala de espera', ta_emot: 'Próximo', bygg: 'Construir', stil: 'Estilo', niva: 'Nível', botade: 'curados',
   hej: 'Oi! Conheça {namn}.', nasta: 'Próximo paciente', undersok: 'Examinar {namn}', hitta: 'Ache o problema: escolha uma ferramenta e segure no animal',
   inget: 'Nada de errado aqui', fel_verktyg: 'Tente outra ferramenta', diagnos: 'Diagnóstico', behandla: 'Tratar',
   botad: '{namn} está bem!', tack: 'Obrigado, doutor!', fortsatt: 'Continuar', mynt: 'moedas', ny_niva: 'Subiu de nível!', oppnat: 'Novos pacientes:',

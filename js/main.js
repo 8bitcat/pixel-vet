@@ -6,6 +6,8 @@ import { ritaRum, sangPlatser, fonsterPlats, tacke } from './rum.js';
 import './figur.js';   // s7: veterinären (Drömgårdens figur)
 import * as U from './stil.js';
 import { AKUT_TID, artOppen, PAKET, VARD_SJUK, VARD_SANGAR, VILA_MS, VILA_MYNT } from './spel.js';
+import { lon, forbattringar, forbattra, forbSteg, FORB_MAX, RABATT, nivaOppnar, nyNiva } from './spel.js';
+import { FORB_MYNT, DIAG_MYNT } from './balans.js';
 import { L, ladda, spara, SJUK, VERKTYG, HALL, BUTIK, xpTill, fyllKo, ART_NIVA, verktygOk, UNDERSOK, VERKTYG_NIVA, dagNu, DAG_MAL, DAG_GAVA, guidePatient, nySpelare } from './spel.js';
 import { T, LANGS, LANG, setLang } from './text.js';
 import { ljud, INST, sparaInst, musikStart, musikStopp } from './ljud.js';
@@ -193,7 +195,7 @@ SC.vantrum = {
     const by = btnY;
     U.panel(g, 2, by - 4, W - 4, 36 + V.bot, 'ram');
     knapp(6, by, W - 12 - 74, 26, T('ta_emot'), () => startaFall(L.ko[0]), { farg: L.ko[0]?.akut && Math.floor(tid * 3) % 2 ? 'rod' : 'orange', ikon: 'stetoskop', id: 'ta_emot' });
-    knapp(W - 6 - 70, by, 70, 26, T('bygg'), oppnaButik, { farg: 'gron', ikon: 'bygg', id: 'bygg', prick: BUTIK.some((b) => !L.agt[b.id] && b.niva <= L.niva && b.pris <= L.mynt) });
+    knapp(W - 6 - 70, by, 70, 26, T('bygg'), oppnaButik, { farg: 'gron', ikon: 'bygg', id: 'bygg', prick: harRad('bygg') || harRad('verktyg') });
     // s5: fliken vid högerkanten går till de nya rummen
     if (L.agt.avdelning || L.agt.opsal) rumFlik(W - 18, golvY - 100, L.agt.avdelning ? 'avdelning' : 'opsal');
   },
@@ -287,7 +289,9 @@ SC.opsal = {
     rumBar(); nyttRumRuta();
   },
 };
-function oppnaButik() { modal = { typ: 'butik' }; if (L.tut === 4) { L.tut = 99; spara(); S.handelse('intro_klar'); } S.handelse('butik_oppnad'); }
+// finns något att köpa för mynten i den fliken?
+const harRad = (flik) => (flik === 'bygg' ? BUTIK.some((b) => !L.agt[b.id] && b.niva <= L.niva && b.pris <= L.mynt) : forbattringar().some((f) => f.pris != null && f.pris <= L.mynt));
+function oppnaButik() { modal = { typ: 'butik', flik: !harRad('bygg') && harRad('verktyg') && L.tut !== 4 ? 'verktyg' : 'bygg' }; if (L.tut === 4) { L.tut = 99; spara(); S.handelse('intro_klar'); } S.handelse('butik_oppnad'); }
 
 function hud() {
   const { W } = V, y = V.top + 4;
@@ -389,7 +393,10 @@ function hittaLedtrad(v, del) {
   if (c) {
     c.hittad = true; ljud.fynd(); bubbla(T(c.l.fynd), bx, by); partikel(bx, by, 'gnista', 6);
     if (c.l.ont) satMin('ont', 1.1); E.idle = 0;
-    if (E.clues.every((c) => c.hittad)) { E.fas = 'diagnosKlar'; E.verktyg = null; E.kortT = 0; ljud.klar(); if (L.tut === 1) L.tut = 2; }
+    if (E.clues.every((c) => c.hittad)) { E.fas = 'diagnosKlar'; E.verktyg = null; E.kortT = 0; ljud.klar(); if (L.tut === 1) L.tut = 2;
+      // rätt diagnos ger mynt direkt, en gång per patient (även om man lämnar och kommer tillbaka)
+      if (!E.fall.diag) { E.fall.diag = 1; L.mynt += DIAG_MYNT; spara(); const h = E.r.huvud, hx = E.ax + h.x, hy = E.ay + h.y - h.r; partikel(hx - 12, hy - 4, 'mynt', 3, { upp: 40, sprid: 40, liv: 1.1 }); partikel(hx, hy - 10, 'text', 1, { text: '+' + DIAG_MYNT, liv: 1.6, upp: 20, sprid: 0 }); }
+    }
   } else if (!E.clues.some((c) => c.l.v === v && c.l.del.includes(del))) { E.miss += 0.5; bubbla(T('inget'), bx, by, 'info'); }
 }
 function borjaBehandla() { if (E?.fas !== 'diagnosKlar') return; E.fas = 'behandling'; E.idle = 0; if (L.tut === 2) L.tut = 3; }
@@ -874,13 +881,14 @@ function verktygsla(lay) {
 
 // ---------- rutor ovanpå ----------
 function nastaMal() {
-  // det närmaste att bygga: först maskiner (de ger nya patienter), sedan inredning
+  // det närmaste att bygga: först maskiner (de ger nya patienter), sedan inredning, sedan det billigaste bättre verktyget
   const kan = BUTIK.filter((b) => !L.agt[b.id] && b.niva <= L.niva);
-  return kan.find((b) => b.typ === 'maskin') || kan.sort((a, b) => a.pris - b.pris)[0] || null;
+  if (kan.length) return kan.find((b) => b.typ === 'maskin') || kan.sort((a, b) => a.pris - b.pris)[0];
+  const f = forbattringar().filter((x) => x.pris != null).sort((a, b) => a.pris - b.pris)[0];
+  return f ? { id: 'forb', ikon: f.v, text: 'v_' + f.v, pris: f.pris } : null;
 }
 function oppnaResultat() {
   const f = E.fall, stj = E.miss <= 1 ? 3 : E.miss <= 3 ? 2 : 1;
-  const pris = f.sjuk.reduce((s, k) => s + SJUK[k].pris, 0), mynt = Math.round(pris * (0.7 + 0.15 * stj)), xp = 8 + f.sjuk.length * 6 + stj * 2;
   const d = dagNu(), dagGava = !d.gava && d.n + 1 >= DAG_MAL;
   // s2: djuralbumet får ett kort per art, med de bästa stjärnorna
   const nyttKort = !L.album[f.art]; L.album[f.art] = Math.max(L.album[f.art] || 0, stj);
@@ -892,8 +900,10 @@ function oppnaResultat() {
   const vild = E.fall.vild && E.slapp ? 1 : 0;
   // s5: svåra fall vilar på vårdavdelningen om det finns en ledig säng
   const vila = !!L.agt.avdelning && !f.vild && !f.guide && f.sjuk.some((s) => VARD_SJUK.includes(s)) && L.vard.length < VARD_SANGAR;
-  modal = { typ: 'resultat', t: 0, stj, mynt: mynt * (akut === 1 ? 2 : 1) + karlekN * 3 + vild * VILD_BONUS, xp, dagGava, nyttKort, karlek: karlekN, akut, vild, vila, mal: nastaMal() };
+  const { mynt, xp } = lon(f, stj, { iTid: akut === 1, karlek: karlekN, vild: vild * VILD_BONUS });
+  modal = { typ: 'resultat', t: 0, stj, mynt, xp, dagGava, nyttKort, karlek: karlekN, akut, vild, vila, mal: nastaMal() };
 }
+let erbjudet = false;   // Startpaketet visas högst en gång per spelpass (balansen b5)
 function lamnaRuta(rad, titel, w, h) {
   const { W, H } = V, x = Math.round((W - w) / 2), y = Math.round((H - h) / 2) - 10;
   skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
@@ -942,8 +952,8 @@ const MOD = {
         text(g, namn, x + 8 + bik.w, by + 5, { color: K.ink }); text(g, nu + ' / ' + b.pris, x + bw - 8, by + 5, { align: 'r', color: nu >= b.pris ? K.gras4 : K.ink2 });
         U.matare(g, x + 8 + bik.w, by + 16, bw - 16 - bik.w, 5, nu / b.pris, nu >= b.pris ? 'gron' : 'gul');
         // Startpaketet (badkar + röntgen + 300 mynt) erbjuds här när badkaret inte är köpt än (p2)
-        if (b.id === 'badkar' && !S.owns('starter') && !S.owns('allt') && L.botade >= 1 && M.t > 2.2) {
-          const pris = S.priceText('starter'); if (pris) { const sy2 = by + 30; knapp(x, sy2, bw, 24, T('k_starter') + ' · ' + pris, () => { S.handelse('erbjudande_tryck'); modal = { typ: 'foralder', k: 'starter' }; }, { farg: 'bla', ikon: 'gava' }); if (!M.visat) { M.visat = 1; S.handelse('erbjudande_visat'); } }
+        if (b.id === 'badkar' && !S.owns('starter') && !S.owns('allt') && L.botade >= 1 && M.t > 2.2 && (M.visat || !erbjudet)) {
+          const pris = S.priceText('starter'); if (pris) { const sy2 = by + 30; knapp(x, sy2, bw, 24, T('k_starter') + ' · ' + pris, () => { S.handelse('erbjudande_tryck'); modal = { typ: 'foralder', k: 'starter' }; }, { farg: 'bla', ikon: 'gava' }); if (!M.visat) { M.visat = 1; erbjudet = true; S.handelse('erbjudande_visat'); } }
         }
       }
     },
@@ -952,11 +962,10 @@ const MOD = {
     rita(dt) {
       const M = modal; M.t = (M.t || 0) + dt;
       if (!M.k) { M.k = 1; konfetti(70); ljud.niva(); }
-      const nyaArt = Object.keys(ARTER).filter((a) => ART_NIVA[a] === L.niva);
-      const nyaV = Object.entries(VERKTYG_NIVA).filter(([v, n]) => n === L.niva && verktygOk(v)).map(([v]) => T('v_' + v));
-      const nya = [...nyaArt.map((a) => T('a_' + a)), ...Object.entries(SJUK).filter(([, s]) => s.niva === L.niva && (!s.maskin || L.agt[s.maskin])).map(([k]) => T('dia_' + k))];
+      const O = nivaOppnar(L.niva), nyaArt = O.arter, nyaV = O.verktyg.map((v) => T('v_' + v));
+      const nya = [...nyaArt.map((a) => T('a_' + a)), ...O.sjuk.map((k) => T('dia_' + k)), ...(O.akut ? [T('akut')] : [])];
       const stort = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-      const w = Math.min(V.W - 20, 180), radT = T('oppnat') + '\n' + (nya.map(stort).join(', ') || '–') + (nyaV.length ? '\n' + T('nya_verktyg') + '\n' + nyaV.join(', ') : '');
+      const w = Math.min(V.W - 20, 180), delar = [nya.length ? T('oppnat') + '\n' + nya.map(stort).join(', ') : '', nyaV.length ? T('nya_verktyg') + '\n' + nyaV.join(', ') : '', O.butik.length ? T('bygg') + ': ' + O.butik.map((b) => T(b.text).split(' – ')[0]).join(', ') : ''].filter(Boolean), radT = delar.join('\n') || (M.mynt ? '+' + M.mynt + ' ' + T('mynt') : T('tack'));
       const n = wrapT(radT, w - 18).length, art = nyaArt[0], h = 64 + n * 10 + (art ? 40 : 0);
       // skylten studsar in
       const s = M.t < 0.3 ? Math.round((1 - M.t / 0.3) * -40) : 0;
@@ -986,7 +995,15 @@ const MOD = {
       const { W, H } = V, w = W - 10, x = 5, y = V.top + 26, h = H - y - V.bot - 8;
       skymning(); hit(0, 0, W, H, () => {}); traffar[traffar.length - 1].block = true;
       U.panel(g, x, y, w, h, 'ram'); text(g, T('butik'), W / 2, y + 6, { align: 'c', color: K.vit, shadow: K.tra4 });
-      const rader = S.butiksRader(BUTIK), rh = 32, top = y + 19, bot = y + h - 34, M = modal;
+      const M = modal, verkt = M.flik === 'verktyg';
+      // flikarna: Bygg (maskiner, rum, inredning, köp) och Verktyg (förbättringarna)
+      const fw = Math.floor((w - 12) / 2);
+      [['bygg', 'bygg', T('bygg')], ['verktyg', 'pincett', T('fl_verktyg')]].forEach(([k, ik, namn], i) => knapp(x + 4 + i * (fw + 4), y + 18, fw, 22, namn, () => { M.flik = k; M.sy = 0; M.ordn = null; }, { farg: (verkt ? 'verktyg' : 'bygg') === k ? 'gron' : 'pap', ikon: ik, id: 'fl_' + k, prick: harRad(k) }));
+      // vad mynten kostar i spelarens valuta (Myntpungen), eftersom de också säljs i butiken
+      const kr = S.priceText('mynt1'), rad2 = kr ? 12 : 0;
+      if (kr) { const s = S.PRODUCTS.mynt1.mynt + ' ' + T('mynt') + ' = ' + kr; text(g, s, W / 2, y + 44, { align: 'c', color: K.pap1 }); }
+      if (verkt && RABATT.v < 1) text(g, '-' + Math.round((1 - RABATT.v) * 100) + ' %', x + w - 8, y + 6, { align: 'r', color: K.gul1 });
+      const rader = verkt ? forbLista(M) : S.butiksRader(BUTIK), rh = 32, top = y + 43 + rad2, bot = y + h - 34;
       // listan rullas med fingret; rader som inte ryms helt ritas utan knappar
       const total = rader.length * (rh + 3), maxS = Math.max(0, total - (bot - top));
       M.sy = Math.max(0, Math.min(maxS, M.sy || 0));
@@ -996,6 +1013,7 @@ const MOD = {
         if (ry + rh < top || ry > bot) { ry += rh + 3; continue; }
         const n0 = traffar.length, hel = ry >= top && ry + rh <= bot;
         if (b.iap) kopRad(x + 4, ry, w - 8, rh, b.iap);
+        else if (b.v) forbRad(x + 4, ry, w - 8, rh, b);
         else {
           const last = b.niva > L.niva, agd = !!L.agt[b.id], ry2 = ry;
           U.panel(g, x + 4, ry, w - 8, rh, last ? 'mork' : 'pap');
@@ -1006,7 +1024,7 @@ const MOD = {
           if (ger) { const maxW = w - 88 - ik.w; let gs = ger; while (gs.length > 4 && textW(gs) > maxW) gs = gs.slice(0, -2).trimEnd() + '…'; text(g, gs, x + 12 + ik.w, ry + 17, { color: K.gras4 }); }
           if (agd) text(g, '✓ ' + T('agd'), x + w - 40, ry + 12, { align: 'c', color: K.gras4 });
           else if (last) text(g, T('last', { n: b.niva }), x + w - 40, ry + 12, { align: 'c', color: K.ink2 });
-          else knapp(x + w - 64, ry + 4, 56, rh - 8, String(b.pris), () => { if (L.mynt < b.pris) { ljud.fel(); return; } L.mynt -= b.pris; L.agt[b.id] = 1; spara(); ljud.mynt(); partikel(x + w - 36, ry2 + 10, 'gnista', 8); visaBygge(b.id); }, { farg: L.mynt >= b.pris ? 'gron' : 'gra', ikon: 'mynt', id: 'bu_' + b.id });
+          else knapp(x + w - 64, ry + 4, 56, rh - 8, String(b.pris), () => { if (L.mynt < b.pris) { ljud.fel(); window.balans8?.valutaSlut(); return; } L.mynt -= b.pris; L.agt[b.id] = 1; spara(); ljud.mynt(); partikel(x + w - 36, ry2 + 10, 'gnista', 8); visaBygge(b.id); }, { farg: L.mynt >= b.pris ? 'gron' : 'gra', ikon: 'mynt', id: 'bu_' + b.id });
         }
         if (!hel) traffar.length = n0;
         ry += rh + 3;
@@ -1052,6 +1070,7 @@ const MOD = {
       g.fillStyle = 'rgba(30,26,20,0.22)'; for (let j = -1; j <= 1; j++) { const sw = j ? 6 : 8; g.fillRect(Math.round(W / 2 - sw), y + 70 + j, sw * 2, 1); }
       g.drawImage(vb.c, Math.round(W / 2 - vb.fx), Math.round(y + 70 - vb.fy));
       const mi = U.ikon('mynt'); g.drawImage(mi.c, x + 9, y + 22); text(g, String(L.mynt), x + 11 + mi.w, y + 26, { color: K.ink });
+      const kr = S.priceText('mynt1'); if (kr) text(g, S.PRODUCTS.mynt1.mynt + ' = ' + kr, x + 9, y + 40, { color: K.ink2 });   // vad mynten kostar i pengar
       KLAD.forEach(([rad, n, pris], i) => {
         const ry = y + 80 + i * rh, v = M.prov[rad], kost = pris ? pris(v) : 0, har = agtKlad(rad, v), ax = x + w - 73;
         U.panel(g, x + 5, ry, w - 10, rh - 2, 'pap');
@@ -1150,6 +1169,25 @@ const MOD = {
     },
   },
 };
+// verktygen med det billigaste först. Ordningen bestäms när fliken öppnas, så att raderna inte byter plats under fingret
+function forbLista(M) {
+  const alla = forbattringar();
+  M.ordn ||= [...alla].sort((a, b) => (a.pris == null) - (b.pris == null) || a.pris - b.pris).map((f) => f.v);
+  return M.ordn.map((v) => alla.find((f) => f.v === v)).filter(Boolean);
+}
+// ett bättre verktyg: sex steg, varje steg ger mer betalt för varje patient som verktyget används på
+function forbRad(x, y, w, h, f) {
+  U.panel(g, x, y, w, h, 'pap');
+  const ik = U.ikon(f.v), tx = x + 27; g.drawImage(ik.c, x + 4 + Math.round((20 - ik.w) / 2), y + Math.round((h - ik.h) / 2));
+  const namn = T('v_' + f.v); text(g, namn, tx, y + 4, { color: K.ink });
+  for (let i = 0; i < FORB_MAX; i++) { const px = tx + i * 8; U.rect(g, px, y + 14, 7, 5, K.kontur); U.rect(g, px + 1, y + 15, 5, 3, i < f.steg ? K.gras1 : K.pap2); }
+  const ny = Math.min(FORB_MAX, f.steg + 1) * FORB_MYNT; const ger = T('forb_ger', { n: ny }); text(g, textW(ger) <= x + w - 56 - tx ? ger : '+' + ny + ' ' + T('mynt'), tx, y + 21, { color: K.gras4 });
+  if (f.pris == null) { text(g, '✓ ' + T('agd'), x + w - 36, y + 12, { align: 'c', color: K.gras4 }); return; }
+  knapp(x + w - 54, y + 4, 50, h - 8, String(f.pris), () => {
+    if (!forbattra(f.v)) { ljud.fel(); window.balans8?.valutaSlut(); return; }
+    spara(); ljud.mynt(); partikel(x + 14, y + 14, 'gnista', 8); S.handelse('forb_' + forbSteg(f.v));
+  }, { farg: L.mynt >= f.pris ? 'gron' : 'gra', ikon: 'mynt', id: 'forb_' + f.v });
+}
 // en köprad i butiken: riktiga pengar står i spelarens valuta från App Store (aldrig ett hårdkodat pris)
 function kopRad(x, y, w, h, k) {
   const p = S.PRODUCTS[k], agd = p.once && S.owns(k);
@@ -1171,11 +1209,12 @@ function fortsatt(M) {
   const d = dagNu(); d.n++; if (M.dagGava) { d.gava = true; L.mynt += DAG_GAVA; }
   L.ko = L.ko.filter((k) => k.id !== f.id); let ny = false;
   if (M.vila) { const fri = [...Array(VARD_SANGAR).keys()].find((i) => !L.vard.some((v) => v.sang === i)); if (fri != null) { L.vard.push({ sang: fri, art: f.art, namn: f.namn, till: Date.now() + VILA_MS }); S.handelse('vard_in'); } }
-  while (L.xp >= xpTill(L.niva)) { L.xp -= xpTill(L.niva); L.niva++; ny = true; }
+  let nivaMynt = 0; while (L.xp >= xpTill(L.niva)) { nivaMynt += nyNiva(); ny = true; }
   fyllKo(); spara(); ljud.mynt();
   if (L.botade === 1) { S.handelse('forsta_patient'); S.handelse('forsta_vinst'); }
-  if (ny) S.handelse('niva_' + L.niva);
-  modal = ny ? { typ: 'niva' } : null; scenNamn = 'vantrum'; E = null;
+  if (ny) { S.handelse('niva_' + L.niva); window.balans8?.niva(L.niva); }
+  if (!BUTIK.some((b) => !L.agt[b.id]) && !forbattringar().some((x) => x.pris != null)) window.balans8?.ingetAttKopa();
+  modal = ny ? { typ: 'niva', mynt: nivaMynt } : null; scenNamn = 'vantrum'; E = null;
   partikel(40, V.top + 12, 'mynt', 4, { upp: 20, sprid: 30 });
   // betygsfrågan bara i glada stunder: tre stjärnor eller ny nivå, efter tre speldagar
   if (M.stj === 3 || ny) S.gladStund(ny ? 'niva' : 'stjarnor', L.days.length);
@@ -1280,7 +1319,7 @@ SC.bygge = {
 // ---------- slingan ----------
 let senast = performance.now();
 function ram(nu) {
-  const dt = Math.min(0.05, (nu - senast) / 1000); senast = nu; tid += dt;
+  const dt = Math.min(0.05, (nu - senast) / 1000); senast = nu; tid += dt; window.balans8?.tick(dt);
   traffar = []; RK = {};
   g.imageSmoothingEnabled = false;
   g.fillStyle = '#2a1c1e'; g.fillRect(0, 0, V.W, V.H);

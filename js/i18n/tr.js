@@ -1,6 +1,6 @@
 // Pixel Vet – Türkçe. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Bekleme odası', ta_emot: 'Sıradaki', bygg: 'İnşa et', stil: 'Stil', niva: 'Seviye', botade: 'iyileşti',
+  fl_verktyg: 'Aletler', forb_ger: 'Hasta başına +{n} altın', titel: 'Pixel Vet', vantrum: 'Bekleme odası', ta_emot: 'Sıradaki', bygg: 'İnşa et', stil: 'Stil', niva: 'Seviye', botade: 'iyileşti',
   hej: 'Merhaba! Bu {namn}.', nasta: 'Sıradaki hasta', undersok: 'Muayene: {namn}', hitta: 'Sorunu bul: bir alet seç ve hayvanın üzerinde tut',
   inget: 'Burada sorun yok', fel_verktyg: 'Başka bir alet dene', diagnos: 'Teşhis', behandla: 'Tedavi et',
   botad: '{namn} iyileşti!', tack: 'Teşekkürler, doktor!', fortsatt: 'Devam', mynt: 'altın', ny_niva: 'Seviye atladın!', oppnat: 'Yeni hastalar:',

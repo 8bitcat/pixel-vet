@@ -1,6 +1,6 @@
 // Pixel Vet – Suomi. Samma nycklar som SV/EN i js/text.js.
 export default {
-  titel: 'Pixel Vet', vantrum: 'Odotushuone', ta_emot: 'Seuraava', bygg: 'Rakenna', stil: 'Tyyli', niva: 'Taso', botade: 'parannettu',
+  fl_verktyg: 'Työkalut', forb_ger: '+{n} kolikkoa/potilas', titel: 'Pixel Vet', vantrum: 'Odotushuone', ta_emot: 'Seuraava', bygg: 'Rakenna', stil: 'Tyyli', niva: 'Taso', botade: 'parannettu',
   hej: 'Hei! Tässä on {namn}.', nasta: 'Seuraava potilas', undersok: 'Tutki: {namn}', hitta: 'Etsi vika: valitse työkalu ja pidä sitä eläimen päällä',
   inget: 'Täällä ei ole vikaa', fel_verktyg: 'Kokeile toista työkalua', diagnos: 'Diagnoosi', behandla: 'Hoida',
   botad: '{namn} on terve!', tack: 'Kiitos, tohtori!', fortsatt: 'Jatka', mynt: 'kolikkoa', ny_niva: 'Uusi taso!', oppnat: 'Uudet potilaat:',
